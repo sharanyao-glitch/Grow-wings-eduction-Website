@@ -285,6 +285,8 @@ fs.copyFileSync(path.join(ROOT, 'node_modules', 'preact', 'dist', 'preact.min.js
 fs.copyFileSync(path.join(SRC, 'dc-runtime.js'), path.join(OUT, 'assets', 'js', 'dc-runtime.js'));
 fs.copyFileSync(path.join(SRC, 'eas.js'), path.join(OUT, 'assets', 'js', 'eas.js'));
 fs.copyFileSync(path.join(SRC, 'og-image.png'), path.join(OUT, OG_IMAGE.file));
+// Downloadable PDFs (brochures, guides) and their cover images, served at /downloads/
+fs.cpSync(path.join(ROOT, 'downloads'), path.join(OUT, 'downloads'), { recursive: true });
 
 const favicon = '/assets/img/ebc6bd594dc2b99c923776fd8ef47649.png';
 

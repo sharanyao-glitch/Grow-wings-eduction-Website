@@ -102,34 +102,21 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
 <section id="guides" class="gw-wrap" style="padding-top: 64px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
   <h2 class="gw-display" style="margin: 0; font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1; font-weight: 800">Guides.</h2>
 </section>
-<section class="gw-wrap" style="padding-top: 0; padding-bottom: 40px">
-  <div role="group" aria-label="Filter guides" style="display: flex; flex-wrap: wrap; gap: 10px">
-    <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
-      <button type="button" class="gw-chip {{f.cls}}" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}}</button>
-    </sc-for>
-  </div>
-</section>
 
 <section class="gw-wrap" style="padding-bottom: 110px">
   <div style="display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr))">
-    <sc-for list="{{guides}}" as="g" hint-placeholder-count="6">
+    <sc-for list="{{guides}}" as="g" hint-placeholder-count="3">
       <article class="gw-card gw-pop" style="background: #fff; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; animation-delay: {{g.delay}}">
         <div style="position: relative; height: 200px; background: {{g.bg}}; overflow: hidden">
-          <div class="gw-zoom" aria-hidden="true" style="position: absolute; left: 50%; top: 34px; width: 150px; height: 200px; margin-left: -75px; background: #fff; border-radius: 10px; box-shadow: 0 20px 40px -20px rgba(31,42,42,.45); transform: rotate(-4deg); padding: 18px 16px; display: flex; flex-direction: column; gap: 8px">
-            <span style="height: 8px; width: 60%; border-radius: 4px; background: #33999b"></span>
-            <span style="height: 6px; width: 90%; border-radius: 4px; background: #e2ded3"></span>
-            <span style="height: 6px; width: 80%; border-radius: 4px; background: #e2ded3"></span>
-            <span style="height: 6px; width: 85%; border-radius: 4px; background: #e2ded3"></span>
-            <span style="height: 6px; width: 50%; border-radius: 4px; background: #e2ded3"></span>
-          </div>
-          <span style="position: absolute; left: 18px; top: 16px; background: rgba(255,255,255,.85); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 800">{{g.cat}}</span>
+          <img class="gw-zoom" src="{{g.cover}}" alt="" loading="lazy" style="position: absolute; left: 50%; top: 30px; width: 150px; height: 212px; margin-left: -75px; object-fit: cover; border-radius: 10px; box-shadow: 0 20px 40px -20px rgba(31,42,42,.45); transform: rotate(-4deg)">
+          <span style="position: absolute; left: 18px; top: 16px; background: rgba(255,255,255,.85); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 800">{{g.tag}}</span>
         </div>
         <div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1">
           <h2 class="gw-display" style="margin: 0; font-size: 24px; font-weight: 800; line-height: 1.15">{{g.title}}</h2>
           <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4f5b5b">{{g.about}}</p>
           <div style="margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center">
-            <span style="font-size: 14px; font-weight: 700; color: #6b7676">PDF · [pages]</span>
-            <a href="#" class="gw-btn" style="background: #1f2a2a; color: #f4f3ee; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 15px">Download <span class="gw-arrow">↓</span></a>
+            <span style="font-size: 14px; font-weight: 700; color: #6b7676">PDF · {{g.pages}} pages</span>
+            <a href="{{g.file}}" download class="gw-btn" style="background: #1f2a2a; color: #f4f3ee; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 15px">Download <span class="gw-arrow">↓</span></a>
           </div>
         </div>
       </article>
@@ -203,27 +190,21 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cat: 'All' };
+    this.state = {};
   }
   renderVals() {
     var self = this;
-    var bgs = { Corporates: '#d3eaea', Campus: '#fff6cc', 'SkillsIRL': '#e8e4d9' };
-    var all = [
-      { title: 'The interview-ready checklist', cat: 'Campus', about: 'What to prepare the week before, the night before and the hour before a placement interview.' },
-      { title: 'Group discussions without the panic', cat: 'Campus', about: 'How to enter, add value and close a GD, even when you’re not the loudest in the room.' },
-      { title: 'Your first 90 days as a manager', cat: 'Corporates', about: 'The conversations, habits and check-ins that help a new manager settle in.' },
-      { title: 'Feedback that lands', cat: 'Corporates', about: 'A simple structure for giving and receiving feedback without the awkwardness.' },
-      { title: 'Calm customer conversations', cat: 'Corporates', about: 'Phrases and steps to de-escalate a tough call with empathy and professionalism.' },
-      { title: 'Feelings, named', cat: 'SkillsIRL', about: 'An emotions vocabulary sheet for teens and parents to use together.' }
-    ];
-    var cat = this.state.cat;
-    var guides = all.filter(function (g) { return cat === 'All' || g.cat === cat; }).map(function (g, i) {
-      return Object.assign({}, g, { bg: bgs[g.cat], delay: (i * 0.06) + 's' });
-    });
-    var filters = ['All', 'Corporates', 'Campus', 'SkillsIRL'].map(function (n) {
-      var on = n === cat;
-      return { label: n, on: on, cls: on ? 'on' : '', pick: function () { self.setState({ cat: n }); } };
-    });
+    var guides = [
+      { title: '30-day speaking challenge', tag: 'Speaking', bg: '#fff6cc', pages: 4,
+        about: 'One short speaking prompt a day for 30 days, from introducing yourself to ordering at a café. Say each one aloud to build fluency and confidence.',
+        file: '/downloads/30-day-speaking-challenge.pdf', cover: '/downloads/30-day-speaking-challenge-cover.jpg' },
+      { title: 'Frameworks to supercharge your storytelling', tag: 'Storytelling', bg: '#d3eaea', pages: 10,
+        about: 'Seven frameworks, including PAM, SCQA, STAR and AIDA, that give your message structure so it is easy to follow and hard to forget.',
+        file: '/downloads/storytelling-frameworks.pdf', cover: '/downloads/storytelling-frameworks-cover.jpg' },
+      { title: 'Video library', tag: 'Emotions & language', bg: '#e8e4d9', pages: 11,
+        about: 'A curated list of TED Talks on understanding emotions and mastering language, with a short note on what each talk teaches.',
+        file: '/downloads/video-library.pdf', cover: '/downloads/video-library-cover.jpg' }
+    ].map(function (g, i) { return Object.assign({}, g, { delay: (i * 0.06) + 's' }); });
     var cards = [
       { name: 'Mind', upper: 'MIND', color: '#b9e8ed', img: '/_blob/6e6dde74e8f3f46b0f777b17c3c85009',
         about: 'How people think, make sense, and apply what they learn.', tag: 'Think clearer. Decide smarter.' },
@@ -232,7 +213,7 @@ class Component extends DCLogic {
       { name: 'Voice', upper: 'VOICE', color: '#bba4ed', img: '/_blob/d091fd927b07e6747a87453adb7f012e',
         about: 'How people show up, influence, and feel heard at work.', tag: 'Speak boldly. Show up fully.' }
     ];
-    return { guides: guides, filters: filters, cards: cards };
+    return { guides: guides, cards: cards };
   }
 }
 

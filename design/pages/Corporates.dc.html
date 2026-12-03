@@ -149,7 +149,7 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
     <p class="gw-rise d2" style="margin: 0; font-size: 20px; line-height: 1.55; max-width: 540px; color: #3c4848">We help people communicate clearly, listen well and act with confidence, with each other and with clients. Every pathway is built to change behaviour, not tick a box.</p>
     <div class="gw-rise d3" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
       <a href="Contact.dc.html?topic=corporates" class="gw-btn" style="background: #33999b; color: #fff; padding: 16px 26px; border-radius: 999px; font-weight: 800; font-size: 17px">Book a call <span class="gw-arrow">→</span></a>
-      <button type="button" class="gw-btn" onClick="{{bro.openIt}}" style="background: #ffe885; color: #1f2a2a; padding: 16px 26px; border-radius: 999px; font-weight: 800; font-size: 17px">Request brochure <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg></button>
+      <a href="/downloads/grow-wings-corporate-brochure.pdf" download class="gw-btn" style="background: #ffe885; color: #1f2a2a; padding: 16px 26px; border-radius: 999px; font-weight: 800; font-size: 17px">Download brochure <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg></a>
       <a href="#programs" class="gw-btn" style="background: #fff; color: #1f2a2a; padding: 16px 26px; border-radius: 999px; font-weight: 800; font-size: 17px; box-shadow: inset 0 0 0 2px #1f2a2a">See programs</a>
     </div>
     <p class="gw-rise d4" style="margin: 0; font-size: 15px; font-weight: 700; color: #257173">5,500+ learners  ·  4.9/5 feedback  ·  online, on-site or hybrid</p>
@@ -288,90 +288,11 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
       <h2 class="gw-display" style="margin: 0; font-size: clamp(2.6rem, 6vw, 5rem); line-height: .95; font-weight: 800">Ready to power up your people?</h2>
       <p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 520px">Share your team, goals and timeline. We'll design the program around them.</p>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end"><a href="Contact.dc.html?topic=corporates" class="gw-btn" style="background: #fff; color: #1f2a2a; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 18px">Book a call <span class="gw-arrow">→</span></a><button type="button" class="gw-btn" onClick="{{bro.openIt}}" style="background: #ffe885; color: #1f2a2a; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 18px">Request brochure <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg></button></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end"><a href="Contact.dc.html?topic=corporates" class="gw-btn" style="background: #fff; color: #1f2a2a; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 18px">Book a call <span class="gw-arrow">→</span></a><a href="/downloads/grow-wings-corporate-brochure.pdf" download class="gw-btn" style="background: #ffe885; color: #1f2a2a; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 18px">Download brochure <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg></a></div>
   </div>
 </section>
 <dc-import name="Footer" hint-size="100%,640px"></dc-import>
 
-<!-- BROCHURE MODAL -->
-<sc-if value="{{bro.open}}" hint-placeholder-val="{{false}}">
-  <div style="position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px">
-    <button type="button" class="gw-modal-bg" aria-label="Close brochure form" onClick="{{bro.close}}" style="position: absolute; inset: 0; border: none; background: rgba(31,42,42,.6); cursor: pointer"></button>
-    <div role="dialog" aria-modal="true" aria-labelledby="bro-title" class="gw-modal" style="position: relative; width: 100%; max-width: 900px; max-height: calc(100vh - 40px); overflow: auto; background: #fff; border-radius: 32px; display: flex; flex-wrap: wrap; box-shadow: 0 40px 80px -30px rgba(0,0,0,.45)">
-
-      <!-- left: what you get -->
-      <div style="flex: 1 1 300px; background: #33999b; color: #fff; padding: 40px 36px; display: flex; flex-direction: column; gap: 22px; position: relative; overflow: hidden">
-        <span class="gw-eyebrow" style="color: #fff">Free brochure · PDF</span>
-        <span class="gw-display" style="font-size: 34px; font-weight: 800; line-height: 1.02">{{bro.title}}</span>
-        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 700">
-          <sc-for list="{{bro.inside}}" as="i" hint-placeholder-count="3">
-            <span style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #ffe885; color: #1f2a2a; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">✓</span>{{i}}</span>
-          </sc-for>
-        </div>
-        <div aria-hidden="true" style="position: relative; height: 170px; margin-top: auto">
-          <span class="gw-page" style="--r: -10deg; position: absolute; left: 10px; bottom: 0; width: 120px; height: 160px; border-radius: 10px; background: #257173"></span>
-          <span class="gw-page" style="--r: 4deg; position: absolute; left: 70px; bottom: 6px; width: 120px; height: 160px; border-radius: 10px; background: #f4f3ee; box-shadow: 0 20px 30px -18px rgba(0,0,0,.5); padding: 14px; display: flex; flex-direction: column; gap: 7px; animation-delay: -1.2s">
-            <img src="/_blob/ebc6bd594dc2b99c923776fd8ef47649" alt="" style="width: 26px; height: 26px; border-radius: 7px">
-            <span style="height: 7px; width: 80%; border-radius: 4px; background: #33999b"></span>
-            <span style="height: 5px; width: 90%; border-radius: 4px; background: #d8d4c8"></span>
-            <span style="height: 5px; width: 70%; border-radius: 4px; background: #d8d4c8"></span>
-            <span style="height: 34px; width: 100%; border-radius: 6px; background: #ffe885; margin-top: auto"></span>
-          </span>
-        </div>
-      </div>
-
-      <!-- right: form / success -->
-      <div style="flex: 1 1 400px; min-width: 0; padding: 40px 36px; position: relative; display: flex; flex-direction: column; gap: 20px">
-        <button type="button" class="gw-x" onClick="{{bro.close}}" aria-label="Close" style="position: absolute; right: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%; border: none; background: #f4f3ee; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f2a2a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-
-        <sc-if value="{{bro.isForm}}" hint-placeholder-val="{{true}}">
-          <form novalidate="novalidate" style="display: flex; flex-direction: column; gap: 16px">
-            <div style="display: flex; flex-direction: column; gap: 6px; padding-right: 40px">
-              <h2 id="bro-title" class="gw-display" style="margin: 0; font-size: 30px; font-weight: 800; line-height: 1.05">Where should we send it?</h2>
-              <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4f5b5b">Fill this in and your brochure downloads right away.</p>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 6px">
-              <label for="bro-name" style="font-size: 14px; font-weight: 800">Full name</label>
-              <input id="bro-name" class="gw-input" type="text" autocomplete="name" placeholder="Your name" value="{{bro.f.name}}" onChange="{{bro.set.name}}" aria-invalid="{{bro.inv.name}}" style="border-color: {{bro.bc.name}}">
-              <sc-if value="{{bro.show.name}}" hint-placeholder-val="{{false}}"><span class="gw-field-err" role="alert">{{bro.err.name}}</span></sc-if>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 6px">
-              <label for="bro-org" style="font-size: 14px; font-weight: 800">{{bro.orgLabel}}</label>
-              <input id="bro-org" class="gw-input" type="text" autocomplete="organization" placeholder="{{bro.orgPh}}" value="{{bro.f.org}}" onChange="{{bro.set.org}}" aria-invalid="{{bro.inv.org}}" style="border-color: {{bro.bc.org}}">
-              <sc-if value="{{bro.show.org}}" hint-placeholder-val="{{false}}"><span class="gw-field-err" role="alert">{{bro.err.org}}</span></sc-if>
-            </div>
-            <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr))">
-              <div style="display: flex; flex-direction: column; gap: 6px">
-                <label for="bro-email" style="font-size: 14px; font-weight: 800">Work email</label>
-                <input id="bro-email" class="gw-input" type="email" autocomplete="email" placeholder="you@company.com" value="{{bro.f.email}}" onChange="{{bro.set.email}}" aria-invalid="{{bro.inv.email}}" style="border-color: {{bro.bc.email}}">
-                <sc-if value="{{bro.show.email}}" hint-placeholder-val="{{false}}"><span class="gw-field-err" role="alert">{{bro.err.email}}</span></sc-if>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 6px">
-                <label for="bro-phone" style="font-size: 14px; font-weight: 800">Phone number</label>
-                <input id="bro-phone" class="gw-input" type="tel" autocomplete="tel" placeholder="+91 98765 43210" value="{{bro.f.phone}}" onChange="{{bro.set.phone}}" aria-invalid="{{bro.inv.phone}}" style="border-color: {{bro.bc.phone}}">
-                <sc-if value="{{bro.show.phone}}" hint-placeholder-val="{{false}}"><span class="gw-field-err" role="alert">{{bro.err.phone}}</span></sc-if>
-              </div>
-            </div>
-            <button type="button" class="gw-btn" onClick="{{bro.submit}}" style="justify-content: center; background: #1f2a2a; color: #f4f3ee; padding: 18px 28px; border-radius: 999px; font-weight: 800; font-size: 17px; margin-top: 4px">Get the brochure <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg></button>
-            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6b7676">We'll only use these details to send the brochure and follow up once. No spam.</p>
-          </form>
-        </sc-if>
-
-        <sc-if value="{{bro.isDone}}" hint-placeholder-val="{{false}}">
-          <div class="gw-pop" style="flex: 1; min-height: 380px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; padding-right: 20px">
-            <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #ffe885; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f2a2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-            <h2 id="bro-title" class="gw-display" style="margin: 0; font-size: 34px; font-weight: 800; line-height: 1.02">It's yours, {{bro.first}}!</h2>
-            <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4f5b5b">Your download should start on its own. If it doesn't, use the button below. We've also sent a copy to {{bro.f.email}}.</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
-              <a href="#" download="download" class="gw-btn" style="background: #33999b; color: #fff; padding: 14px 22px; border-radius: 999px; font-weight: 800; font-size: 16px">Download PDF <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg></a>
-              <a href="Contact.dc.html?topic=corporates" class="gw-btn" style="background: #f4f3ee; color: #1f2a2a; padding: 14px 22px; border-radius: 999px; font-weight: 800; font-size: 16px">Book a call <span class="gw-arrow">→</span></a>
-            </div>
-          </div>
-        </sc-if>
-      </div>
-    </div>
-  </div>
-</sc-if>
 </div>
 
 </x-dc>
@@ -380,51 +301,6 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { prog: 'firstchair', flt: 'all' };
-  }
-  brochure(cfg) {
-    var self = this;
-    var s = this.state;
-    var blank = { name: '', org: '', email: '', phone: '' };
-    var f = Object.assign({}, blank, s.bf || {});
-    var digits = (f.phone || '').replace(/\D/g, '');
-    var err = {
-      name: f.name.trim().length < 2 ? 'Please enter your full name.' : '',
-      org: f.org.trim().length < 2 ? 'Please enter your ' + cfg.orgWord + '.' : '',
-      email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim()) ? '' : 'Please enter a valid email address.',
-      phone: digits.length >= 10 && digits.length <= 13 ? '' : 'Please enter a valid phone number.'
-    };
-    var tried = !!s.bTried;
-    var show = {}, inv = {}, bc = {}, set = {};
-    ['name', 'org', 'email', 'phone'].forEach(function (k) {
-      var bad = tried && !!err[k];
-      show[k] = bad;
-      inv[k] = bad ? 'true' : 'false';
-      bc[k] = bad ? '#b42318' : '#d8d4c8';
-      set[k] = function (e) {
-        var n = Object.assign({}, blank, self.state.bf || {});
-        n[k] = e && e.target ? e.target.value : '';
-        self.setState({ bf: n });
-      };
-    });
-    var valid = !err.name && !err.org && !err.email && !err.phone;
-    return {
-      open: !!s.bOpen,
-      isForm: s.bStep !== 'done',
-      isDone: s.bStep === 'done',
-      title: cfg.title, inside: cfg.inside, orgLabel: cfg.orgLabel, orgPh: cfg.orgPh,
-      f: f, err: err, show: show, inv: inv, bc: bc, set: set,
-      first: (f.name.trim().split(/\s+/)[0] || 'there'),
-      openIt: function () { self.setState({ bOpen: true, bStep: 'form', bTried: false }); },
-      close: function () { self.setState({ bOpen: false }); },
-      submit: function () {
-        if (valid) {
-          // Front end only: the developer sends f to the backend here, then triggers the PDF download.
-          self.setState({ bStep: 'done' });
-        } else {
-          self.setState({ bTried: true });
-        }
-      }
-    };
   }
   renderVals() {
     var self = this;
@@ -470,7 +346,7 @@ class Component extends DCLogic {
       { text: 'The feedback-driven approach made all the difference. Our team left with real tools they could use immediately.', who: 'Neelam Jain, Founder', org: 'PeriFerry', bg: '#fff6cc' },
       { text: 'The examples were so customised for our industry it didn’t feel like generic training at all.', who: 'Participant', org: 'Godrej Properties', bg: '#ffffff' }
     ];
-    return { bro: this.brochure({ title: 'Corporate programs brochure', orgWord: 'company name', orgLabel: 'Company', orgPh: 'Where you work', inside: ['StepUp!, First Chair, SpeakUp!, The Customer Advantage and Better Together in detail', 'Our 360\u00b0 training needs audit', 'Formats: online, on-site or hybrid'] }), programs: programs, filters: filters, quotes: q.concat(q) };
+    return { programs: programs, filters: filters, quotes: q.concat(q) };
   }
 }
 

@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Built copy of downloads/ (Vercel regenerates site/ on deploy)
+site/downloads/
