@@ -4,3 +4,6 @@ Thumbs.db
 
 # Built copy of downloads/ (Vercel regenerates site/ on deploy)
 site/downloads/
+
+# CRM preview build (generated)
+crm/preview/backend.js

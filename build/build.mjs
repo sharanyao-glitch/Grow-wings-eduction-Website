@@ -21,6 +21,9 @@ const OUT = path.join(ROOT, 'site');
 
 const SITE_NAME = 'Grow Wings';
 const SITE_URL = 'https://growwings.in';
+// The CRM web app link (Apps Script, ends in /exec). When set, the contact form posts
+// enquiries straight into the CRM and /crm redirects to it. Empty = form falls back to email.
+const CRM_URL = process.env.CRM_URL || 'https://script.google.com/macros/s/AKfycbyNuXLNOWZWiT1It1TNTfUV4WzRaYU5DMAROBfN-xnBIxcG3-lMdievvSq_AUqAPQTP5w/exec';
 const OG_IMAGE = { file: 'assets/og-image.png', width: 1200, height: 630, alt: 'Grow Wings: Grow. Lead. Change the game.' };
 
 // Design artboard -> published file name. Order matches the canvas.
@@ -343,6 +346,7 @@ for (const [name, page] of Object.entries(PAGES)) {
 <meta name="twitter:description" content="${escAttr(description)}">
 <meta name="twitter:image" content="${ogImage}">${jsonLd}
 <meta name="theme-color" content="#33999b">
+<script>window.GW_CRM_URL = ${JSON.stringify(CRM_URL)};</script>
 <link rel="icon" type="image/png" href="${favicon}">
 <link rel="apple-touch-icon" href="${favicon}">
 <script>${HEAD_SCRIPT}</script>
@@ -383,6 +387,11 @@ ${Object.values(PAGES)
 </urlset>
 `;
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap);
+// /crm: a short link to the CRM web app
+if (CRM_URL) {
+  fs.mkdirSync(path.join(OUT, 'crm'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'crm', 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grow Wings CRM</title><meta http-equiv="refresh" content="0; url=${CRM_URL}"><script>location.replace(${JSON.stringify(CRM_URL)})</script></head><body style="font-family:sans-serif;padding:24px"><a href="${CRM_URL}">Open the Grow Wings CRM</a></body></html>`);
+}
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 console.log(`\nBuilt ${Object.keys(PAGES).length} pages into ${path.relative(ROOT, OUT)}/ (+ sitemap.xml, robots.txt)`);

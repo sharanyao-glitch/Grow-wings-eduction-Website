@@ -118,12 +118,17 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
           </div>
         </div>
         <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr))">
-          <div style="display: flex; flex-direction: column; gap: 8px"><label for="c-name" style="font-size: 15px; font-weight: 800">Name</label><input id="c-name" class="gw-input" type="text" placeholder="Your name"></div>
-          <div style="display: flex; flex-direction: column; gap: 8px"><label for="c-email" style="font-size: 15px; font-weight: 800">Email</label><input id="c-email" class="gw-input" type="email" placeholder="you@company.com"></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><label for="c-name" style="font-size: 15px; font-weight: 800">Name</label><input id="c-name" class="gw-input" type="text" autocomplete="name" placeholder="Your name"></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><label for="c-email" style="font-size: 15px; font-weight: 800">Email</label><input id="c-email" class="gw-input" type="email" autocomplete="email" placeholder="you@company.com"></div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 8px"><label for="c-phone" style="font-size: 15px; font-weight: 800">Phone <span style="font-weight: 600; color: #6b7676">(optional)</span></label><input id="c-phone" class="gw-input" type="tel" placeholder="+91"></div>
+        <div style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr))">
+          <div style="display: flex; flex-direction: column; gap: 8px"><label for="c-org" style="font-size: 15px; font-weight: 800">Company or college <span style="font-weight: 600; color: #6b7676">(optional)</span></label><input id="c-org" class="gw-input" type="text" autocomplete="organization" placeholder="Where you work or study"></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><label for="c-phone" style="font-size: 15px; font-weight: 800">Phone <span style="font-weight: 600; color: #6b7676">(optional)</span></label><input id="c-phone" class="gw-input" type="tel" autocomplete="tel" placeholder="+91"></div>
+        </div>
+        <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label for="c-website">Leave this empty</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div style="display: flex; flex-direction: column; gap: 8px"><label for="c-msg" style="font-size: 15px; font-weight: 800">{{prompt}}</label><textarea id="c-msg" class="gw-input" rows="5" placeholder="Team size, goals, timeline…" style="resize: vertical"></textarea></div>
-        <button type="button" class="gw-btn" onClick="{{send}}" style="align-self: flex-start; background: #33999b; color: #fff; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 18px">Send it <span class="gw-arrow">→</span></button>
+        <sc-if value="{{err}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; color: #b42318; font-weight: 700; font-size: 15px">{{err}}</p></sc-if>
+        <button type="button" class="gw-btn" onClick="{{send}}" style="align-self: flex-start; background: #33999b; color: #fff; padding: 18px 30px; border-radius: 999px; font-weight: 800; font-size: 18px">{{sendLabel}} <span class="gw-arrow">→</span></button>
       </form>
     </sc-if>
     <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
@@ -151,7 +156,35 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { topic: 'corporates', sent: false };
+    this.state = { topic: 'corporates', sent: false, sending: false, err: '' };
+    // When the page opened: the CRM drops posts sent faster than a person could type (spam bots).
+    this.openedAt = Date.now();
+  }
+  submit() {
+    if (this.state.sending) return;
+    var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var f = {
+      topic: this.state.topic, name: val('c-name'), email: val('c-email'), company: val('c-org'),
+      phone: val('c-phone'), message: val('c-msg'), website: val('c-website'),
+      program: (new URLSearchParams(window.location.search).get('program') || '').slice(0, 80),
+      _k: 'gw.' + this.openedAt
+    };
+    if (!f.name) { this.setState({ err: 'Please tell us your name.' }); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) { this.setState({ err: 'Please enter a valid email address.' }); return; }
+    var self = this;
+    var done = function () { self.setState({ sent: true, sending: false, err: '' }); };
+    var mailto = function () {
+      var body = [f.message, '', 'Name: ' + f.name, f.company ? 'Company: ' + f.company : '', f.phone ? 'Phone: ' + f.phone : '', 'Interested in: ' + f.topic + (f.program ? ' · ' + f.program : '')].filter(function (x, i) { return i < 2 || x; }).join('\n');
+      window.location.href = 'mailto:hello@growwings.in?subject=' + encodeURIComponent('Enquiry from ' + f.name) + '&body=' + encodeURIComponent(body);
+      done();
+    };
+    var url = window.GW_CRM_URL;
+    if (!url || !window.fetch) { mailto(); return; }
+    this.setState({ sending: true, err: '' });
+    // A plain form post (no custom headers) so the browser sends it straight to Apps Script.
+    var body = new URLSearchParams();
+    Object.keys(f).forEach(function (k) { body.append(k, f[k]); });
+    fetch(url, { method: 'POST', mode: 'no-cors', body: body }).then(done, mailto);
   }
   componentDidMount() {
     // Prefill from links like /contact?topic=corporates&program=First%20Chair
@@ -183,9 +216,14 @@ class Component extends DCLogic {
     });
     return {
       topics: topics, prompt: prompt,
-      sent: this.state.sent, notSent: !this.state.sent,
-      send: function () { self.setState({ sent: true }); },
-      reset: function () { self.setState({ sent: false }); }
+      sent: this.state.sent, notSent: !this.state.sent, err: this.state.err,
+      sendLabel: this.state.sending ? 'Sending…' : 'Send it',
+      send: function () { self.submit(); },
+      reset: function () {
+        ['c-msg', 'c-org', 'c-phone'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
+        self.openedAt = Date.now();
+        self.setState({ sent: false, err: '' });
+      }
     };
   }
 }
