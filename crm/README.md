@@ -43,7 +43,7 @@ Open each one in VS Code, press **Ctrl+A** (select all), then **Ctrl+C** (copy).
    **Write the password down now.** It is shown only once.
    (Lost it? Use **Grow Wings CRM → Reset founder password**.)
 
-The Sheet now has five tabs: **Users, Leads, Tasks, Activity, Settings**. Don't rename them or
+The Sheet now has eight tabs: **Users, Leads, Tasks, Activity, Settings, Projects, PTasks, Sessions**. Don't rename them or
 their column headings. You can read them any time, but make changes in the CRM, not in the Sheet.
 
 ## Step 3: Deploy the CRM as a web app
@@ -127,6 +127,30 @@ stage's `id` once leads use it. The follow-up gaps (1, 2 and 3 days) are in
 - **Discovery** opens the full **OPTIC** page. "Mark discovery done" needs every section
   (Outcome, Participants, Time, Infrastructure, Cost) to have at least one answer.
 - Every stage change closes the lead's open tasks, creates the next one and writes to the log.
+
+## Projects (after a deal is signed)
+
+- Clicking **Signed → Project** on a lead in **MOU & Onboarding** signs it and opens its new project straight away.
+  The project carries over the client, contact, deal value and owner, and starts with the standard checklist:
+  **14 Design, 12 Readiness and 7 Close tasks**. Design and Readiness tasks get due dates one after another from
+  today; Close tasks are dated after the last session once the schedule is imported.
+- Leads signed before Projects existed show a **Create project** button.
+- A project has four stages: **1 Design, 2 Readiness, 3 Sessions & attendance, 4 Close**.
+  Click the circle to tick a task; click the task to change anything (status, owner, dates, priority, depends on,
+  link, comment). A task that depends on an unfinished one shows **Blocked** and can't be ticked yet.
+- **Schedule:** in Sessions & attendance, click **Download template**, fill it in (tab **Schedule**; columns
+  Date, Batch, Module, Topic, Mode, Trainer(s), Hours; one row per day per batch; **Break** in Module for a gap),
+  then **Import schedule**. Re-importing keeps attendance already entered.
+- **Attendance** is entered once per day, per batch, like `24/25`. A missing entry after the session day shows as late.
+- **Import tasks (CSV)** offers to download the current list first (your backup, and the easiest way to edit in
+  Excel), then replaces all of the project's tasks with the file.
+- The **Projects** page opens on what's **Late** and **Due this week** (yours first), then a card per project with
+  its Design and Delivery progress. The 9am email includes late project tasks and missing attendance.
+- To change the starting checklist for new projects, edit `PROJECT_CHECKLIST` near the top of `Code.gs`.
+- Partners don't see Projects. Only founders can delete a project; anyone else can mark it complete.
+
+**Updating from the version without Projects:** paste the new `Code.gs` and `Index.html`, run
+**Grow Wings CRM → Set up / repair** once (it adds the three new tabs), then deploy a **New version**.
 
 ## Sheet menu
 

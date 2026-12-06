@@ -75,17 +75,21 @@
   Range.prototype.setNumberFormat = function (f) { this.s.formats.push(f); return this; };
   Range.prototype.setFontWeight = function () { return this; };
 
-  function Sheet(name) { this.name = name; this.data = []; this.formats = []; this.writes = 0; this.reads = 0; }
+  function Sheet(name) { this.name = name; this.data = []; this.formats = []; this.writes = 0; this.reads = 0; this.maxRows = 1000; }
   Sheet.prototype.getName = function () { return this.name; };
   Sheet.prototype.getLastRow = function () {
     for (var i = this.data.length - 1; i >= 0; i--) if ((this.data[i] || []).some(function (v) { return v !== '' && v !== undefined && v !== null; })) return i + 1;
     return 0;
   };
   Sheet.prototype.getLastColumn = function () { var m = 0; this.data.forEach(function (r) { for (var j = r.length - 1; j >= 0; j--) if (r[j] !== '' && r[j] !== undefined) { m = Math.max(m, j + 1); break; } }); return m; };
-  Sheet.prototype.getMaxRows = function () { return Math.max(1000, this.data.length); };
+  Sheet.prototype.getMaxRows = function () { return Math.max(this.maxRows, this.data.length); };
+  Sheet.prototype.insertRowsAfter = function (after, n) { this.maxRows += n; this.inserted = (this.inserted || 0) + n; };
   Sheet.prototype.getMaxColumns = function () { return Math.max(26, this.getLastColumn()); };
-  Sheet.prototype.getRange = function (r, c, nr, nc) { this.reads++; return new Range(this, r, c, nr || 1, nc || 1); };
-  Sheet.prototype.getDataRange = function () { return new Range(this, 1, 1, Math.max(this.getLastRow(), 1), Math.max(this.getLastColumn(), 1)); };
+  Sheet.prototype.getRange = function (r, c, nr, nc) {
+    if (r + (nr || 1) - 1 > this.getMaxRows()) throw new Error('The coordinates of the range are outside the dimensions of the sheet.');
+    return new Range(this, r, c, nr || 1, nc || 1);
+  };
+  Sheet.prototype.getDataRange = function () { this.reads++; return new Range(this, 1, 1, Math.max(this.getLastRow(), 1), Math.max(this.getLastColumn(), 1)); };
   Sheet.prototype.setFrozenRows = function () { return this; };
   Sheet.prototype.deleteRow = function (r) { this.data.splice(r - 1, 1); };
 

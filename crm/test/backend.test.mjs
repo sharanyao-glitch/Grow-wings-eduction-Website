@@ -389,7 +389,163 @@ test('one request opens the spreadsheet once and reads each tab once', () => {
   const readsBefore = Object.fromEntries(F.bound.sheets.map((s) => [s.name, s.reads]));
   call('getData', founderTok);
   assert.equal(F.bound.opens - before, 1);
-  for (const s of F.bound.sheets) assert.ok(s.reads - readsBefore[s.name] <= 2, s.name + ' read ' + (s.reads - readsBefore[s.name]) + ' times');
+  for (const s of F.bound.sheets) assert.ok(s.reads - readsBefore[s.name] <= 1, s.name + ' read ' + (s.reads - readsBefore[s.name]) + ' times');
+});
+
+// ------------------------------------------------------------------ projects
+const projOf = (leadId) => rows('Projects').find((p) => p.leadId === leadId);
+const ptasks = (pid) => rows('PTasks').filter((t) => t.projectId === pid);
+
+test('signing a lead creates its project with the full checklist, once', () => {
+  const p = projOf(F.apex);
+  assert.ok(p, 'project created when Apex was signed');
+  assert.match(p.id, /^PR-1\d\d$/);
+  assert.equal(p.client, 'Apex Motors');
+  assert.equal(p.status, 'active');
+  const t = ptasks(p.id);
+  assert.equal(t.length, 33);
+  assert.equal(t.filter((x) => x.phase === 'design').length, 14);
+  assert.equal(t.filter((x) => x.phase === 'ready').length, 12);
+  assert.equal(t.filter((x) => x.phase === 'close').length, 7);
+  assert.ok(t.filter((x) => x.phase !== 'close' && x.ongoing !== 'yes').every((x) => x.dueDate), 'design and readiness are dated');
+  assert.ok(t.filter((x) => x.phase === 'close').every((x) => !x.dueDate), 'close waits for the schedule');
+  const analyse = t.find((x) => x.title === 'Analyse feedback');
+  assert.equal(analyse.dependsOn, t.find((x) => x.title === 'Distribute feedback forms').id);
+  assert.ok(rows('Activity').some((a) => a.leadId === F.apex && /Project PR-/.test(a.text)));
+  // Apex was reopened and signed again earlier in these tests: still one project.
+  assert.equal(rows('Projects').filter((x) => x.leadId === F.apex).length, 1);
+  F.proj = p.id;
+});
+
+test('a lead signed before Projects existed can get its project', () => {
+  const id = call('saveLead', founderTok, { company: 'Old Win', stage: 'mou' }).id;
+  call('moveStage', founderTok, id, 'won');
+  const created = projOf(id);
+  call('deleteProject', founderTok, created.id);
+  assert.equal(projOf(id), undefined);
+  const r = call('createProjectForLead', teamTok, id);
+  assert.equal(projOf(id).id, r.id);
+  assert.equal(call('createProjectForLead', teamTok, id).id, r.id, 'no duplicate');
+  throws(() => call('createProjectForLead', teamTok, F.vertex), /Only signed leads/);
+});
+
+test('project template follows the programme', () => {
+  const id = call('saveLead', founderTok, { company: 'Summit College', stage: 'mou', details: { programme: 'Placement Bootcamp', finalValue: '650000' } }).id;
+  call('moveStage', founderTok, id, 'won');
+  const p = projOf(id);
+  assert.equal(p.template, 'Campus Programme');
+  assert.equal(p.name, 'Placement Bootcamp');
+  assert.equal(p.value, '650000');
+});
+
+test('project tasks: tick, dependencies block, edit and add', () => {
+  const t = ptasks(F.proj);
+  const analyse = t.find((x) => x.title === 'Analyse feedback');
+  throws(() => call('togglePTask', teamTok, analyse.id), /Blocked: “Distribute feedback forms”/);
+  const dist = t.find((x) => x.title === 'Distribute feedback forms');
+  call('togglePTask', teamTok, dist.id);
+  call('togglePTask', teamTok, analyse.id);
+  assert.equal(ptasks(F.proj).find((x) => x.id === analyse.id).status, 'Done');
+  call('togglePTask', teamTok, analyse.id);
+  assert.equal(ptasks(F.proj).find((x) => x.id === analyse.id).status, 'To do');
+  const r = call('savePTask', teamTok, { projectId: F.proj, title: 'Book hotel', phase: 'ready', dueDate: '2027-01-05', priority: 'High', link: 'https://drive.google.com/x' });
+  const added = ptasks(F.proj).find((x) => x.id === r.id);
+  assert.equal(added.assignee, 'kabir@growwings.in');
+  call('savePTask', teamTok, { id: r.id, status: 'Waiting on client', comment: 'Asked for dates' });
+  assert.equal(ptasks(F.proj).find((x) => x.id === r.id).status, 'Waiting on client');
+  throws(() => call('savePTask', teamTok, { id: r.id, dueDate: '5 Jan' }), /real dates/);
+  throws(() => call('savePTask', teamTok, { id: r.id, link: 'javascript:alert(1)' }), /https/);
+  throws(() => call('savePTask', teamTok, { id: r.id, dependsOn: r.id }), /this project/);
+  call('deletePTask', teamTok, r.id);
+  assert.equal(ptasks(F.proj).length, 33);
+});
+
+test('CSV import replaces all tasks, matching Depends on by task name', () => {
+  throws(() => call('replacePTasks', teamTok, F.proj, [{ task: 'X', stage: 'Lunch' }]), /Stage must be/);
+  throws(() => call('replacePTasks', teamTok, F.proj, [{ task: 'X', stage: 'Design', assignedTo: 'Nobody' }]), /not on the team/);
+  throws(() => call('replacePTasks', teamTok, F.proj, [{ task: 'X', stage: 'Design', dependsOn: 'Y' }]), /not a task in this file/);
+  assert.equal(ptasks(F.proj).length, 33, 'a bad file changes nothing');
+  call('replacePTasks', teamTok, F.proj, [
+    { task: 'Plan', stage: 'Design', assignedTo: 'Kabir', dueDate: '2027-01-10', status: 'Done', priority: 'High' },
+    { task: 'Build', stage: 'design', dependsOn: 'Plan', duration: '3 days' },
+    { task: 'Wrap up', stage: 'Close', status: 'doing' }
+  ]);
+  const t = ptasks(F.proj);
+  assert.equal(t.length, 3);
+  assert.equal(t.find((x) => x.title === 'Build').dependsOn, t.find((x) => x.title === 'Plan').id);
+  assert.equal(t.find((x) => x.title === 'Plan').assignee, 'kabir@growwings.in');
+  assert.equal(t.find((x) => x.title === 'Wrap up').status, 'Doing');
+});
+
+test('schedule import: sessions, dates, close tasks dated, attendance kept on re-import', () => {
+  throws(() => call('importSchedule', teamTok, F.proj, [{ date: '11/12/2026', module: 'M1' }]), /real date/);
+  const today = ctx.today_();
+  const past = ctx.dayPlus_(today, -3), future = ctx.dayPlus_(today, 10);
+  const sched = [
+    { date: past, batch: 'B1', module: 'M1: Discovering Myself', mode: 'Offline', trainers: 'Shar', hours: 4 },
+    { date: past, batch: 'B2', module: 'M1: Discovering Myself', mode: 'Offline', hours: 4 },
+    { date: ctx.dayPlus_(today, 3), batch: '', module: 'Break' },
+    { date: future, batch: 'B1', module: 'M2: Discovering Others', mode: 'Online', hours: 2 }
+  ];
+  call('importSchedule', teamTok, F.proj, sched);
+  let s = rows('Sessions').filter((x) => x.projectId === F.proj);
+  assert.equal(s.length, 4);
+  const p = rows('Projects').find((x) => x.id === F.proj);
+  assert.equal(p.startDate, past);
+  assert.equal(p.endDate, future);
+  const wrap = ptasks(F.proj).find((x) => x.title === 'Wrap up');
+  assert.equal(wrap.startDate, ctx.dayPlus_(future, 1), 'close task starts after the last session');
+  const b1 = s.find((x) => x.date === past && x.batch === 'B1');
+  throws(() => call('setAttendance', teamTok, b1.id, 'lots'), /number/);
+  throws(() => call('setAttendance', teamTok, b1.id, '26/25'), /More people/);
+  call('setAttendance', teamTok, b1.id, '24 / 25');
+  throws(() => call('setAttendance', teamTok, s.find((x) => x.date === future).id, '20'), /on or after the session day/);
+  throws(() => call('setAttendance', teamTok, s.find((x) => x.module === 'Break').id, '1'), /break/);
+  call('importSchedule', teamTok, F.proj, sched);
+  s = rows('Sessions').filter((x) => x.projectId === F.proj);
+  assert.equal(s.find((x) => x.date === past && x.batch === 'B1').attendance, '24/25', 'attendance survives a re-import');
+  assert.equal(s.find((x) => x.date === past && x.batch === 'B2').attendance, '');
+});
+
+test('daily email lists late project tasks and missing attendance', () => {
+  F.mail.length = 0;
+  call('runDigest_');
+  const all = F.mail.map((m) => m.htmlBody).join('\n');
+  assert.match(all, /Enter attendance: .* \(B2\)/);
+});
+
+test('roles: partners see no projects; only founders delete them', () => {
+  const d = call('getData', partnerTok);
+  assert.equal(d.projects.length, 0);
+  assert.equal(d.ptasks.length, 0);
+  throws(() => call('togglePTask', partnerTok, ptasks(F.proj)[0].id), /access/);
+  throws(() => call('deleteProject', teamTok, F.proj), /access/);
+  const r = call('createProject', teamTok, { name: 'Workshop for Orbit', client: 'Orbit Tech', template: 'Workshop / One-time' });
+  assert.equal(ptasks(r.id).length, 33);
+  call('saveProject', teamTok, { id: r.id, folder: 'https://drive.google.com/folder', status: 'complete' });
+  throws(() => call('saveProject', teamTok, { id: r.id, folder: 'drive' }), /https/);
+  call('deleteProject', founderTok, r.id);
+  assert.equal(ptasks(r.id).length, 0);
+  assert.equal(rows('Sessions').filter((x) => x.projectId === r.id).length, 0);
+});
+
+test('a tab grows past its last row without errors, kept as plain text', () => {
+  const sh = sheet('Activity');
+  sh.maxRows = sh.data.length; // full
+  call('addNote', founderTok, F.apex, 'Fills the sheet');
+  assert.equal(sh.inserted, 500);
+  assert.ok(sh.formats.includes('@'));
+  call('addNote', founderTok, F.apex, 'And one more');
+  assert.equal(sh.inserted, 500, 'no second insert needed');
+});
+
+test('a write is visible to the rest of the same request without re-reading', () => {
+  ctx.CTX_ = null;
+  const reads = sheet('Tasks').reads;
+  ctx.rows_('Tasks');
+  ctx.addTask_(null, 'manual', 'Same-request check', new Date().toISOString(), 'founder@growwings.in');
+  assert.ok(ctx.rows_('Tasks').some((t) => t.title === 'Same-request check'));
+  assert.equal(sheet('Tasks').reads - reads, 1);
 });
 
 test('opening a copied Sheet re-points the CRM to it', () => {

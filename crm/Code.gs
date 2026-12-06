@@ -80,7 +80,7 @@ var STAGES = [
     id: 'mou', label: 'MOU & Onboarding', hint: 'Final value · MOU · start',
     statuses: ['Not sent', 'Sent', 'Signed'],
     action: 'Get the MOU signed', followUp: 'MOU signature from {contact}',
-    yes: 'Signed → Won', no: 'No reply → Ping later',
+    yes: 'Signed → Project', no: 'No reply → Ping later',
     fields: [
       { key: 'finalValue', label: 'Final value (₹)', type: 'money' },
       { key: 'paymentTerms', label: 'Payment terms', type: 'text' },
@@ -172,6 +172,68 @@ var DEFAULT_SETTINGS = {
   programmes: 'StepUp!, First Chair, SpeakUp!, The Customer Advantage, Better Together, Final Year Sprint, Placement Bootcamp, SkillsIRL'
 };
 
+// ----------------------------------------------------------------------------
+// PROJECTS (post-sales). A signed lead becomes a project with this checklist.
+// ----------------------------------------------------------------------------
+
+var PROJECT_TEMPLATES = ['Corporate Training', 'First-Time Manager Programme', 'Campus Programme', 'Workshop / One-time', 'Custom Project'];
+
+/** The four project stages. Sessions has no tasks: it holds the imported schedule and attendance. */
+var PROJECT_PHASES = [
+  { id: 'design', label: 'Design', group: 'Design' },
+  { id: 'ready', label: 'Readiness', group: 'Delivery' },
+  { id: 'sessions', label: 'Sessions & attendance', group: 'Delivery' },
+  { id: 'close', label: 'Close', group: 'Delivery' }
+];
+var PTASK_STATUSES = ['To do', 'Doing', 'Waiting on internal', 'Waiting on client', 'Done'];
+var PRIORITIES = ['High', 'Medium', 'Low'];
+
+/**
+ * Starting checklist for every template (edit here to change it for new projects).
+ * days = estimated duration; after = the task it depends on; ongoing = left out of progress.
+ */
+var PROJECT_CHECKLIST = {
+  design: [
+    { t: 'Kick-off: client signs off schedule, trainers, batch size', days: 1, pri: 'High' },
+    { t: 'Create common project folder', days: 1 },
+    { t: 'Set internal timelines in tracker', days: 1 },
+    { t: 'Prepare detailed budget sheet', days: 2 },
+    { t: 'Internal check-ins', ongoing: true },
+    { t: 'Draft outline of each module', days: 3 },
+    { t: 'Prepare facilitator guide', days: 3 },
+    { t: 'Design learner workbook', days: 4 },
+    { t: 'Create session PPTs', days: 4 },
+    { t: 'Develop assessments and assignments', days: 3 },
+    { t: 'Internal content review', days: 2 },
+    { t: 'Incorporate feedback and finalise', days: 2 },
+    { t: 'Store material in content folders', days: 1 },
+    { t: 'Client design approval', days: 1, pri: 'High' }
+  ],
+  ready: [
+    { t: 'Identify and finalise trainers', days: 7 },
+    { t: 'Facilitator MOU signed', days: 2 },
+    { t: 'Train-the-Trainer session', days: 1 },
+    { t: 'Session plans and delivery scripts', days: 1 },
+    { t: 'Trainer dry run', days: 2 },
+    { t: 'Add trainers to channels', days: 1 },
+    { t: 'Venue recce (offline days)', days: 2 },
+    { t: 'Confirm venue', days: 1, pri: 'High' },
+    { t: 'Calendar invites to trainers and client', days: 1 },
+    { t: 'Assign SPOC for each session day', days: 1 },
+    { t: 'Prepare attendance tracker', days: 1 },
+    { t: 'Email final timelines & logistics to client', days: 1 }
+  ],
+  close: [
+    { t: 'Distribute feedback forms', days: 1 },
+    { t: 'Analyse feedback', days: 2, after: 'Distribute feedback forms' },
+    { t: 'Final programme report', days: 2, after: 'Analyse feedback' },
+    { t: 'Share report with client and team', days: 1, after: 'Final programme report' },
+    { t: 'Client debrief', days: 1, after: 'Final programme report' },
+    { t: 'Trainer reflections', days: 2 },
+    { t: 'Update central feedback tracker', days: 1 }
+  ]
+};
+
 var APP_NAME = 'Grow Wings CRM';
 var FAVICON_URL = 'https://www.growwings.in/assets/img/ebc6bd594dc2b99c923776fd8ef47649.png';
 var ROLES = ['founder', 'team', 'partner'];
@@ -197,15 +259,21 @@ var SCHEMA = {
     'parkedFrom', 'revisitOn', 'deadReason', 'deadFrom', 'closedAt'],
   Tasks: ['id', 'leadId', 'title', 'kind', 'stage', 'dueAt', 'assignee', 'status', 'createdAt', 'doneAt', 'doneBy'],
   Activity: ['id', 'leadId', 'at', 'who', 'kind', 'text'],
-  Settings: ['key', 'value']
+  Settings: ['key', 'value'],
+  Projects: ['id', 'leadId', 'name', 'client', 'template', 'owner', 'contact', 'value', 'startDate', 'endDate', 'folder',
+    'status', 'createdAt', 'updatedAt', 'createdBy', 'scheduleAt', 'scheduleBy'],
+  PTasks: ['id', 'projectId', 'title', 'phase', 'assignee', 'startDate', 'dueDate', 'duration', 'status', 'priority',
+    'dependsOn', 'link', 'comment', 'ongoing', 'sort', 'createdAt', 'doneAt', 'doneBy'],
+  Sessions: ['id', 'projectId', 'date', 'batch', 'module', 'topic', 'mode', 'trainers', 'hours', 'attendance', 'attAt', 'attBy', 'sort']
 };
 var JSON_COLS = { touches: [], details: {}, optic: {}, versions: [] };
 
-// Per-request cache: the spreadsheet is opened once and each tab read at most once.
+// Per-request cache: the spreadsheet is opened once, each tab is read in a single call,
+// and writes update that copy in place, so a request never re-reads a tab it changed.
 var CTX_ = null;
 
 function ctx_() {
-  if (!CTX_) CTX_ = { ss: openSpreadsheet_(), rows: {}, heads: {}, sheets: {} };
+  if (!CTX_) CTX_ = { ss: openSpreadsheet_(), rows: {}, heads: {}, sheets: {}, last: {}, max: {} };
   return CTX_;
 }
 
@@ -219,17 +287,17 @@ function openSpreadsheet_() {
   return ss;
 }
 
-/** Returns the tab, creating it or adding missing columns if needed. */
-function sheet_(name) {
+/** Reads a whole tab in one call, creating the tab or any missing columns on the way. */
+function load_(name) {
   var c = ctx_();
-  if (c.sheets[name]) return c.sheets[name];
-  var sh = c.ss.getSheetByName(name);
+  if (c.rows[name]) return;
+  var sh = c.sheets[name] || c.ss.getSheetByName(name);
   if (!sh) sh = c.ss.insertSheet(name);
-  var want = SCHEMA[name];
-  var lastCol = Math.max(sh.getLastColumn(), 1);
-  var head = sh.getRange(1, 1, 1, lastCol).getValues()[0].map(String);
-  if (head.length === 1 && head[0] === '') head = [];
-  var missing = want.filter(function (h) { return head.indexOf(h) < 0; });
+  c.sheets[name] = sh;
+  var vals = sh.getDataRange().getValues();
+  var head = (vals[0] || []).map(String);
+  while (head.length && head[head.length - 1] === '') head.pop();
+  var missing = SCHEMA[name].filter(function (h) { return head.indexOf(h) < 0; });
   if (missing.length) {
     sh.getRange(1, head.length + 1, 1, missing.length).setNumberFormat('@').setValues([missing]);
     head = head.concat(missing);
@@ -237,32 +305,23 @@ function sheet_(name) {
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, head.length).setFontWeight('bold');
   }
-  c.sheets[name] = sh;
+  var out = [];
+  for (var i = 1; i < vals.length; i++) {
+    var r = vals[i];
+    if (r.every(function (v) { return v === '' || v === null; })) continue;
+    var o = { _row: i + 1 };
+    for (var j = 0; j < head.length; j++) o[head[j]] = r[j] === null || r[j] === undefined ? '' : String(r[j]);
+    out.push(o);
+  }
   c.heads[name] = head;
-  return sh;
+  c.last[name] = Math.max(vals.length, 1);
+  c.rows[name] = out;
 }
 
+function sheet_(name) { load_(name); return ctx_().sheets[name]; }
+
 /** All rows of a tab as objects (strings), each with its sheet row number in `_row`. */
-function rows_(name) {
-  var c = ctx_();
-  if (c.rows[name]) return c.rows[name];
-  var sh = sheet_(name);
-  var head = c.heads[name];
-  var last = sh.getLastRow();
-  var out = [];
-  if (last > 1) {
-    var vals = sh.getRange(2, 1, last - 1, head.length).getValues();
-    for (var i = 0; i < vals.length; i++) {
-      var r = vals[i];
-      if (r.every(function (v) { return v === '' || v === null; })) continue;
-      var o = { _row: i + 2 };
-      for (var j = 0; j < head.length; j++) o[head[j]] = r[j] === null || r[j] === undefined ? '' : String(r[j]);
-      out.push(o);
-    }
-  }
-  c.rows[name] = out;
-  return out;
-}
+function rows_(name) { load_(name); return ctx_().rows[name]; }
 
 /** Stops cell text being read as a formula. */
 function cell_(v) {
@@ -271,15 +330,30 @@ function cell_(v) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
-/** Inserts (no _row) or updates (with _row) one row. */
+/** Inserts (no _row) or updates (with _row) one row, and keeps the request's copy in step. */
 function write_(name, obj) {
-  var sh = sheet_(name);
-  var head = ctx_().heads[name];
+  load_(name);
+  var c = ctx_(), sh = c.sheets[name], head = c.heads[name];
   var row = head.map(function (h) { return cell_(obj[h]); });
-  var r = obj._row || Math.max(sh.getLastRow(), 1) + 1;
-  sh.getRange(r, 1, 1, head.length).setNumberFormat('@').setValues([row]);
+  var r = obj._row;
+  if (!r) {
+    r = c.last[name] + 1;
+    if (!c.max[name]) c.max[name] = sh.getMaxRows();
+    if (r > c.max[name]) {
+      // Grow the tab in steps of 500 rows, kept as plain text.
+      sh.insertRowsAfter(c.max[name], 500);
+      sh.getRange(c.max[name] + 1, 1, 500, Math.max(sh.getMaxColumns(), head.length)).setNumberFormat('@');
+      c.max[name] += 500;
+    }
+    c.last[name] = r;
+  }
+  sh.getRange(r, 1, 1, head.length).setValues([row]);
   obj._row = r;
-  delete ctx_().rows[name];
+  var copy = { _row: r };
+  head.forEach(function (h, j) { copy[h] = row[j].charAt(0) === "'" ? row[j].slice(1) : row[j]; });
+  var list = c.rows[name];
+  for (var i = 0; i < list.length; i++) if (list[i]._row === r) { list[i] = copy; return obj; }
+  list.push(copy);
   return obj;
 }
 
@@ -555,7 +629,10 @@ function auth_(token, roles, allowMustChange) {
   if (u.pwChangedAt && Date.parse(u.pwChangedAt) > s.at) throw new Error('AUTH: Your password was changed. Please sign in again.');
   if (u.mustChange === 'yes' && !allowMustChange) throw new Error('AUTH: Please set a new password first.');
   if (roles && roles.indexOf(u.role) < 0) throw new Error('You don’t have access to do that.');
-  cache.put('s:' + token, raw, SESSION_SECONDS);
+  if (!s.seen || Date.now() - s.seen > 15 * 60000) {
+    s.seen = Date.now();
+    cache.put('s:' + token, JSON.stringify(s), SESSION_SECONDS);
+  }
   return u;
 }
 
@@ -634,7 +711,11 @@ function data_(u) {
   return {
     me: { email: u.email, name: u.name, role: u.role },
     config: { stages: STAGES, hold: HOLD, won: WON, dead: DEAD, optic: OPTIC, gaps: FOLLOW_UP_GAPS_DAYS, topics: WEB_TOPICS, timeZone: tz_() },
-    settings: shared, users: users, leads: leads, tasks: tasks, activity: activity, serverNow: now_()
+    settings: shared, users: users, leads: leads, tasks: tasks, activity: activity, serverNow: now_(),
+    projects: u.role === 'partner' ? [] : rows_('Projects').map(strip_),
+    ptasks: u.role === 'partner' ? [] : rows_('PTasks').map(strip_),
+    sessions: u.role === 'partner' ? [] : rows_('Sessions').map(strip_),
+    pconfig: { templates: PROJECT_TEMPLATES, phases: PROJECT_PHASES, statuses: PTASK_STATUSES, priorities: PRIORITIES }
   };
 }
 
@@ -768,6 +849,7 @@ function moveLead_(lead, to, extra, u) {
     lead.closedAt = now_();
     saveLeadRow_(lead);
     log_(lead.id, who, 'stage', 'Signed. Deal won' + (lead.details.finalValue ? ' at ₹' + lead.details.finalValue : '') + '.');
+    createProjectFromLead_(lead, who);
     return lead;
   }
   var target = stageById_(to);
@@ -911,6 +993,344 @@ function toggleTask(token, taskId) {
 }
 
 // ============================================================================
+// 7b. PROJECTS (post-sales)
+// ============================================================================
+
+function isDay_(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) && !isNaN(Date.parse(s)); }
+function dayPlus_(day, n) { return new Date(Date.parse(day + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+
+function findProject_(id) {
+  var p = rows_('Projects').filter(function (x) { return x.id === id; })[0];
+  if (!p) throw new Error('That project no longer exists. Refresh to see the latest.');
+  return p;
+}
+
+function nextProjectId_() {
+  var s = settings_();
+  var max = Math.max(100, parseInt(s.lastProjectNumber, 10) || 0);
+  rows_('Projects').forEach(function (r) { var m = /(\d+)\s*$/.exec(r.id || ''); if (m) max = Math.max(max, parseInt(m[1], 10)); });
+  setSetting_('lastProjectNumber', String(max + 1));
+  return 'PR-' + (max + 1);
+}
+
+function guessTemplate_(lead) {
+  var prog = String((lead.details && lead.details.programme) || '').toLowerCase();
+  var topic = String(lead.topic || '').toLowerCase();
+  if (/first chair|first-time manager/.test(prog)) return 'First-Time Manager Programme';
+  if (/campus|placement|final year|skillsirl/.test(prog) || /campus/.test(topic)) return 'Campus Programme';
+  if (/workshop/.test(prog)) return 'Workshop / One-time';
+  return 'Corporate Training';
+}
+
+/** Builds a project and its starting checklist. Design and Readiness get due dates now; Close waits for the schedule. */
+function makeProject_(info, who) {
+  var today = today_();
+  var p = write_('Projects', {
+    id: nextProjectId_(), leadId: info.leadId || '', name: clip_(info.name, 120) || 'New project', client: clip_(info.client, 160),
+    template: PROJECT_TEMPLATES.indexOf(info.template) >= 0 ? info.template : PROJECT_TEMPLATES[0],
+    owner: String(info.owner || '').toLowerCase(), contact: clip_(info.contact, 160), value: clip_(String(info.value || ''), 30).replace(/[^\d.]/g, ''),
+    startDate: '', endDate: '', folder: '', status: 'active', createdAt: now_(), updatedAt: now_(), createdBy: who || '', scheduleAt: '', scheduleBy: ''
+  });
+  var sort = 0, cursor = today;
+  ['design', 'ready', 'close'].forEach(function (phase) {
+    var ids = {};
+    PROJECT_CHECKLIST[phase].forEach(function (c) {
+      var start = '', due = '';
+      if (phase !== 'close' && !c.ongoing) { start = cursor; due = dayPlus_(cursor, Math.max(0, (c.days || 1) - 1)); cursor = dayPlus_(due, 1); }
+      var t = write_('PTasks', {
+        id: uid_(), projectId: p.id, title: c.t, phase: phase, assignee: p.owner, startDate: start, dueDate: due,
+        duration: c.ongoing ? 'Ongoing' : (c.days || 1) + ((c.days || 1) === 1 ? ' day' : ' days'),
+        status: 'To do', priority: c.pri || 'Medium', dependsOn: c.after && ids[c.after] ? ids[c.after] : '', link: '', comment: '',
+        ongoing: c.ongoing ? 'yes' : '', sort: String(++sort), createdAt: now_(), doneAt: '', doneBy: ''
+      });
+      ids[c.t] = t.id;
+    });
+  });
+  return p;
+}
+
+function createProjectFromLead_(lead, who) {
+  var existing = rows_('Projects').filter(function (p) { return p.leadId === lead.id; })[0];
+  if (existing) return existing;
+  var d = lead.details || {};
+  var p = makeProject_({
+    leadId: lead.id, name: d.programme || lead.company || lead.contactName, client: lead.company || lead.contactName,
+    template: guessTemplate_(lead), owner: lead.owner, contact: [lead.contactName, lead.contactRole].filter(Boolean).join(', '),
+    value: d.finalValue || lead.dealValue || d.proposalValue || ''
+  }, who);
+  log_(lead.id, who || 'CRM', 'project', 'Project ' + p.id + ' created with the starting checklist.');
+  return p;
+}
+
+/** For a lead signed before Projects existed: creates its project now. */
+function createProjectForLead(token, leadId) {
+  var u = auth_(token, ['founder', 'team']);
+  return withLock_(function () {
+    var lead = findLead_(leadId);
+    if (lead.stage !== WON.id) throw new Error('Only signed leads get a project.');
+    var p = createProjectFromLead_(lead, u.name || u.email);
+    return { id: p.id, data: data_(u) };
+  });
+}
+
+function createProject(token, input) {
+  var u = auth_(token, ['founder', 'team']);
+  input = input || {};
+  if (!clip_(input.name, 120)) throw new Error('Give the project a name.');
+  if (input.owner && !findUser_(input.owner)) throw new Error('Pick the owner from the team.');
+  return withLock_(function () {
+    var p = makeProject_({ name: input.name, client: input.client, template: input.template, owner: input.owner || u.email, contact: input.contact, value: input.value }, u.name || u.email);
+    return { id: p.id, data: data_(u) };
+  });
+}
+
+var PROJECT_EDITABLE = ['name', 'client', 'template', 'owner', 'contact', 'value', 'folder', 'status'];
+
+function saveProject(token, input) {
+  var u = auth_(token, ['founder', 'team']);
+  input = input || {};
+  return withLock_(function () {
+    var p = findProject_(input.id);
+    PROJECT_EDITABLE.forEach(function (k) { if (input[k] !== undefined) p[k] = clip_(input[k], 300); });
+    if (!p.name) throw new Error('Give the project a name.');
+    if (PROJECT_TEMPLATES.indexOf(p.template) < 0) p.template = PROJECT_TEMPLATES[0];
+    p.owner = String(p.owner || '').toLowerCase();
+    if (p.owner && !findUser_(p.owner)) throw new Error('Pick the owner from the team.');
+    if (p.folder && !/^https?:\/\//i.test(p.folder)) throw new Error('The folder link should start with https://');
+    p.value = String(p.value || '').replace(/[^\d.]/g, '');
+    p.status = p.status === 'complete' ? 'complete' : 'active';
+    p.updatedAt = now_();
+    write_('Projects', p);
+    return data_(u);
+  });
+}
+
+function deleteProject(token, id) {
+  var u = auth_(token, ['founder']);
+  return withLock_(function () {
+    var p = findProject_(id);
+    deleteRows_('PTasks', rows_('PTasks').filter(function (t) { return t.projectId === id; }).map(function (t) { return t._row; }));
+    deleteRows_('Sessions', rows_('Sessions').filter(function (x) { return x.projectId === id; }).map(function (x) { return x._row; }));
+    deleteRows_('Projects', [p._row]);
+    return data_(u);
+  });
+}
+
+function setPStatus_(t, status, projectTasks, by) {
+  if (PTASK_STATUSES.indexOf(status) < 0) throw new Error('Unknown status.');
+  if (status !== 'To do' && t.dependsOn) {
+    var dep = projectTasks.filter(function (x) { return x.id === t.dependsOn; })[0];
+    if (dep && dep.status !== 'Done') throw new Error('Blocked: “' + dep.title + '” has to be done first.');
+  }
+  if (status === 'Done' && t.status !== 'Done') { t.doneAt = now_(); t.doneBy = by || ''; }
+  if (status !== 'Done') { t.doneAt = ''; t.doneBy = ''; }
+  t.status = status;
+}
+
+function cleanPTask_(t, input, projectTasks, by) {
+  if (input.title !== undefined) t.title = clip_(input.title, 300);
+  if (!t.title) throw new Error('Give the task a name.');
+  if (input.phase !== undefined) t.phase = input.phase;
+  if (['design', 'ready', 'close'].indexOf(t.phase) < 0) throw new Error('Pick the stage: Design, Readiness or Close.');
+  if (input.assignee !== undefined) t.assignee = clip_(input.assignee, 200).toLowerCase();
+  if (t.assignee && !findUser_(t.assignee)) throw new Error('Pick someone from the team.');
+  ['startDate', 'dueDate'].forEach(function (k) {
+    if (input[k] !== undefined) t[k] = String(input[k] || '');
+    if (t[k] && !isDay_(t[k])) throw new Error('Dates must be real dates.');
+  });
+  if (t.startDate && t.dueDate && t.startDate > t.dueDate) throw new Error('The due date is before the start date.');
+  if (input.duration !== undefined) t.duration = clip_(input.duration, 60);
+  if (input.comment !== undefined) t.comment = clip_(input.comment, 4000);
+  if (input.link !== undefined) {
+    t.link = clip_(input.link, 500);
+    if (t.link && !/^https?:\/\//i.test(t.link)) throw new Error('Links should start with https://');
+  }
+  if (input.priority !== undefined) t.priority = input.priority;
+  if (PRIORITIES.indexOf(t.priority) < 0) t.priority = 'Medium';
+  if (input.ongoing !== undefined) t.ongoing = input.ongoing ? 'yes' : '';
+  if (input.dependsOn !== undefined) {
+    t.dependsOn = String(input.dependsOn || '');
+    if (t.dependsOn && (t.dependsOn === t.id || !projectTasks.some(function (x) { return x.id === t.dependsOn; }))) throw new Error('Pick a task from this project to depend on.');
+  }
+  if (input.status !== undefined) setPStatus_(t, input.status, projectTasks, by);
+}
+
+/** Adds a project task (no id) or updates one. */
+function savePTask(token, input) {
+  var u = auth_(token, ['founder', 'team']);
+  input = input || {};
+  return withLock_(function () {
+    var t;
+    if (input.id) {
+      t = rows_('PTasks').filter(function (x) { return x.id === input.id; })[0];
+      if (!t) throw new Error('That task no longer exists.');
+    } else {
+      var p = findProject_(input.projectId);
+      var mine = rows_('PTasks').filter(function (x) { return x.projectId === p.id; });
+      t = { id: uid_(), projectId: p.id, title: '', phase: 'design', assignee: u.email.toLowerCase(), startDate: '', dueDate: '', duration: '', status: 'To do',
+        priority: 'Medium', dependsOn: '', link: '', comment: '', ongoing: '', createdAt: now_(), doneAt: '', doneBy: '',
+        sort: String(mine.reduce(function (m, x) { return Math.max(m, parseInt(x.sort, 10) || 0); }, 0) + 1) };
+    }
+    var siblings = rows_('PTasks').filter(function (x) { return x.projectId === t.projectId; });
+    cleanPTask_(t, input, siblings, u.email);
+    write_('PTasks', t);
+    return { id: t.id, data: data_(u) };
+  });
+}
+
+/** One-click tick: Done, or back to To do. */
+function togglePTask(token, id) {
+  var u = auth_(token, ['founder', 'team']);
+  return withLock_(function () {
+    var t = rows_('PTasks').filter(function (x) { return x.id === id; })[0];
+    if (!t) throw new Error('That task no longer exists.');
+    var siblings = rows_('PTasks').filter(function (x) { return x.projectId === t.projectId; });
+    setPStatus_(t, t.status === 'Done' ? 'To do' : 'Done', siblings, u.email);
+    write_('PTasks', t);
+    return data_(u);
+  });
+}
+
+function deletePTask(token, id) {
+  var u = auth_(token, ['founder', 'team']);
+  return withLock_(function () {
+    var t = rows_('PTasks').filter(function (x) { return x.id === id; })[0];
+    if (!t) throw new Error('That task no longer exists.');
+    rows_('PTasks').filter(function (x) { return x.dependsOn === id; }).forEach(function (x) { x.dependsOn = ''; write_('PTasks', x); });
+    deleteRows_('PTasks', [t._row]);
+    return data_(u);
+  });
+}
+
+/**
+ * Replaces every task in a project (CSV import). Each row: task, stage, assignedTo, startDate,
+ * dueDate, duration, status, priority, dependsOn (a task name in the same file), link, comment.
+ */
+function replacePTasks(token, projectId, rows) {
+  var u = auth_(token, ['founder', 'team']);
+  if (!Array.isArray(rows) || !rows.length) throw new Error('The file has no tasks.');
+  if (rows.length > 500) throw new Error('That’s more than 500 tasks. Split the file.');
+  return withLock_(function () {
+    var p = findProject_(projectId);
+    var phaseOf = function (s) {
+      s = String(s || '').toLowerCase();
+      if (/design/.test(s)) return 'design';
+      if (/ready|readiness|logistic/.test(s)) return 'ready';
+      if (/close|closing/.test(s)) return 'close';
+      return '';
+    };
+    var built = [], byTitle = {};
+    rows.forEach(function (r, i) {
+      var line = 'Row ' + (i + 2) + ': ';
+      var phase = phaseOf(r.stage);
+      if (!clip_(r.task, 300)) throw new Error(line + 'the Task column is empty.');
+      if (!phase) throw new Error(line + 'Stage must be Design, Readiness or Close.');
+      var who = clip_(r.assignedTo, 200).toLowerCase();
+      var user = who ? rows_('Users').filter(function (x) { return x.email.toLowerCase() === who || x.name.toLowerCase() === who; })[0] : null;
+      if (who && !user) throw new Error(line + '“' + r.assignedTo + '” is not on the team.');
+      var status = PTASK_STATUSES.filter(function (x) { return x.toLowerCase() === String(r.status || 'To do').trim().toLowerCase(); })[0];
+      if (!status) throw new Error(line + 'Status must be one of: ' + PTASK_STATUSES.join(', ') + '.');
+      var t = { id: uid_(), projectId: p.id, title: clip_(r.task, 300), phase: phase, assignee: user ? user.email.toLowerCase() : '',
+        startDate: '', dueDate: '', duration: clip_(r.duration, 60), status: status, priority: 'Medium', dependsOn: '', link: '',
+        comment: clip_(r.comment, 4000), ongoing: /ongoing/i.test(String(r.duration || '')) ? 'yes' : '', sort: String(i + 1),
+        createdAt: now_(), doneAt: status === 'Done' ? now_() : '', doneBy: status === 'Done' ? u.email : '' };
+      ['startDate', 'dueDate'].forEach(function (k) {
+        var v = String(r[k] || '').trim();
+        if (v && !isDay_(v)) throw new Error(line + (k === 'startDate' ? 'Start date' : 'Due date') + ' must be a date like 2027-01-15.');
+        t[k] = v;
+      });
+      var pri = PRIORITIES.filter(function (x) { return x.toLowerCase() === String(r.priority || '').trim().toLowerCase(); })[0];
+      if (pri) t.priority = pri;
+      var link = clip_(r.link, 500);
+      if (link && !/^https?:\/\//i.test(link)) throw new Error(line + 'Link should start with https://');
+      t.link = link;
+      t._dep = clip_(r.dependsOn, 300);
+      built.push(t);
+      if (!byTitle[t.title.toLowerCase()]) byTitle[t.title.toLowerCase()] = t.id;
+    });
+    built.forEach(function (t, i) {
+      if (t._dep) {
+        var id = byTitle[t._dep.toLowerCase()];
+        if (!id || id === t.id) throw new Error('Row ' + (i + 2) + ': “' + t._dep + '” in Depends on is not a task in this file.');
+        t.dependsOn = id;
+      }
+      delete t._dep;
+    });
+    deleteRows_('PTasks', rows_('PTasks').filter(function (t) { return t.projectId === p.id; }).map(function (t) { return t._row; }));
+    built.forEach(function (t) { write_('PTasks', t); });
+    return data_(u);
+  });
+}
+
+/**
+ * Replaces a project's schedule from the standard Excel (one row per day, per batch):
+ * date (YYYY-MM-DD), batch, module ("Break" for gaps), topic, mode, trainers, hours.
+ * Attendance already entered for the same day and batch is kept.
+ */
+function importSchedule(token, projectId, rows) {
+  var u = auth_(token, ['founder', 'team']);
+  if (!Array.isArray(rows) || !rows.length) throw new Error('The schedule has no rows.');
+  if (rows.length > 1000) throw new Error('That’s more than 1,000 rows.');
+  return withLock_(function () {
+    var p = findProject_(projectId);
+    var old = {};
+    rows_('Sessions').filter(function (x) { return x.projectId === p.id; }).forEach(function (x) { old[x.date + '|' + x.batch.toLowerCase()] = x; });
+    var clean = rows.map(function (r, i) {
+      var date = String(r.date || '').trim();
+      if (!isDay_(date)) throw new Error('Row ' + (i + 2) + ': Date must be a real date.');
+      if (!clip_(r.module, 200)) throw new Error('Row ' + (i + 2) + ': Module is empty (write “Break” for a gap).');
+      return { date: date, batch: clip_(r.batch, 60), module: clip_(r.module, 200), topic: clip_(r.topic, 300), mode: clip_(r.mode, 60),
+        trainers: clip_(r.trainers, 200), hours: clip_(String(r.hours === undefined ? '' : r.hours), 10) };
+    }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.batch.localeCompare(b.batch); });
+    deleteRows_('Sessions', rows_('Sessions').filter(function (x) { return x.projectId === p.id; }).map(function (x) { return x._row; }));
+    clean.forEach(function (r, i) {
+      var prev = old[r.date + '|' + r.batch.toLowerCase()];
+      write_('Sessions', { id: uid_(), projectId: p.id, date: r.date, batch: r.batch, module: r.module, topic: r.topic, mode: r.mode,
+        trainers: r.trainers, hours: r.hours, attendance: prev ? prev.attendance : '', attAt: prev ? prev.attAt : '', attBy: prev ? prev.attBy : '', sort: String(i + 1) });
+    });
+    var days = clean.filter(function (r) { return !/^break$/i.test(r.module); }).map(function (r) { return r.date; });
+    if (days.length) {
+      p.startDate = days[0];
+      p.endDate = days[days.length - 1];
+      // Close tasks are dated from the last session.
+      var cursor = dayPlus_(p.endDate, 1);
+      rows_('PTasks').filter(function (t) { return t.projectId === p.id && t.phase === 'close' && t.status !== 'Done'; })
+        .sort(function (a, b) { return (parseInt(a.sort, 10) || 0) - (parseInt(b.sort, 10) || 0); })
+        .forEach(function (t) {
+          var n = Math.max(1, parseInt(t.duration, 10) || 1);
+          t.startDate = cursor;
+          t.dueDate = dayPlus_(cursor, n - 1);
+          cursor = dayPlus_(t.dueDate, 1);
+          write_('PTasks', t);
+        });
+    }
+    p.scheduleAt = now_();
+    p.scheduleBy = u.name || u.email;
+    p.updatedAt = now_();
+    write_('Projects', p);
+    return data_(u);
+  });
+}
+
+/** Attendance for one session day: "24" or "24/25". Empty clears it. */
+function setAttendance(token, sessionId, value) {
+  var u = auth_(token, ['founder', 'team']);
+  value = String(value || '').replace(/\s+/g, '');
+  if (value && !/^\d{1,4}(\/\d{1,4})?$/.test(value)) throw new Error('Write attendance as a number, like 24 or 24/25.');
+  var m = /^(\d+)\/(\d+)$/.exec(value);
+  if (m && parseInt(m[1], 10) > parseInt(m[2], 10)) throw new Error('More people present than in the batch.');
+  return withLock_(function () {
+    var x = rows_('Sessions').filter(function (r) { return r.id === sessionId; })[0];
+    if (!x) throw new Error('That session no longer exists. Re-import the schedule.');
+    if (/^break$/i.test(x.module)) throw new Error('No attendance on a break day.');
+    if (x.date > today_()) throw new Error('Attendance is recorded on or after the session day.');
+    x.attendance = value; x.attAt = value ? now_() : ''; x.attBy = value ? (u.name || u.email) : '';
+    write_('Sessions', x);
+    return data_(u);
+  });
+}
+
+// ============================================================================
 // 8. TEAM AND SETTINGS (founder only)
 // ============================================================================
 
@@ -1047,18 +1467,32 @@ function dailyDigest(e) {
 
 function runDigest_() {
   var s = settings_();
-  var endToday = Date.parse(today_() + 'T23:59:59' + offset_());
-  var open = rows_('Tasks').filter(function (t) { return t.status === 'open' && Date.parse(t.dueAt) <= endToday; });
-  if (!open.length) return 0;
-  var leads = {};
+  var today = today_();
+  var endToday = Date.parse(today + 'T23:59:59' + offset_());
+  var startToday = Date.parse(today + 'T00:00:00' + offset_());
+  var leads = {}, projects = {};
   leads_().forEach(function (l) { leads[l.id] = l; });
-  var line = function (t) {
+  rows_('Projects').forEach(function (p) { projects[p.id] = p; });
+  var items = [];
+  rows_('Tasks').filter(function (t) { return t.status === 'open' && Date.parse(t.dueAt) <= endToday; }).forEach(function (t) {
     var l = leads[t.leadId];
-    var late = Date.parse(t.dueAt) < Date.parse(today_() + 'T00:00:00' + offset_());
-    return '<li>' + (late ? '<b style="color:#b42318">Overdue</b> · ' : '') + esc_(t.title) + (l ? ' · ' + esc_(l.company || l.contactName) + ' (' + esc_(l.id) + ')' : '') + '</li>';
-  };
+    items.push({ who: t.assignee, late: Date.parse(t.dueAt) < startToday,
+      text: esc_(t.title) + (l ? ' · ' + esc_(l.company || l.contactName) + ' (' + esc_(l.id) + ')' : '') });
+  });
+  rows_('PTasks').filter(function (t) { return t.status !== 'Done' && t.ongoing !== 'yes' && t.dueDate && t.dueDate <= today; }).forEach(function (t) {
+    var p = projects[t.projectId];
+    if (!p || p.status === 'complete') return;
+    items.push({ who: t.assignee || p.owner, late: t.dueDate < today, text: esc_(t.title) + ' · ' + esc_(p.name) + ' (' + esc_(p.id) + ')' });
+  });
+  rows_('Sessions').filter(function (x) { return !x.attendance && !/^break$/i.test(x.module) && x.date < today; }).forEach(function (x) {
+    var p = projects[x.projectId];
+    if (!p || p.status === 'complete') return;
+    items.push({ who: p.owner, late: true, text: 'Enter attendance: ' + esc_(x.date) + (x.batch ? ' (' + esc_(x.batch) + ')' : '') + ' · ' + esc_(p.name) });
+  });
+  if (!items.length) return 0;
+  var line = function (i) { return '<li>' + (i.late ? '<b style="color:#b42318">Overdue</b> · ' : '') + i.text + '</li>'; };
   var byPerson = {};
-  open.forEach(function (t) { var k = (t.assignee || '').toLowerCase(); (byPerson[k] = byPerson[k] || []).push(t); });
+  items.forEach(function (i) { var k = (i.who || '').toLowerCase(); (byPerson[k] = byPerson[k] || []).push(i); });
   var sent = 0;
   Object.keys(byPerson).forEach(function (email) {
     if (!isEmail_(email)) return;
@@ -1067,7 +1501,7 @@ function runDigest_() {
   });
   var team = emailList_(s.taskEmails);
   if (team.length) {
-    sendMail_(team, 'Team tasks due today: ' + open.length, Object.keys(byPerson).map(function (email) {
+    sendMail_(team, 'Team tasks due today: ' + items.length, Object.keys(byPerson).map(function (email) {
       var u = findUser_(email);
       return '<h3 style="margin:16px 0 4px">' + esc_(u ? u.name : email || 'Unassigned') + '</h3><ul>' + byPerson[email].map(line).join('') + '</ul>';
     }).join('') + linkHtml_(s));

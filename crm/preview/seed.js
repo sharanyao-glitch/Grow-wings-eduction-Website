@@ -94,6 +94,40 @@
 
   var won = make({ company: 'Tyson Foods', contactName: 'Soumya Das', contactRole: 'HR', email: 'soumya@tyson.in', source: 'Referral', owner: 'founder@demo.growwings.in', dealValue: '310000', details: { programme: 'StepUp!', finalValue: '310000' } }, 'mou', 1, 5);
   call('moveStage', won, 'won', {});
+  // Its project: some design done, a few things late, a schedule with attendance.
+  fresh();
+  var tp = rows_('Projects').filter(function (x) { return x.leadId === won; })[0].id;
+  rows_('PTasks').filter(function (t) { return t.projectId === tp; }).forEach(function (t) {
+    t.startDate = t.startDate ? isoDay_(Date.parse(t.startDate) - 30 * DAY) : '';
+    t.dueDate = t.dueDate ? isoDay_(Date.parse(t.dueDate) - 30 * DAY) : '';
+    if (t.phase === 'design' && t.ongoing !== 'yes') t.status = 'Done';
+    if (t.phase === 'ready' && +t.sort < 22) t.status = 'Done';
+    if (t.title === 'Confirm venue') { t.status = 'Waiting on client'; t.dueDate = day(2); }
+    if (t.title === 'Internal check-ins') t.status = 'Doing';
+    write_('PTasks', t);
+  });
+  fresh();
+  importSchedule(tok, tp, [
+    { date: day(-20), batch: 'B1', module: 'M1: Discovering Myself', topic: 'Strengths', mode: 'Offline', trainers: 'Shar', hours: 4 },
+    { date: day(-20), batch: 'B2', module: 'M1: Discovering Myself', topic: 'Strengths', mode: 'Offline', trainers: 'Kabir', hours: 4 },
+    { date: day(-13), batch: '', module: 'Break' },
+    { date: day(-6), batch: 'B1', module: 'M2: Discovering Others', topic: 'Feedback', mode: 'Online', trainers: 'Shar', hours: 2 },
+    { date: day(-6), batch: 'B2', module: 'M2: Discovering Others', topic: 'Feedback', mode: 'Online', trainers: 'Kabir', hours: 2 },
+    { date: day(6), batch: 'B1', module: 'M3: Discovering Business', mode: 'Offline', trainers: 'Shar', hours: 4 },
+    { date: day(6), batch: 'B2', module: 'M3: Discovering Business', mode: 'Offline', trainers: 'Kabir', hours: 4 },
+    { date: day(20), batch: '', module: 'Capstone', mode: 'Online / Offline', trainers: 'Shar, Kabir', hours: 6 }
+  ]);
+  fresh();
+  rows_('Sessions').filter(function (x) { return x.projectId === tp && x.date === day(-20); }).forEach(function (x) { setAttendance(tok, x.id, x.batch === 'B1' ? '24/25' : '25/25'); fresh(); });
+  fresh();
+  var b1 = rows_('Sessions').filter(function (x) { return x.projectId === tp && x.date === day(-6) && x.batch === 'B1'; })[0];
+  setAttendance(tok, b1.id, '22/25');
+  // A second project, fresh from a signing, owned by Kabir.
+  var apex2 = make({ company: 'Kestrel Foods', contactName: 'Arjun Mehta', contactRole: 'L&D Head', email: 'arjun@kestrel.in', source: 'Referral', owner: 'team@demo.growwings.in', dealValue: '620000', details: { programme: 'First Chair', finalValue: '620000' } }, 'mou', 1, 2);
+  call('moveStage', apex2, 'won', {});
+  fresh();
+  var kp = rows_('Projects').filter(function (x) { return x.leadId === apex2; })[0].id;
+  rows_('PTasks').filter(function (t) { return t.projectId === kp && +t.sort <= 3; }).forEach(function (t) { t.dueDate = day(-2); write_('PTasks', t); });
   var lost = make({ company: 'Bright Academy', contactName: 'Neha Jain', contactRole: 'Principal', email: 'neha@bright.edu', source: 'Cold outreach', owner: 'team@demo.growwings.in' }, 'call', 4, 10);
   call('moveStage', lost, 'dead', { reason: 'No budget: revisit after their funding round' });
 
@@ -104,6 +138,8 @@
   fresh();
 
   // google.script.run stand-in: async, JSON round trip, private functions blocked.
+  // ?latency=1500 imitates a slow Google response.
+  var LATENCY = Number(new URLSearchParams(location.search).get('latency')) || 80;
   function runner(ok, fail) {
     return new Proxy({}, {
       get: function (_, name) {
@@ -118,7 +154,7 @@
               var r = window[name].apply(null, args);
               if (ok) ok(r === undefined ? null : JSON.parse(JSON.stringify(r)));
             } catch (e) { if (fail) fail(e); else console.error(e); }
-          }, 80);
+          }, LATENCY);
         };
       }
     });

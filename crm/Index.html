@@ -82,6 +82,58 @@ h1, h2, h3 { margin: 0; }
 .seg button.on { background: var(--lilac); border-color: var(--lilac); color: var(--nav-on-ink); }
 .empty { padding: 26px; text-align: center; color: var(--muted); background: var(--surface); border-radius: 8px; }
 
+/* projects */
+.lw { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px; align-items: start; }
+.lw .card { gap: 4px; }
+.lw h2 { font-size: 19px; }
+.late-card { border: 1.5px solid var(--danger-bg); }
+.who { font-size: 12px; font-weight: 700; letter-spacing: .15em; color: var(--muted); padding: 10px 0 2px; text-transform: uppercase; }
+.irow { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; border: 0; border-top: 1.5px solid var(--line); background: transparent; padding: 10px 0; min-height: 48px; text-align: left; cursor: pointer; color: var(--ink); }
+.irow .tx, .ptmain .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.irow .tx b, .ptmain .tx b { font-size: 15px; }
+.irow .tx span, .ptmain .tx span { font-size: 13px; color: var(--muted); }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.pcard { background: var(--surface); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--line); }
+.pcard:hover { box-shadow: 0 0 0 1.5px var(--border); }
+.pfoot { border-top: 1.5px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.pbar { display: flex; flex-direction: column; gap: 6px; }
+.pbar b { font-size: 20px; }
+.pbar .track { display: block; height: 12px; border-radius: 999px; background: var(--col); overflow: hidden; }
+.pbar .track i { display: block; height: 100%; border-radius: 999px; background: var(--teal); }
+.pbar.light .track { background: rgba(255, 255, 255, .2); }
+.pbar.light .track i { background: #b9e8ed; }
+.pbar.light b { font-size: 24px; }
+.pnote { font-size: 12px; font-weight: 700; text-align: right; opacity: .9; }
+.pbanner { background: #254664; color: #fff; border-radius: 16px; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px; }
+.pbanner h1 { font-size: 40px; line-height: 1.05; overflow-wrap: anywhere; }
+.pbanner .eyebrow-l { font-size: 12px; font-weight: 700; letter-spacing: .18em; color: #b9e8ed; }
+.pbanner .pclient { font-size: 18px; color: #ffe885; font-weight: 700; }
+.pbanner .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; align-items: center; }
+.pbanner .pbars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px; background: rgba(255, 255, 255, .08); border-radius: 12px; padding: 16px 18px; }
+.bbtn { font: inherit; cursor: pointer; background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .6); border-radius: 8px; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; text-decoration: none; }
+.pbody { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.pnav { flex: 1 1 240px; max-width: 280px; display: flex; flex-direction: column; gap: 8px; }
+.pstage { text-align: left; cursor: pointer; border-radius: 10px; padding: 12px 14px; min-height: 60px; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); }
+.pstage .num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; background: var(--col); }
+.pstage .tx { display: flex; flex-direction: column; gap: 2px; }
+.pstage .tx span { font-size: 13px; font-weight: 700; }
+.pstage.on { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+.pstage.on .num { background: #254664; color: #fff; }
+.ppanel { flex: 999 1 520px; min-width: 0; padding: 20px 24px; }
+.ptlist { display: flex; flex-direction: column; }
+.ptrow { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; align-items: center; border-top: 1.5px solid var(--line); padding: 4px 6px 4px 2px; border-radius: 8px; min-height: 54px; }
+.ptrow .tick { margin: 0 auto; }
+.ptrow.active { background: var(--paper); }
+.ptrow.done .tx b { color: var(--muted); font-weight: 400; text-decoration: line-through; }
+.ptmain { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 0; background: transparent; padding: 8px 0; min-height: 44px; text-align: left; cursor: pointer; color: var(--ink); width: 100%; }
+.sesslist { display: flex; flex-direction: column; }
+.sess { display: grid; grid-template-columns: 120px 90px minmax(0, 1fr) 140px 170px; gap: 12px; align-items: center; padding: 10px; border-top: 1.5px solid var(--line); border-radius: 8px; font-size: 15px; }
+.sess .sdate, .sess .smod { display: flex; flex-direction: column; gap: 1px; }
+.sess.brk { color: var(--muted); font-style: italic; }
+.sess.next { background: var(--butter); color: #1f2a2a; }
+.sess.next .muted { color: #3c4848; }
+.sess .satt { text-align: right; display: flex; justify-content: flex-end; }
+
 /* chip input (emails, lists) */
 .chipbox { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 46px; border: 1.5px solid var(--border); border-radius: 4px; background: var(--surface); padding: 6px 8px; cursor: text; }
 .chipbox .chip { display: inline-flex; align-items: center; gap: 4px; background: var(--mist); border-radius: 999px; padding: 3px 4px 3px 12px; font-size: 14px; }
@@ -247,6 +299,16 @@ table.t tr.group td { font-size: 12px; font-weight: 700; letter-spacing: .15em; 
 
 /* phones */
 @media (max-width: 760px) {
+  .pbanner { padding: 20px 16px; }
+  .pbanner h1 { font-size: 30px; }
+  .pnav { max-width: none; flex-basis: 100%; flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .pnav .btn { flex: none; }
+  .pstage { flex: none; min-width: 210px; }
+  .ppanel { padding: 16px; }
+  .sess { grid-template-columns: 1fr auto; }
+  .sess .smode, .sess .strain { display: none; }
+  .sess .smod { grid-column: 1 / -1; order: 3; }
+  .ptmain { flex-wrap: wrap; }
   .nav { display: none; }
   .main { padding: calc(14px + var(--safe-t)) 16px calc(96px + var(--safe-b)); gap: 18px; }
   .mtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -254,7 +316,7 @@ table.t tr.group td { font-size: 12px; font-weight: 700; letter-spacing: .15em; 
   .head h1 { font-size: 30px; }
   .input, .field input, .field select, .field textarea, .search input, .chipbox input, .filters select { font-size: 16px; }
   .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface); border-top: 1.5px solid var(--border); padding: 6px 4px calc(6px + var(--safe-b)); }
-  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--ink); text-decoration: none; padding: 6px 2px; border-radius: 8px; position: relative; cursor: pointer; }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; color: var(--ink); text-decoration: none; padding: 6px 2px; border-radius: 8px; position: relative; cursor: pointer; }
   .tabbar a.on { background: var(--lilac); color: var(--nav-on-ink); }
   .tabbar a .badge { position: absolute; top: 0; right: 18%; font-size: 10px; padding: 0 5px; }
   .board-wrap { overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 10px; scrollbar-width: none; }
@@ -285,12 +347,35 @@ table.t tr.group td { font-size: 12px; font-weight: 700; letter-spacing: .15em; 
   .card { padding: 16px; }
   .toast { bottom: calc(88px + var(--safe-b)); }
 }
+.loader { --flier: url(data:image/png;base64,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); position: fixed; inset: 0; z-index: 90; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 30px; background: transparent; }
+.loader.on { display: flex; }
+#app, #layer { transition: opacity .2s ease; }
+body.ld-on #app, body.ld-on #layer { opacity: .06; pointer-events: none; }
+.ld-flier { position: relative; animation: gw-speeder .4s linear infinite; }
+.ld-logo { display: block; position: relative; width: 120px; height: 136px; background: var(--teal); -webkit-mask: var(--flier) center / contain no-repeat; mask: var(--flier) center / contain no-repeat; }
+.ld-trail { position: absolute; left: -10px; top: 34%; width: 60px; height: 70px; }
+.ld-trail span { position: absolute; left: 0; height: 3px; border-radius: 3px; background: var(--teal); opacity: .85; }
+.ld-trail span:nth-child(1) { top: 0; width: 34px; animation: gw-fazer1 .2s linear infinite; }
+.ld-trail span:nth-child(2) { top: 19px; width: 46px; animation: gw-fazer2 .4s linear infinite; }
+.ld-trail span:nth-child(3) { top: 38px; width: 26px; animation: gw-fazer3 .4s linear infinite; animation-delay: -1s; }
+.ld-trail span:nth-child(4) { top: 57px; width: 38px; animation: gw-fazer4 1s linear infinite; animation-delay: -1s; }
+.ld-title { font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--ink); text-shadow: 0 0 14px var(--paper), 0 0 4px var(--paper); animation: gw-breathe 2.4s ease-in-out infinite; }
+.ld-bar { position: relative; display: block; width: 180px; height: 6px; border-radius: 6px; background: rgba(51, 153, 155, .22); overflow: hidden; }
+.ld-bar span { position: absolute; inset: 0; width: 40%; border-radius: 6px; background: var(--teal); animation: gw-bar 1.3s cubic-bezier(.6, 0, .4, 1) infinite; }
+@keyframes gw-speeder { 0% { transform: translate(2px, 1px) rotate(0deg); } 10% { transform: translate(-1px, -3px) rotate(-1deg); } 20% { transform: translate(-2px, 0) rotate(1deg); } 30% { transform: translate(1px, 2px) rotate(0deg); } 40% { transform: translate(1px, -1px) rotate(1deg); } 50% { transform: translate(-1px, 3px) rotate(-1deg); } 60% { transform: translate(-1px, 1px) rotate(0deg); } 70% { transform: translate(3px, 1px) rotate(-1deg); } 80% { transform: translate(-2px, -1px) rotate(1deg); } 90% { transform: translate(2px, 1px) rotate(0deg); } 100% { transform: translate(1px, -2px) rotate(-1deg); } }
+@keyframes gw-fazer1 { 0% { left: 0; } 100% { left: -80px; opacity: 0; } }
+@keyframes gw-fazer2 { 0% { left: 0; } 100% { left: -100px; opacity: 0; } }
+@keyframes gw-fazer3 { 0% { left: 0; } 100% { left: -50px; opacity: 0; } }
+@keyframes gw-fazer4 { 0% { left: 0; } 100% { left: -150px; opacity: 0; } }
+@keyframes gw-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@keyframes gw-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
-<body>
+<body class="ld-on">
 <div id="app"></div>
 <div id="layer"></div>
+<div id="loader" class="loader on" role="status" aria-live="polite"><div class="ld-flier" aria-hidden="true"><div class="ld-trail"><span></span><span></span><span></span><span></span></div><i class="ld-logo"></i></div><b class="ld-title">Getting your wings ready</b><span class="ld-bar" aria-hidden="true"><span></span></span><span class="sr">Loading</span></div>
 <script>
 'use strict';
 var LOGO = 'data:image/png;base64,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';
@@ -320,6 +405,7 @@ var IC = {
   tasks: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/>',
   team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  proj: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13l2.5 2.5L16 10"/>',
   more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -357,20 +443,55 @@ var S = {
 };
 
 function act(fn, args, okMsg) {
-  S.busy++; renderBusy();
+  S.busy++; loading(true);
   return api.apply(null, [fn, S.token].concat(args || [])).then(function (res) {
-    S.busy--; renderBusy();
+    S.busy--; if (!S.busy) loading(false);
     if (res && res.me) S.data = res; else if (res && res.data) S.data = res.data;
     if (okMsg) toast(okMsg);
     render();
     return res;
   }, function (e) {
-    S.busy--; renderBusy();
+    S.busy--; if (!S.busy) loading(false);
     var m = errText(e);
     if (/^AUTH:/.test(m)) { signOutLocal(m.replace(/^AUTH:\s*/, '')); }
     else toast(m, true);
     throw e;
   });
+}
+
+/*
+ * Everyday actions update the screen straight away, then save in the background.
+ * If Google refuses the change, the latest data is fetched again and the reason shown.
+ */
+var syncing = 0;
+function opt(fn, args, mutate, okMsg) {
+  try { mutate(); } catch (e) { toast(errText(e), true); render(); return Promise.resolve(null); }
+  render();
+  if (okMsg) toast(okMsg);
+  syncing++; renderBusy();
+  return api.apply(null, [fn, S.token].concat(args || [])).then(function (res) {
+    syncing--; renderBusy();
+    var d = res && res.me ? res : res && res.data;
+    if (d && !syncing && !S.busy) { S.data = d; render(true); }
+    return res;
+  }, function (e) {
+    syncing--; renderBusy();
+    var m = errText(e);
+    if (/^AUTH:/.test(m)) { signOutLocal(m.replace(/^AUTH:\s*/, '')); return null; }
+    toast(m + ' Nothing was saved.', true);
+    resync();
+    return null;
+  });
+}
+function resync() { api('getData', S.token).then(function (d) { S.data = d; render(true); }, function () {}); }
+
+var loaderTimer = null;
+function loading(on) {
+  clearTimeout(loaderTimer);
+  var el = document.getElementById('loader');
+  if (!el) return;
+  if (on) loaderTimer = setTimeout(function () { el.classList.add('on'); document.body.classList.add('ld-on'); }, 120);
+  else { el.classList.remove('on'); document.body.classList.remove('ld-on'); }
 }
 
 function signOutLocal(msg) {
@@ -392,8 +513,8 @@ function toast(msg, err) {
 }
 function renderBusy() {
   var b = $('#busy');
-  if (S.busy > 0 && !b) { b = document.createElement('div'); b.id = 'busy'; b.className = 'busy'; document.body.appendChild(b); }
-  if (S.busy <= 0 && b) b.remove();
+  if (syncing > 0 && !b) { b = document.createElement('div'); b.id = 'busy'; b.className = 'busy'; b.setAttribute('aria-hidden', 'true'); document.body.appendChild(b); }
+  if (syncing <= 0 && b) b.remove();
 }
 
 // ------------------------------------------------------------------ derived data
@@ -461,13 +582,24 @@ function myEmail() { return me().email.toLowerCase(); }
 function lateCount() { return D().tasks.filter(function (t) { return t.status === 'open' && daysFromToday(t.dueAt) < 0; }).length; }
 
 // ------------------------------------------------------------------ render root
-function render() {
+function fieldKey(el) { return el.id || (el.form && el.form.id && el.name ? el.form.id + ':' + el.name : ''); }
+function render(soft) {
   var a = document.activeElement, keep = a && a.id ? { id: a.id, s: a.selectionStart, e: a.selectionEnd } : null;
+  var typedVals = {};
+  if (soft) $all('#app input, #app textarea, #app select, #layer input, #layer textarea, #layer select').forEach(function (el) {
+    var k = fieldKey(el);
+    if (k && !el.hasAttribute('data-pw') && el.type !== 'checkbox') typedVals[k] = el.value;
+  });
   var app = $('#app');
+  if (S.booting) { app.innerHTML = ''; $('#layer').innerHTML = ''; return; }
   if (!S.token || !S.data && !S.mustChange) { typed = {}; app.innerHTML = loginView(); }
   else if (S.mustChange) { typed = {}; app.innerHTML = changePwView(); }
   else app.innerHTML = shellView();
   $('#layer').innerHTML = S.data && !S.mustChange ? layerView() : (S.modal ? modalView() : '');
+  if (soft) $all('#app input, #app textarea, #app select, #layer input, #layer textarea, #layer select').forEach(function (el) {
+    var k = fieldKey(el);
+    if (k && typedVals.hasOwnProperty(k) && el.value !== typedVals[k]) el.value = typedVals[k];
+  });
   if (keep) { var el = document.getElementById(keep.id); if (el && el !== document.activeElement) { el.focus(); try { if (keep.s !== null && keep.s !== undefined) el.setSelectionRange(keep.s, keep.e); } catch (e) {} } }
   afterRender();
 }
@@ -514,49 +646,51 @@ document.addEventListener('input', function (e) { if (e.target.hasAttribute && e
 function pwValue(id) { var el = document.getElementById(id); return typed[id] !== undefined && typed[id] !== '' ? typed[id] : (el ? el.value : ''); }
 
 function doLogin(email, pw) {
-  S.busy++; renderBusy();
+  S.busy++; loading(true);
   return api('login', email, pw).then(function (res) {
-    S.busy--; renderBusy();
+    S.busy--; loading(false);
     typed = {};
     S.token = res.token; store('gw-token', res.token); S.loginError = '';
     if (res.mustChange) { S.mustChange = true; S.data = null; }
     else { S.data = res.data; S.mustChange = false; S.view = 'dashboard'; }
     render();
   }, function (e) {
-    S.busy--; renderBusy();
+    S.busy--; loading(false);
     S.loginError = errText(e); render();
   });
 }
 
 // ------------------------------------------------------------------ shell
 var NAV = [
-  ['dashboard', 'Dashboard', 'dash'], ['pipeline', 'Pipeline', 'pipe'], ['leads', 'Leads', 'leads'], ['tasks', 'Team Tasks', 'tasks'],
+  ['dashboard', 'Dashboard', 'dash'], ['pipeline', 'Pipeline', 'pipe'], ['leads', 'Leads', 'leads'], ['projects', 'Projects', 'proj', 'work'], ['tasks', 'Team Tasks', 'tasks'],
   ['team', 'Team', 'team', 'founder'], ['settings', 'Settings', 'gear', 'founder']
 ];
 function navCount(v) {
   if (v === 'pipeline') return D().leads.filter(isActive).length;
   if (v === 'leads') return D().leads.length;
+  if (v === 'projects') return lateItems('').length;
   if (v === 'tasks') return D().tasks.filter(function (t) { return t.status === 'open' && t.assignee.toLowerCase() === myEmail() && daysFromToday(t.dueAt) <= 0; }).length;
   return 0;
 }
 function shellView() {
   var v = S.opticId ? 'pipeline' : S.view;
-  var items = NAV.filter(function (n) { return !n[3] || isFounder(); });
+  var items = NAV.filter(function (n) { return !n[3] || (n[3] === 'work' ? canWork() : isFounder()); });
   var nav = '<nav class="nav" aria-label="Main">' + brand() + items.map(function (n) {
     var c = navCount(n[0]);
-    var badge = n[0] === 'tasks' && c ? '<span class="badge" aria-label="' + c + ' due">' + c + '</span>' : (c ? '<span>' + c + '</span>' : '');
+    var badge = n[0] === 'tasks' && c ? '<span class="badge" aria-label="' + c + ' due">' + c + '</span>' : n[0] === 'projects' ? (c ? '<span class="badge" style="background:var(--danger);color:#fff" aria-label="' + c + ' late">' + c + '</span>' : '') : (c ? '<span>' + c + '</span>' : '');
     return '<a data-go="' + n[0] + '" class="' + (v === n[0] ? 'on' : '') + '" href="#" ' + (v === n[0] ? 'aria-current="page"' : '') + '><span class="l">' + ic(n[2]) + n[1] + '</span>' + badge + '</a>';
   }).join('') +
     '<div class="foot"><span><b>' + esc(me().name) + '</b><br><span class="muted">' + esc(me().role) + '</span></span>' +
     themeSeg() + '<button class="btn ghost sm" data-act="signout">' + ic('out') + ' Sign out</button></div></nav>';
-  var tabs = [['dashboard', 'Home', 'dash'], ['pipeline', 'Pipeline', 'pipe'], ['leads', 'Leads', 'leads'], ['tasks', 'Tasks', 'tasks'], ['more', 'More', 'more']];
+  var tabs = [['dashboard', 'Home', 'dash'], ['pipeline', 'Pipeline', 'pipe'], ['leads', 'Leads', 'leads']].concat(canWork() ? [['projects', 'Projects', 'proj']] : []).concat([['tasks', 'Tasks', 'tasks'], ['more', 'More', 'more']]);
+  var pc = canWork() ? navCount('projects') : 0;
   var tc = navCount('tasks');
   var tabbar = '<nav class="tabbar" aria-label="Main">' + tabs.map(function (t) {
     var on = v === t[0] || (t[0] === 'more' && (v === 'team' || v === 'settings'));
-    return '<a href="#" data-go="' + t[0] + '" class="' + (on ? 'on' : '') + '">' + ic(t[2], 20) + t[1] + (t[0] === 'tasks' && tc ? '<span class="badge">' + tc + '</span>' : '') + '</a>';
+    return '<a href="#" data-go="' + t[0] + '" class="' + (on ? 'on' : '') + '">' + ic(t[2], 20) + t[1] + (t[0] === 'tasks' && tc ? '<span class="badge">' + tc + '</span>' : '') + (t[0] === 'projects' && pc ? '<span class="badge" style="background:var(--danger);color:#fff">' + pc + '</span>' : '') + '</a>';
   }).join('') + '</nav>';
   var mtop = '<div class="mtop">' + brand() + (canWork() && !S.opticId ? '<button class="btn sm" data-act="newLead">+ New lead</button>' : '') + '</div>';
-  var body = S.opticId ? opticView() : (VIEWS[S.view] || VIEWS.dashboard)();
+  var body = S.opticId ? opticView() : S.view === 'projects' && S.projectId ? projectView() : (VIEWS[S.view] || VIEWS.dashboard)();
   return '<div class="app">' + nav + '<main class="main" id="main">' + (S.opticId ? '' : mtop) + body + '</main>' + tabbar + '</div>';
 }
 function themeSeg() {
@@ -596,7 +730,7 @@ VIEWS.dashboard = function () {
   return head('Overview', hello, 'What needs you today, and how the pipeline looks.') +
     '<div class="stats">' +
     stat(active.length, 'Open leads') + stat(dueToday.length, 'Due today') + stat(overdue.length, 'Overdue') +
-    stat(wonMonth.length, 'Signed this month') + stat(pipeValue ? money(pipeValue) : '—', 'Pipeline value') + '</div>' +
+    stat(wonMonth.length, 'Signed this month') + stat(pipeValue ? money(pipeValue) : '—', 'Pipeline value') + (canWork() ? stat(lateItems('').length, 'Project items late') : '') + '</div>' +
     (waiting.length ? '<section class="card next"><span class="k">Website leads waiting for a reply</span>' + waiting.map(function (l) {
       return '<div class="between"><a href="#" data-lead="' + esc(l.id) + '"><b>' + esc(title(l)) + '</b></a><span class="small muted">' + esc(l.id) + ' · came in ' + esc(fmtTime(l.createdAt)) + (l.alertedAt ? ' · <b style="color:var(--danger)">late</b>' : '') + '</span></div>';
     }).join('') + '</section>' : '') +
@@ -684,12 +818,12 @@ VIEWS.leads = function () {
   }
   var dead = S.leadsTab === 'dead', won = S.leadsTab === 'won';
   var cols = dead ? ['Lead', 'Contact', 'Lost from', 'Reason', 'Lost on', 'Owner', '']
-    : won ? ['Lead', 'Contact', 'Final value', 'Programme', 'Signed on', 'Owner']
+    : won ? ['Lead', 'Contact', 'Final value', 'Programme', 'Signed on', 'Owner', 'Project']
     : ['Lead', 'Contact', 'Stage', 'Status', 'Follow-ups', 'Next follow-up', 'Expected value', 'Source', 'Owner'];
   var cells = function (l) {
     var lk = '<td><a href="#" data-lead="' + esc(l.id) + '" style="text-decoration:none;color:var(--ink);display:flex;flex-direction:column"><b style="font-size:15px">' + esc(title(l)) + '</b><span class="small muted">' + esc(l.id) + '</span></a></td><td>' + esc(l.contactName) + '</td>';
     if (dead) return lk + '<td>' + esc(stageName(l.deadFrom)) + '</td><td style="white-space:normal;min-width:200px">' + esc(l.deadReason) + '</td><td>' + esc(fmtDate(l.closedAt)) + '</td><td>' + esc(userName(l.owner)) + '</td><td>' + (canWork() ? '<button class="btn sm outline" data-act="revive" data-id="' + esc(l.id) + '">Revive</button>' : '') + '</td>';
-    if (won) return lk + '<td><b>' + esc(money(l.details.finalValue || l.dealValue) || '—') + '</b></td><td>' + esc(l.details.programme || '—') + '</td><td>' + esc(fmtDate(l.closedAt)) + '</td><td>' + esc(userName(l.owner)) + '</td>';
+    if (won) { var pj = projectFor(l); return lk + '<td><b>' + esc(money(l.details.finalValue || l.dealValue) || '—') + '</b></td><td>' + esc(l.details.programme || '—') + '</td><td>' + esc(fmtDate(l.closedAt)) + '</td><td>' + esc(userName(l.owner)) + '</td><td>' + (pj && canWork() ? '<a href="#" data-act="openProject" data-id="' + esc(pj.id) + '" style="font-weight:700">' + esc(pj.id) + ' →</a>' : '—') + '</td>'; }
     var f = fuInfo(l);
     var st = l.stage === c.hold.id ? '<span style="display:inline-flex;flex-direction:column;gap:2px"><span class="pill dashed">' + esc(c.hold.label) + '</span><span class="small muted">from ' + esc(stageName(l.parkedFrom)) + ' · revisit ' + esc(fmtDate(l.revisitOn)) + '</span></span>' : '<span class="pill strong">' + esc(stageName(l.stage)) + '</span>';
     var next = f ? (f.due ? '<span class="pill butter">' + esc(f.label) + '</span>' : esc(f.label)) : 'Revisit · ' + esc(fmtDate(l.revisitOn));
@@ -722,7 +856,7 @@ function taskList(list, emptyText, opts) {
   return '<div class="tlist">' + list.map(function (t) {
     var l = t.leadId ? lead(t.leadId) : null;
     var st = taskState(t);
-    var can = t.status !== 'closed' && (canWork() || t.assignee.toLowerCase() === myEmail());
+    var can = t.status !== 'closed' && !/^tmp-/.test(t.id) && (canWork() || t.assignee.toLowerCase() === myEmail());
     var when = st === 'overdue' ? '<b style="color:var(--danger)">Overdue · ' + esc(fmtDate(t.dueAt)) + '</b>' : st === 'due' ? '<b>Due today</b>' : st === 'done' ? 'Done ' + esc(fmtDate(t.doneAt)) : 'Due ' + esc(fmtDate(t.dueAt));
     return '<div class="trow ' + (st === 'done' ? 'done' : '') + '"><button type="button" class="tick ' + (st === 'done' ? 'done' : '') + '" data-act="tick" data-id="' + esc(t.id) + '" aria-label="' + (st === 'done' ? 'Reopen task' : 'Mark done') + ': ' + esc(t.title) + '"' + (can ? '' : ' disabled') + '>' + (st === 'done' ? ic('check', 16) : '') + '</button>' +
       '<div class="tx"><b>' + esc(t.title) + '</b><span>' + (l ? '<a href="#" data-lead="' + esc(l.id) + '">' + esc(title(l)) + '</a> · ' : '') + (opts.hideWho ? '' : esc(userName(t.assignee)) + ' · ') + when + '</span></div></div>';
@@ -839,6 +973,7 @@ function opticView() {
 function layerView() {
   var out = '';
   if (S.leadId && lead(S.leadId)) out += '<div class="overlay" data-act="closeDrawer"></div>' + drawerView(lead(S.leadId));
+  if (S.ptaskId && S.projectId) out += ptaskDrawer();
   if (S.modal) out += modalView();
   return out;
 }
@@ -856,7 +991,8 @@ function nextStepHtml(l) {
   }
   if (l.stage === c.won.id) {
     return '<section class="card" style="border:1.5px solid var(--teal)"><span class="next k">' + esc(c.won.label) + ' · ' + esc(fmtDate(l.closedAt, true)) + '</span><h2 class="disp" style="font-size:24px">Deal won' + (money(l.details.finalValue) ? ' · ' + esc(money(l.details.finalValue)) : '') + '</h2>' +
-      (isFounder() ? '<div><button class="btn outline sm" data-act="move" data-to="mou">Reopen at ' + esc(stageName('mou')) + '</button></div>' : '') + '</section>';
+      '<div class="row">' + (projectFor(l) && canWork() ? '<button class="btn teal" data-act="openProject" data-id="' + esc(projectFor(l).id) + '">Open project ' + esc(projectFor(l).id) + ' →</button>' : canWork() ? '<button class="btn teal" data-act="makeProject" data-id="' + esc(l.id) + '">Create project →</button>' : '') +
+      (isFounder() ? '<button class="btn outline sm" data-act="move" data-to="mou">Reopen at ' + esc(stageName('mou')) + '</button>' : '') + '</div></section>';
   }
   var f = fuInfo(l), i = stageIdx(l.stage), nxt = c.stages[i + 1];
   var n = (l.touches || []).length;
@@ -953,7 +1089,7 @@ function drawerView(l) {
   var openFirst = tasks.filter(function (t) { return t.status === 'open'; }).reverse().concat(tasks.filter(function (t) { return t.status !== 'open'; }));
   var tl = '<section class="card"><div class="between"><h2>Tasks</h2>' + (w ? '<button class="btn plain" data-act="addTask" data-lead="' + esc(l.id) + '">+ Add task</button>' : '') + '</div>' +
     (openFirst.length ? '<div class="timeline">' + openFirst.slice(0, 20).map(function (t) {
-      var s = taskState(t), can = t.status !== 'closed' && (w || t.assignee.toLowerCase() === myEmail());
+      var s = taskState(t), can = t.status !== 'closed' && !/^tmp-/.test(t.id) && (w || t.assignee.toLowerCase() === myEmail());
       var when = s === 'overdue' ? 'Overdue · due ' + fmtDate(t.dueAt) : s === 'due' ? 'Due today' : s === 'done' ? 'Done ' + fmtDate(t.doneAt) : s === 'closed' ? 'Closed when the lead moved' : 'Due ' + fmtDate(t.dueAt);
       return '<div class="tl ' + s + '"><button type="button" class="tick ' + (s === 'done' ? 'done' : '') + '" data-act="tick" data-id="' + esc(t.id) + '" aria-label="' + (s === 'done' ? 'Reopen' : 'Mark done') + ': ' + esc(t.title) + '"' + (can ? '' : ' disabled') + ' style="' + (s === 'closed' ? 'border-style:dashed' : s === 'overdue' ? 'border-color:var(--danger)' : '') + '">' + (s === 'done' ? ic('check', 16) : '') + '</button>' +
         '<div class="tx"><b>' + esc(t.title) + '</b><span>' + esc(userName(t.assignee)) + ' · ' + esc(when) + '</span></div></div>';
@@ -1037,6 +1173,38 @@ function modalView() {
   } else if (m.type === 'confirmDelete') {
     body = '<h2>Delete this lead?</h2><p style="margin:0">This removes <b>' + esc(title(lead(S.leadId))) + '</b>, its tasks and its activity from the Sheet. It can’t be undone. To keep a record, mark it lost instead.</p>' +
       '<div class="row"><button class="btn danger" data-act="reallyDelete">Delete lead</button><button class="btn ghost" data-act="closeModal">Cancel</button></div>';
+  } else if (m.type === 'newProject' || m.type === 'editProject') {
+    var pp = m.type === 'editProject' ? project(S.projectId) : { name: '', client: '', template: pcfg().templates[0], owner: me().email, contact: '', value: '', folder: '', status: 'active' };
+    body = '<form id="projectForm" style="display:flex;flex-direction:column;gap:14px"><h2>' + (m.type === 'editProject' ? 'Edit project' : 'New project') + '</h2>' +
+      (m.type === 'newProject' ? '<p style="margin:0" class="small muted">Signed leads become projects automatically. Use this for work that didn’t come through the pipeline.</p>' : '') +
+      '<div class="grid2"><label class="field"><span>Project name</span><input name="name" value="' + esc(pp.name) + '" required placeholder="e.g. First Chair"></label>' +
+      '<label class="field"><span>Client</span><input name="client" value="' + esc(pp.client) + '"></label>' +
+      '<label class="field"><span>Template</span><select name="template">' + pcfg().templates.map(function (x) { return '<option' + (x === pp.template ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>Owner</span><select name="owner">' + ownerOpts(pp.owner) + '</select></label>' +
+      '<label class="field"><span>Client contact (SPOC)</span><input name="contact" value="' + esc(pp.contact) + '"></label>' +
+      '<label class="field"><span>Contract value (₹)</span><input name="value" inputmode="numeric" value="' + esc(pp.value) + '"></label></div>' +
+      (m.type === 'editProject' ? '<label class="field"><span>Project folder link</span><input name="folder" type="url" value="' + esc(pp.folder) + '" placeholder="https://drive.google.com/…"></label>' +
+        '<label class="row" style="gap:8px"><input name="status" type="checkbox"' + (pp.status === 'complete' ? ' checked' : '') + ' style="width:20px;height:20px"> Project is complete</label>' : '<p class="small muted" style="margin:0">It starts with the standard checklist: 14 Design, 12 Readiness and 7 Close tasks.</p>') +
+      '<div class="row"><button class="btn" type="submit">' + (m.type === 'editProject' ? 'Save' : 'Create project') + '</button><button class="btn ghost" type="button" data-act="closeModal">Cancel</button>' +
+      (m.type === 'editProject' && isFounder() ? '<button class="btn plain" type="button" data-act="deleteProject" style="margin-left:auto;color:var(--danger)">Delete project</button>' : '') + '</div></form>';
+  } else if (m.type === 'importTasks') {
+    var ip = project(S.projectId), n = ptOf(ip.id).length;
+    body = '<h2>Import tasks</h2>' + (m.step !== 'upload' ? '<p style="margin:0;font-size:16px">Do you want to download the current task list as a CSV first?</p>' +
+      '<p class="small muted" style="margin:0">Importing replaces all ' + n + ' tasks in this project. The download is your backup, and the easiest way to edit tasks in Excel.</p>' +
+      '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="importSkip">No, upload CSV</button><button class="btn" data-act="importDownload">Yes, download</button></div>'
+      : (m.downloaded ? '<span class="pill strong" style="align-self:flex-start;padding:8px 12px">Downloaded ' + esc(fileName(ip.name)) + '_tasks.csv</span>' : '') +
+      '<label class="field"><span>Choose CSV file</span><input id="taskFile" type="file" accept=".csv,text/csv"></label>' +
+      '<div class="err">This overwrites all current tasks. Ticks and statuses come from the file.</div>' +
+      '<p class="small muted" style="margin:0">Columns: ' + TASK_COLS.join(', ') + '. Dates like 2027-01-15. Stage is Design, Readiness or Close.</p>' +
+      '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">Cancel</button><button class="btn danger" data-act="importReplace">Replace tasks</button></div>');
+  } else if (m.type === 'importSchedule') {
+    body = '<h2>Import schedule</h2><p style="margin:0">Use the standard Excel: a tab called <b>Schedule</b> with the columns <b>Date, Batch, Module, Topic, Mode, Trainer(s), Hours</b>. One row per day, per batch. Write <b>Break</b> in Module for a gap.</p>' +
+      '<ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px"><li>Date must be a real date (not text).</li><li>Leave Batch blank for single-batch programmes.</li><li>Re-importing replaces the schedule and keeps attendance already entered.</li></ul>' +
+      '<label class="field"><span>Choose the Excel file</span><input id="schedFile" type="file" accept=".xlsx,.xls,.csv"></label>' +
+      '<div class="row" style="justify-content:space-between"><button class="btn ghost sm" data-act="schedTemplate">Download template</button><span class="row"><button class="btn ghost" data-act="closeModal">Cancel</button><button class="btn" data-act="schedImport">Import</button></span></div>';
+  } else if (m.type === 'confirmDeleteProject') {
+    body = '<h2>Delete this project?</h2><p style="margin:0">This removes <b>' + esc(project(S.projectId).name) + '</b>, its tasks and its schedule. It can’t be undone. To keep it, mark it complete instead.</p>' +
+      '<div class="row"><button class="btn danger" data-act="reallyDeleteProject">Delete project</button><button class="btn ghost" data-act="closeModal">Cancel</button></div>';
   } else if (m.type === 'more') {
     body = '<h2>More</h2><p style="margin:0"><b>' + esc(me().name) + '</b> · ' + esc(me().role) + '</p>' +
       (isFounder() ? '<div class="row"><button class="btn ghost" data-go="team">' + ic('team') + ' Team</button><button class="btn ghost" data-go="settings">' + ic('gear') + ' Settings</button></div>' : '') +
@@ -1045,10 +1213,494 @@ function modalView() {
   return '<div class="overlay modal-ov" data-act="closeModal"></div><div class="modal' + sheet + '" role="dialog" aria-modal="true">' + body + '</div>';
 }
 
+// ------------------------------------------------------------------ projects (post-sales)
+var PT_STYLE = {
+  'To do': 'background:var(--surface);color:var(--ink);border:1.5px solid var(--border)',
+  'Doing': 'background:#254664;color:#fff',
+  'Waiting on internal': 'background:var(--butter);color:#1f2a2a',
+  'Waiting on client': 'background:transparent;color:var(--navy);border:1.5px dashed var(--navy)',
+  'Done': 'background:var(--col);color:var(--muted)'
+};
+var PHASE_NUM = { design: 1, ready: 2, sessions: 3, close: 4 };
+function pcfg() { return D().pconfig || { templates: [], phases: [], statuses: [], priorities: [] }; }
+function projects() { return D().projects || []; }
+function project(id) { return projects().filter(function (p) { return p.id === id; })[0] || null; }
+function ptOf(pid) { return (D().ptasks || []).filter(function (t) { return t.projectId === pid; }).sort(function (a, b) { return (+a.sort || 0) - (+b.sort || 0); }); }
+function sessOf(pid) { return (D().sessions || []).filter(function (x) { return x.projectId === pid; }).sort(function (a, b) { return (+a.sort || 0) - (+b.sort || 0); }); }
+function ptask(id) { return (D().ptasks || []).filter(function (t) { return t.id === id; })[0] || null; }
+function todayDay() { return isoDay(Date.now()); }
+function isBreak(x) { return /^break$/i.test(String(x.module || '').trim()); }
+function blockedBy(t) {
+  if (!t.dependsOn || t.status === 'Done') return null;
+  var d = ptask(t.dependsOn);
+  return d && d.status !== 'Done' ? d : null;
+}
+function pDays(day) { return day ? Math.round((parseDay(day) - today0()) / 86400000) : null; }
+function lateText(day) { var n = -pDays(day); return n === 1 ? '1 day late' : n + ' days late'; }
+function dueText(day) {
+  if (!day) return 'No date';
+  var n = pDays(day);
+  if (n === 0) return 'Today';
+  var d = new Date(parseDay(day));
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + fmtDate(day);
+}
+function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+function progress(p) {
+  var t = ptOf(p.id).filter(function (x) { return x.ongoing !== 'yes'; });
+  var design = t.filter(function (x) { return x.phase === 'design'; });
+  var deliv = t.filter(function (x) { return x.phase !== 'design'; });
+  var days = sessOf(p.id).filter(function (x) { return !isBreak(x); });
+  var dDone = design.filter(function (x) { return x.status === 'Done'; }).length;
+  var vDone = deliv.filter(function (x) { return x.status === 'Done'; }).length + days.filter(function (x) { return x.attendance; }).length;
+  var approval = design.filter(function (x) { return /design approval/i.test(x.title); })[0];
+  return { design: pct(dDone, design.length), delivery: pct(vDone, deliv.length + days.length), approved: approval && approval.status === 'Done' };
+}
+/** Late items: unfinished dated tasks past due, and session days with no attendance. */
+function lateItems(pid) {
+  var today = todayDay(), out = [];
+  projects().forEach(function (p) {
+    if (pid && p.id !== pid) return;
+    if (p.status === 'complete') return;
+    ptOf(p.id).forEach(function (t) {
+      if (t.status !== 'Done' && t.ongoing !== 'yes' && t.dueDate && t.dueDate < today) out.push({ kind: 'task', id: t.id, title: t.title, p: p, who: t.assignee, day: t.dueDate, phase: t.phase, waiting: t.status === 'Waiting on client' });
+    });
+    sessOf(p.id).forEach(function (x) {
+      if (!isBreak(x) && !x.attendance && x.date < today) out.push({ kind: 'att', id: x.id, title: 'Enter attendance: ' + fmtDate(x.date) + (x.batch ? ' (' + x.batch + ')' : ''), p: p, who: p.owner, day: x.date, phase: 'sessions' });
+    });
+  });
+  return out.sort(function (a, b) { return a.day < b.day ? -1 : 1; });
+}
+function weekItems(pid) {
+  var today = todayDay(), end = isoDay(Date.now() + 7 * 86400000), out = [];
+  projects().forEach(function (p) {
+    if ((pid && p.id !== pid) || p.status === 'complete') return;
+    ptOf(p.id).forEach(function (t) {
+      if (t.status !== 'Done' && t.ongoing !== 'yes' && t.dueDate && t.dueDate >= today && t.dueDate <= end) out.push({ kind: 'task', id: t.id, title: t.title, p: p, who: t.assignee, day: t.dueDate, phase: t.phase, waiting: t.status === 'Waiting on client' });
+    });
+  });
+  return out.sort(function (a, b) { return a.day < b.day ? -1 : 1; });
+}
+function nextSession(p) {
+  var today = todayDay();
+  var days = sessOf(p.id).filter(function (x) { return !isBreak(x); });
+  if (!days.length) return 'Not imported yet';
+  var next = days.filter(function (x) { return x.date >= today; });
+  if (!next.length) return 'Ended ' + fmtDate(days[days.length - 1].date);
+  var same = next.filter(function (x) { return x.date === next[0].date; });
+  return fmtDate(next[0].date) + ' · ' + (same.length > 1 ? same.length + ' batches' : (next[0].mode || 'Session'));
+}
+function projectStatus(p) {
+  if (p.status === 'complete') return ['Complete', 'background:var(--col);color:var(--muted)'];
+  var late = lateItems(p.id).length;
+  if (late) return [late + ' late', 'background:var(--danger-bg);color:var(--danger)'];
+  if (ptOf(p.id).some(function (t) { return t.status === 'Waiting on client'; })) return ['Waiting on client', 'background:transparent;color:var(--navy);border:1.5px dashed var(--navy)'];
+  return ['On track', 'background:var(--mist);color:var(--ink)'];
+}
+function bar(label, v, light, note) {
+  return '<div class="pbar' + (light ? ' light' : '') + '"><div class="between" style="align-items:baseline"><span>' + label + '</span><b>' + v + '%</b></div><span class="track"><i style="width:' + v + '%"></i></span>' + (note ? '<span class="pnote">' + note + '</span>' : '') + '</div>';
+}
+function itemRows(items, opts) {
+  opts = opts || {};
+  var mine = items.filter(function (i) { return String(i.who).toLowerCase() === myEmail(); });
+  var team = items.filter(function (i) { return String(i.who).toLowerCase() !== myEmail(); });
+  var row = function (i) {
+    var chip = opts.late ? '<span class="pill danger">' + esc(lateText(i.day)) + '</span>' : '<span class="pill butter">' + esc(dueText(i.day)) + '</span>';
+    return '<button type="button" class="irow" data-act="openItem" data-kind="' + i.kind + '" data-id="' + esc(i.id) + '" data-p="' + esc(i.p.id) + '">' +
+      '<span class="tx"><b>' + esc(i.title) + '</b><span>' + esc(opts.inProject ? (stageLabel(i.phase) + (i.who ? ' · ' + userName(i.who) : '')) : i.p.name + (String(i.who).toLowerCase() !== myEmail() && i.who ? ' · ' + userName(i.who) : '')) + '</span></span>' +
+      '<span class="row" style="gap:6px;flex-wrap:nowrap">' + (i.waiting ? '<span class="pill dashed">Waiting on client</span>' : '') + chip + '</span></button>';
+  };
+  if (!items.length) return '<p class="small muted" style="margin:6px 0 0">' + (opts.late ? 'Nothing late.' : 'Nothing due this week.') + '</p>';
+  if (opts.inProject) return items.map(row).join('');
+  return (mine.length ? '<span class="who">Yours</span>' + mine.map(row).join('') : '') + (team.length ? '<span class="who">Team</span>' + team.map(row).join('') : '');
+}
+function stageLabel(id) { var ph = pcfg().phases.filter(function (x) { return x.id === id; })[0]; return ph ? ph.label : id; }
+function lateWeekCards(pid) {
+  var late = lateItems(pid), week = weekItems(pid);
+  return '<div class="lw"><section class="card late-card"><div class="row"><h2 style="color:var(--danger)">Late</h2><span class="badge" style="background:var(--danger);color:#fff">' + late.length + '</span></div>' + itemRows(late, { late: true, inProject: !!pid }) + '</section>' +
+    '<section class="card"><div class="row"><h2>Due this week</h2><span class="pill butter">' + week.length + '</span></div>' + itemRows(week, { inProject: !!pid }) + '</section></div>';
+}
+
+VIEWS.projects = function () {
+  if (!canWork()) return '<div class="empty">Projects are for the Grow Wings team.</div>';
+  var showDone = S.projTab === 'complete';
+  var list = projects().filter(function (p) { return showDone ? p.status === 'complete' : p.status !== 'complete'; })
+    .sort(function (a, b) { return lateItems(b.id).length - lateItems(a.id).length || String(b.createdAt).localeCompare(String(a.createdAt)); });
+  var nActive = projects().filter(function (p) { return p.status !== 'complete'; }).length;
+  var cards = list.map(function (p) {
+    var pr = progress(p), st = projectStatus(p);
+    return '<a href="#" class="pcard" data-act="openProject" data-id="' + esc(p.id) + '"><div><span class="disp" style="font-size:24px;display:block">' + esc(p.name) + '</span><span class="small muted">' + esc([p.client, userName(p.owner)].filter(Boolean).join(' · ')) + '</span></div>' +
+      '<div style="display:flex;flex-direction:column;gap:12px">' + bar('Design', pr.design) + bar('Delivery', pr.delivery) + '</div>' +
+      '<div class="pfoot"><span style="display:flex;flex-direction:column;gap:3px"><span class="small muted" style="letter-spacing:.12em">NEXT SESSION</span><b style="font-size:17px">' + esc(nextSession(p)) + '</b></span><span class="pill strong" style="' + st[1] + '">' + esc(st[0]) + '</span></div></a>';
+  }).join('');
+  return head('Post-sales', 'Projects', 'Every signed deal becomes a project: Design, then Delivery.', '<div class="row"><div class="seg">' +
+    [['active', 'Active · ' + nActive], ['complete', 'Complete · ' + (projects().length - nActive)]].map(function (o) {
+      return '<button type="button" data-act="projTab" data-v="' + o[0] + '" class="' + ((S.projTab || 'active') === o[0] ? 'on' : '') + '">' + o[1] + '</button>';
+    }).join('') + '</div><button class="btn" data-act="newProject">+ New project</button></div>') +
+    (showDone ? '' : lateWeekCards('')) +
+    (list.length ? '<div class="pgrid">' + cards + '</div>' : '<div class="empty">' + (showDone ? 'No completed projects yet.' : 'No active projects. A project appears here as soon as a lead is signed.') + '</div>');
+};
+
+function currentPhase(p) {
+  var t = ptOf(p.id);
+  var open = function (ph) { return t.some(function (x) { return x.phase === ph && x.status !== 'Done' && x.ongoing !== 'yes'; }); };
+  if (open('design')) return 'design';
+  if (open('ready')) return 'ready';
+  var s = sessOf(p.id).filter(function (x) { return !isBreak(x); });
+  if (!s.length || s.some(function (x) { return !x.attendance; })) return 'sessions';
+  return 'close';
+}
+function phaseSummary(p, ph) {
+  if (ph === 'sessions') {
+    var s = sessOf(p.id).filter(function (x) { return !isBreak(x); });
+    if (!s.length) return ['Schedule not imported', 'var(--muted)'];
+    var missing = s.filter(function (x) { return !x.attendance && x.date < todayDay(); }).length;
+    if (missing) return [missing + ' attendance missing', 'var(--danger)'];
+    return [s.filter(function (x) { return x.attendance; }).length + ' of ' + s.length + ' days recorded', 'var(--muted)'];
+  }
+  var t = ptOf(p.id).filter(function (x) { return x.phase === ph && x.ongoing !== 'yes'; });
+  var done = t.filter(function (x) { return x.status === 'Done'; }).length;
+  var late = t.filter(function (x) { return x.status !== 'Done' && x.dueDate && x.dueDate < todayDay(); }).length;
+  if (t.length && done === t.length) return ['Complete', 'var(--teal-deep)'];
+  if (late) return [late + ' late', 'var(--danger)'];
+  var waiting = t.filter(function (x) { return x.status === 'Waiting on client'; }).length;
+  if (waiting) return [done + ' of ' + t.length + ' · waiting on client', 'var(--navy)'];
+  return [done + ' of ' + t.length + ' done', 'var(--muted)'];
+}
+
+function projectView() {
+  var p = project(S.projectId);
+  if (!p) { S.projectId = null; return VIEWS.projects(); }
+  var pr = progress(p), late = lateItems(p.id).length;
+  var ph = S.pPhase || currentPhase(p);
+  var dates = p.startDate ? fmtDate(p.startDate, true) + ' – ' + fmtDate(p.endDate, true) : 'Dates come from the schedule';
+  var lead = p.leadId ? D().leads.filter(function (l) { return l.id === p.leadId; })[0] : null;
+  var banner = '<header class="pbanner"><div class="between" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:6px;min-width:0">' +
+    '<span class="eyebrow-l">' + esc(p.template.toUpperCase()) + ' · ' + esc(p.id) + '</span><h1 class="disp">' + esc(p.name) + '</h1><span class="pclient">' + esc(p.client) + '</span></div>' +
+    '<div class="row"><button class="bbtn" data-act="editProject">Edit</button><button class="bbtn" data-act="importTasks">Import tasks (CSV)</button>' +
+    (p.folder ? '<a class="bbtn" href="' + esc(safeUrl(p.folder)) + '" target="_blank" rel="noopener">Project folder ↗</a>' : '<button class="bbtn" data-act="editProject">+ Folder link</button>') + '</div></div>' +
+    '<div class="facts"><span>Owner <b>' + esc(userName(p.owner)) + '</b></span>' + (p.contact ? '<span>Client contact <b>' + esc(p.contact) + '</b></span>' : '') + '<span><b>' + esc(dates) + '</b></span>' +
+    (money(p.value) ? '<span><b>' + esc(money(p.value)) + '</b></span>' : '') + (late ? '<span class="pill danger">' + late + ' late</span>' : '') +
+    (lead ? '<a href="#" data-lead="' + esc(lead.id) + '" style="color:var(--mist)">Lead ' + esc(lead.id) + '</a>' : '') + (p.status === 'complete' ? '<span class="pill">Complete</span>' : '') + '</div>' +
+    '<div class="pbars">' + bar('Design', pr.design, true, pr.approved ? 'Design approved ✓' : '') + bar('Delivery', pr.delivery, true, 'Readiness · Sessions · Close') + '</div></header>';
+  var stages = pcfg().phases.map(function (x) {
+    var sm = phaseSummary(p, x.id), on = x.id === ph;
+    return '<button type="button" class="pstage' + (on ? ' on' : '') + '" data-act="pPhase" data-v="' + x.id + '"' + (on ? ' aria-current="true"' : '') + '><span class="num">' + PHASE_NUM[x.id] + '</span><span class="tx"><b>' + esc(x.label) + '</b><span style="color:' + sm[1] + '">' + esc(sm[0]) + '</span></span></button>';
+  }).join('');
+  return '<a href="#" data-act="backProjects" class="row" style="font-weight:700;text-decoration:none;gap:4px">' + ic('back') + ' Projects</a>' + banner + lateWeekCards(p.id) +
+    '<div class="pbody"><nav class="pnav" aria-label="Project stages"><button class="btn" data-act="addPTask" style="min-height:48px">+ Add task</button>' + stages + '</nav>' +
+    '<section class="card ppanel">' + (ph === 'sessions' ? sessionsPanel(p) : tasksPanel(p, ph)) + '</section></div>';
+}
+
+function tasksPanel(p, ph) {
+  var all = ptOf(p.id).filter(function (t) { return t.phase === ph; });
+  var f = S.pFilter || 'All';
+  var rows = all.filter(function (t) {
+    return f === 'All' || (f === 'Pending' && t.status !== 'Done') || (f === 'Completed' && t.status === 'Done') || (f === 'Mine' && String(t.assignee).toLowerCase() === myEmail());
+  });
+  var done = all.filter(function (t) { return t.status === 'Done'; }).length;
+  return '<div class="between"><div style="display:flex;flex-direction:column;gap:2px"><span class="eyebrow" style="font-size:12px">Stage ' + PHASE_NUM[ph] + '</span><h2 class="disp" style="font-size:26px">' + esc(stageLabel(ph)) + '</h2><span class="small muted">' + done + ' of ' + all.length + ' done</span></div>' +
+    '<div class="seg" role="group" aria-label="Filter tasks">' + ['All', 'Pending', 'Completed', 'Mine'].map(function (x) {
+      return '<button type="button" data-act="pFilter" data-v="' + x + '" class="' + (f === x ? 'on' : '') + '" aria-pressed="' + (f === x) + '">' + x + '</button>';
+    }).join('') + '</div></div>' +
+    (rows.length ? '<div class="ptlist">' + rows.map(function (t) {
+      var isDone = t.status === 'Done', blk = blockedBy(t), late = !isDone && t.ongoing !== 'yes' && t.dueDate && t.dueDate < todayDay();
+      var when = t.ongoing === 'yes' ? 'Ongoing' : t.dueDate ? (late ? lateText(t.dueDate) : 'Due ' + fmtDate(t.dueDate)) : 'No date yet';
+      return '<div class="ptrow' + (isDone ? ' done' : '') + (t.status === 'Doing' || /^Waiting/.test(t.status) ? ' active' : '') + '">' +
+        '<button type="button" class="tick ' + (isDone ? 'done' : '') + '" data-act="ptick" data-id="' + esc(t.id) + '" aria-pressed="' + isDone + '" aria-label="' + (isDone ? 'Mark not done: ' : 'Mark done: ') + esc(t.title) + '"' + (blk || /^tmp-/.test(t.id) ? ' disabled title="Blocked"' : '') + '>' + (isDone ? ic('check', 16) : '') + '</button>' +
+        '<button type="button" class="ptmain" data-act="openPTask" data-id="' + esc(t.id) + '"><span class="tx"><b>' + esc(t.title) + '</b><span' + (late ? ' style="color:var(--danger);font-weight:700"' : '') + '>' + esc((t.assignee ? userName(t.assignee) + ' · ' : '') + when) + '</span></span>' +
+        '<span class="row" style="gap:6px;flex-wrap:nowrap">' + (blk ? '<span class="pill" title="Waiting for: ' + esc(blk.title) + '">Blocked</span>' : '') + (t.priority === 'High' && !isDone ? '<span class="pill danger">High</span>' : '') +
+        '<span class="pill strong" style="' + PT_STYLE[t.status] + '">' + esc(t.status) + '</span></span></button></div>';
+    }).join('') + '</div>' : '<p class="small muted" style="margin:0">Nothing here for this filter.</p>');
+}
+
+function sessionsPanel(p) {
+  var s = sessOf(p.id), today = todayDay();
+  var next = s.filter(function (x) { return !isBreak(x) && x.date >= today; })[0];
+  var head = '<div class="between"><div style="display:flex;flex-direction:column;gap:2px"><span class="eyebrow" style="font-size:12px">Stage 3</span><h2 class="disp" style="font-size:26px">Sessions &amp; attendance</h2><span class="small muted">' +
+    (p.scheduleAt ? 'Imported from the schedule Excel · last import ' + esc(fmtDate(p.scheduleAt)) + (p.scheduleBy ? ' by ' + esc(p.scheduleBy) : '') : 'Sessions are never typed in here: import the schedule Excel.') + '</span></div>' +
+    '<div class="row"><button class="btn ghost sm" data-act="schedTemplate">Download template</button><button class="btn outline sm" data-act="importSchedule">' + (s.length ? 'Re-import schedule' : 'Import schedule') + '</button></div></div>';
+  if (!s.length) return head + '<div class="empty" style="background:var(--paper)">No schedule yet. Fill the template (one row per day, per batch) and import it.</div>';
+  return head + '<div class="sesslist">' + s.map(function (x) {
+    var d = new Date(parseDay(x.date)), day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
+    var brk = isBreak(x), isNext = !brk && next && x.date === next.date, past = x.date < today;
+    var att;
+    if (brk) att = '<span class="muted">—</span>';
+    else if (x.date > today) att = isNext ? '<span class="pill" style="background:#254664;color:#fff">Next session</span>' : '<span class="muted small">Upcoming</span>';
+    else if (S.attEdit === x.id || !x.attendance) att = '<form class="attform row" data-id="' + esc(x.id) + '" style="gap:6px;flex-wrap:nowrap"><label class="sr" for="att-' + esc(x.id) + '">Attendance ' + esc(x.date) + '</label><input id="att-' + esc(x.id) + '" class="input" style="width:90px;min-height:38px;padding:4px 8px" value="' + esc(x.attendance) + '" placeholder="24/25" inputmode="numeric"><button class="btn sm' + (x.attendance ? '' : ' danger') + '" type="submit">' + (x.attendance ? 'Save' : 'Enter') + '</button></form>';
+    else att = '<button type="button" class="btn plain sm" data-act="attEdit" data-id="' + esc(x.id) + '" title="Change"><b>' + esc(x.attendance) + '</b></button>';
+    return '<div class="sess' + (brk ? ' brk' : '') + (isNext ? ' next' : '') + (past && !brk ? ' past' : '') + '"><span class="sdate"><b>' + esc(fmtDate(x.date)) + '</b> <span class="small">' + day + '</span>' + (x.batch ? '<span class="small muted">' + esc(x.batch) + '</span>' : '') + '</span>' +
+      '<span class="smode">' + esc(x.mode) + '</span><span class="smod">' + esc(x.module) + (x.topic ? '<span class="small muted">' + esc(x.topic) + '</span>' : '') + '</span>' +
+      '<span class="small muted strain">' + esc([x.trainers, x.hours ? x.hours + ' h' : ''].filter(Boolean).join(' · ')) + '</span><span class="satt">' + att + '</span></div>';
+  }).join('') + '</div>';
+}
+
+function ptaskDrawer() {
+  var p = project(S.projectId);
+  var t = S.ptaskId === 'new' ? { id: '', projectId: p.id, title: '', phase: S.pPhase && S.pPhase !== 'sessions' ? S.pPhase : 'design', assignee: me().email, status: 'To do', priority: 'Medium', startDate: '', dueDate: '', duration: '', dependsOn: '', link: '', comment: '', ongoing: '' } : ptask(S.ptaskId);
+  if (!t || !p) return '';
+  var isNew = !t.id;
+  var opt = function (list, cur, labels) { return list.map(function (x, i) { return '<option value="' + esc(x) + '"' + (x === cur ? ' selected' : '') + '>' + esc(labels ? labels[i] : x) + '</option>'; }).join(''); };
+  var people = D().users.filter(function (u) { return u.role !== 'partner' && u.active; });
+  var deps = ptOf(p.id).filter(function (x) { return x.id !== t.id; });
+  var blk = blockedBy(t);
+  return '<div class="overlay" data-act="closePTask"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Task details" style="width:min(520px,100%)">' +
+    '<header><div class="between" style="flex-wrap:nowrap;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="eyebrow" style="font-size:12px">' + esc(isNew ? 'New task' : stageLabel(t.phase)) + ' · ' + esc(p.name) + '</span>' +
+    '<h1 class="disp" style="font-size:24px;line-height:1.15">' + esc(isNew ? 'Add task' : t.title) + '</h1></div><button class="icon-btn boxed" data-act="closePTask" aria-label="Close">' + ic('x') + '</button></div></header>' +
+    '<div class="body"><form id="ptaskForm" class="card" style="gap:14px">' +
+    (blk ? '<div class="err" style="font-weight:400">Blocked until <b>' + esc(blk.title) + '</b> is done.</div>' : '') +
+    '<label class="field"><span>Task name</span><input name="title" value="' + esc(t.title) + '" required placeholder="What needs doing?"></label><div class="grid2">' +
+    '<label class="field"><span>Stage</span><select name="phase">' + opt(['design', 'ready', 'close'], t.phase, ['Design', 'Readiness', 'Close']) + '</select></label>' +
+    '<label class="field"><span>Status</span><select name="status">' + opt(pcfg().statuses, t.status) + '</select></label>' +
+    '<label class="field"><span>Assigned to</span><select name="assignee"><option value="">Nobody yet</option>' + people.map(function (u) { return '<option value="' + esc(u.email.toLowerCase()) + '"' + (u.email.toLowerCase() === String(t.assignee).toLowerCase() ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') + '</select></label>' +
+    '<label class="field"><span>Priority</span><select name="priority">' + opt(pcfg().priorities, t.priority) + '</select></label>' +
+    '<label class="field"><span>Start date</span><input name="startDate" type="date" value="' + esc(t.startDate) + '"></label>' +
+    '<label class="field"><span>Due date</span><input name="dueDate" type="date" value="' + esc(t.dueDate) + '"></label>' +
+    '<label class="field"><span>Estimated duration</span><input name="duration" value="' + esc(t.duration) + '" placeholder="e.g. 2 days"></label>' +
+    '<label class="field"><span>Depends on</span><select name="dependsOn"><option value="">Nothing</option>' + deps.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === t.dependsOn ? ' selected' : '') + '>' + esc(x.title) + '</option>'; }).join('') + '</select></label></div>' +
+    '<label class="field"><span>Document link</span><input name="link" type="url" value="' + esc(t.link) + '" placeholder="https://…"></label>' +
+    (t.link ? '<a href="' + esc(safeUrl(t.link)) + '" target="_blank" rel="noopener" style="font-weight:700;margin-top:-6px">Open link ↗</a>' : '') +
+    '<label class="field"><span>Comment</span><textarea name="comment" placeholder="Add a comment…">' + esc(t.comment) + '</textarea></label>' +
+    '<label class="row" style="gap:8px"><input name="ongoing" type="checkbox"' + (t.ongoing === 'yes' ? ' checked' : '') + ' style="width:20px;height:20px"> Ongoing (like weekly check-ins): left out of progress</label>' +
+    '<div class="row"><button class="btn" type="submit">' + (isNew ? 'Add task' : 'Save') + '</button><button class="btn ghost" type="button" data-act="closePTask">Cancel</button>' +
+    (isNew ? '' : '<button class="btn plain" type="button" data-act="deletePTask" style="margin-left:auto;color:var(--danger)">Delete task</button>') + '</div></form></div></aside>';
+}
+
+// Files: Excel/CSV reading and downloads
+var xlsxP = null;
+function needXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  if (!xlsxP) xlsxP = new Promise(function (resolve, reject) {
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = function () { resolve(window.XLSX); };
+    s.onerror = function () { xlsxP = null; reject(new Error('Couldn’t load the Excel reader. Check your internet connection and try again.')); };
+    document.head.appendChild(s);
+  });
+  return xlsxP;
+}
+function download(name, mime, data) {
+  try {
+    var blob = data instanceof Blob ? data : new Blob([data], { type: mime });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    return true;
+  } catch (e) { toast('Your browser blocked the download.', true); return false; }
+}
+function serialDay(v, X) {
+  if (v instanceof Date) return isoDay(v.getTime() + 12 * 3600000);
+  if (typeof v === 'number' && X) { var d = X.SSF.parse_date_code(v); return d ? d.y + '-' + ('0' + d.m).slice(-2) + '-' + ('0' + d.d).slice(-2) : ''; }
+  var s = String(v || '').trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : (s ? 'bad:' + s : '');
+}
+function readSheet(file, preferred) {
+  return needXlsx().then(function (X) {
+    return file.arrayBuffer().then(function (buf) {
+      var wb = X.read(buf, { type: 'array', cellDates: false });
+      var name = wb.SheetNames.filter(function (n) { return n.toLowerCase() === preferred; })[0] || wb.SheetNames[0];
+      var rows = X.utils.sheet_to_json(wb.Sheets[name], { defval: '', raw: true });
+      return { X: X, rows: rows.map(function (r) {
+        var o = {};
+        Object.keys(r).forEach(function (k) { o[k.toLowerCase().replace(/[^a-z]/g, '')] = r[k]; });
+        return o;
+      }).filter(function (o) { return Object.keys(o).some(function (k) { return String(o[k]).trim(); }); }) };
+    });
+  });
+}
+var TASK_COLS = ['Task', 'Stage', 'Assigned to', 'Start date', 'Due date', 'Duration', 'Status', 'Priority', 'Depends on', 'Link', 'Comment'];
+function csvCell(v) { v = String(v === null || v === undefined ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function tasksCsv(p) {
+  var all = ptOf(p.id);
+  var lines = [TASK_COLS.join(',')].concat(all.map(function (t) {
+    var dep = t.dependsOn ? ptask(t.dependsOn) : null;
+    return [t.title, stageLabel(t.phase), t.assignee ? userName(t.assignee) : '', t.startDate, t.dueDate, t.ongoing === 'yes' ? 'Ongoing' : t.duration, t.status, t.priority, dep ? dep.title : '', t.link, t.comment].map(csvCell).join(',');
+  }));
+  return '﻿' + lines.join('\r\n');
+}
+function fileName(s) { return String(s || 'project').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_') || 'project'; }
+
+function projectFor(l) { return l ? projects().filter(function (p) { return p.leadId === l.id; })[0] || null : null; }
+function openProject(id, keep) {
+  S.view = 'projects'; S.projectId = id; S.leadId = null; S.opticId = null; S.modal = null; S.ptaskId = null; S.attEdit = null;
+  if (!keep) { S.pPhase = null; S.pFilter = null; }
+  render(); window.scrollTo(0, 0);
+}
+function ptoggleLocal(id) {
+  var t = ptask(id);
+  if (!t) throw new Error('That task no longer exists.');
+  var blk = blockedBy(t);
+  if (blk && t.status !== 'Done') throw new Error('Blocked: “' + blk.title + '” has to be done first.');
+  var done = t.status !== 'Done';
+  t.status = done ? 'Done' : 'To do'; t.doneAt = done ? nowIso() : ''; t.doneBy = done ? me().email : '';
+}
+function attLocal(id, v) {
+  v = String(v || '').replace(/\s+/g, '');
+  if (v && !/^\d{1,4}(\/\d{1,4})?$/.test(v)) throw new Error('Write attendance as a number, like 24 or 24/25.');
+  var m = /^(\d+)\/(\d+)$/.exec(v);
+  if (m && +m[1] > +m[2]) throw new Error('More people present than in the batch.');
+  var x = (D().sessions || []).filter(function (r) { return r.id === id; })[0];
+  if (!x) throw new Error('That session no longer exists.');
+  x.attendance = v; x.attAt = v ? nowIso() : ''; x.attBy = v ? me().name : '';
+}
+function importTasksFile() {
+  var inp = $('#taskFile');
+  if (!inp || !inp.files[0]) { toast('Choose a CSV file first.', true); return; }
+  var pid = S.projectId;
+  loading(true);
+  readSheet(inp.files[0], 'tasks').then(function (r) {
+    loading(false);
+    var rows = r.rows.map(function (o) {
+      return { task: o.task, stage: o.stage, assignedTo: o.assignedto, startDate: serialDay(o.startdate, r.X), dueDate: serialDay(o.duedate, r.X),
+        duration: o.duration, status: o.status, priority: o.priority, dependsOn: o.dependson, link: o.link, comment: o.comment };
+    });
+    var bad = rows.map(function (x, i) { return /^bad:/.test(x.startDate) || /^bad:/.test(x.dueDate) ? i + 2 : 0; }).filter(Boolean);
+    if (bad.length) { toast('Row ' + bad[0] + ': dates must look like 2027-01-15.', true); return; }
+    act('replacePTasks', [pid, rows], rows.length + ' tasks imported.').then(function () { S.modal = null; render(); }, function () {});
+  }, function (e) { loading(false); toast(errText(e), true); });
+}
+function importScheduleFile() {
+  var inp = $('#schedFile');
+  if (!inp || !inp.files[0]) { toast('Choose the schedule file first.', true); return; }
+  var pid = S.projectId;
+  loading(true);
+  readSheet(inp.files[0], 'schedule').then(function (r) {
+    loading(false);
+    if (r.rows.length && !('date' in r.rows[0])) { toast('No Date column found. Use the template’s columns.', true); return; }
+    var rows = r.rows.map(function (o) {
+      return { date: serialDay(o.date, r.X), batch: o.batch, module: o.module, topic: o.topic, mode: o.mode, trainers: o.trainers || o.trainer, hours: o.hours };
+    });
+    var bad = rows.map(function (x, i) { return !x.date || /^bad:/.test(x.date) ? i + 2 : 0; }).filter(Boolean);
+    if (bad.length) { toast('Row ' + bad[0] + ': Date must be a real date, not text.', true); return; }
+    act('importSchedule', [pid, rows], rows.length + ' schedule rows imported.').then(function () { S.modal = null; S.pPhase = 'sessions'; render(); }, function () {});
+  }, function (e) { loading(false); toast(errText(e), true); });
+}
+function scheduleTemplate() {
+  needXlsx().then(function (X) {
+    var d = function (n) { var t = new Date(Date.now() + n * 86400000); t.setHours(0, 0, 0, 0); return t; };
+    var ws = X.utils.aoa_to_sheet([
+      ['Date', 'Batch', 'Module', 'Topic', 'Mode', 'Trainer(s)', 'Hours'],
+      [d(14), 'B1', 'M1: Discovering Myself', 'Strengths and values', 'Offline', 'Shar', 4],
+      [d(14), 'B2', 'M1: Discovering Myself', 'Strengths and values', 'Offline', 'Kabir', 4],
+      [d(21), '', 'Break', '', '', '', ''],
+      [d(28), 'B1', 'M2: Discovering Others', 'Feedback that lands', 'Online', 'Shar', 2]
+    ], { cellDates: true, dateNF: 'yyyy-mm-dd' });
+    ws['!cols'] = [{ wch: 12 }, { wch: 8 }, { wch: 28 }, { wch: 26 }, { wch: 10 }, { wch: 16 }, { wch: 7 }];
+    var wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, ws, 'Schedule');
+    var out = X.write(wb, { bookType: 'xlsx', type: 'array' });
+    download('Schedule_template.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', new Blob([out]));
+  }, function (e) { toast(errText(e), true); });
+}
+
+// ------------------------------------------------------------------ instant updates (mirror Code.gs)
+var tmpN = 0;
+function nowIso() { return new Date().toISOString(); }
+function tmpId() { return 'tmp-' + (++tmpN); }
+function logLocal(l, text, kind) { D().activity.push({ id: tmpId(), leadId: l.id, at: nowIso(), who: me().name || me().email, kind: kind || 'stage', text: text }); }
+function closeLocal(l, kinds) {
+  D().tasks.forEach(function (t) {
+    if (t.leadId === l.id && t.status === 'open' && (!kinds || kinds.some(function (k) { return t.kind.indexOf(k) === 0; }))) { t.status = 'closed'; t.doneAt = nowIso(); }
+  });
+}
+function taskLocal(l, kind, title, dueAt) {
+  D().tasks.push({ id: tmpId(), leadId: l.id, title: title, kind: kind, stage: l.stage, dueAt: dueAt, assignee: l.owner, status: 'open', createdAt: nowIso(), doneAt: '', doneBy: '' });
+}
+function enterLocal(l, to) {
+  var st = stage(to), from = l.stage;
+  closeLocal(l);
+  l.stage = to; l.stageEnteredAt = nowIso(); l.touches = []; l.status = st.statuses.length ? st.statuses[0] : '';
+  l.parkedFrom = ''; l.revisitOn = '';
+  taskLocal(l, 'fu0', fill(st.action, l), nowIso());
+  if (from && from !== to) logLocal(l, 'Moved from ' + stageName(from) + ' to ' + st.label + '. Follow-ups reset to 0.');
+}
+function moveLocal(l, to, extra) {
+  var c = cfg(), from = l.stage, founder = isFounder(), last = c.stages[c.stages.length - 1];
+  extra = extra || {};
+  if (to === from) return;
+  var workFrom = from === c.hold.id ? l.parkedFrom : from;
+  if (to === c.hold.id) {
+    if (!stage(from)) throw new Error('Only leads in a working stage can go to Ping later.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(extra.revisitOn || '')) throw new Error('Pick a revisit date for Ping later.');
+    if (extra.revisitOn < isoDay(Date.now())) throw new Error('The revisit date must be today or later.');
+    closeLocal(l); l.parkedFrom = from; l.revisitOn = extra.revisitOn; l.stage = c.hold.id;
+    if (!l.contactedAt) l.contactedAt = nowIso();
+    logLocal(l, 'Moved to Ping later from ' + stageName(from) + '. Revisit on ' + extra.revisitOn + '.' + (extra.note ? ' ' + extra.note : ''));
+    return;
+  }
+  if (to === c.dead.id) {
+    if (from === c.dead.id || from === c.won.id) throw new Error('This lead is already closed.');
+    if (!extra.reason) throw new Error('Add a reason for marking the lead lost.');
+    closeLocal(l); l.deadFrom = workFrom; l.deadReason = extra.reason; l.stage = c.dead.id; l.closedAt = nowIso(); l.parkedFrom = ''; l.revisitOn = '';
+    logLocal(l, 'Marked lost (was ' + stageName(workFrom) + '): ' + extra.reason);
+    return;
+  }
+  if (to === c.won.id) {
+    if (!founder && from !== last.id) throw new Error('A lead is signed from the last stage, ' + last.label + '.');
+    closeLocal(l); l.stage = c.won.id; l.status = 'Signed'; l.closedAt = nowIso();
+    logLocal(l, 'Signed. Deal won.');
+    return;
+  }
+  if (!stage(to)) throw new Error('Unknown stage.');
+  if (from === c.dead.id) throw new Error('Revive the lead first.');
+  if (from === c.won.id && !founder) throw new Error('Only a founder can reopen a signed deal.');
+  if (!founder) {
+    var ok = from === c.hold.id ? to === l.parkedFrom : stageIdx(to) === stageIdx(from) + 1;
+    if (!ok) throw new Error(from === c.hold.id ? 'From Ping later, a lead goes back to ' + stageName(l.parkedFrom) + '.' : 'Leads move one stage at a time. Next is ' + ((c.stages[stageIdx(from) + 1] || {}).label || '') + '.');
+  }
+  if (!l.contactedAt) l.contactedAt = nowIso();
+  enterLocal(l, to);
+}
+function followUpLocal(l) {
+  var st = stage(l.stage);
+  if (!st) throw new Error('Follow-ups are only logged on leads in a working stage.');
+  var n = l.touches.length;
+  if (n >= 4) throw new Error('All three follow-ups are used. Move the lead on or to Ping later.');
+  var t = nowIso();
+  l.touches.push(t); l.lastContactedAt = t; if (!l.contactedAt) l.contactedAt = t;
+  if (n === 0 && st.firstTouchStatus && l.status === st.statuses[0]) l.status = st.firstTouchStatus;
+  closeLocal(l, ['fu', 'decide']);
+  if (n < 3) taskLocal(l, 'fu' + (n + 1), 'Follow-up ' + (n + 1) + ': ' + fill(st.followUp, l), new Date(Date.parse(t) + cfg().gaps[n] * 86400000).toISOString());
+  else taskLocal(l, 'decide', 'No reply after 3 follow-ups: move ' + (l.company || l.contactName) + ' on or to Ping later', t);
+  logLocal(l, (n === 0 ? 'Initial outreach' : 'Follow-up ' + n) + ' done.', 'followup');
+}
+function reviveLocal(l, stageId) {
+  if (l.stage !== cfg().dead.id) throw new Error('Only lost leads can be revived.');
+  var to = isFounder() && stage(stageId) ? stageId : (stage(l.deadFrom) ? l.deadFrom : cfg().stages[0].id);
+  l.deadReason = ''; l.closedAt = ''; l.stage = '';
+  enterLocal(l, to);
+  logLocal(l, 'Revived into ' + stageName(to) + '.');
+}
+function toggleLocal(id) {
+  var t = D().tasks.filter(function (x) { return x.id === id; })[0];
+  if (!t) throw new Error('That task no longer exists.');
+  if (t.status === 'closed') throw new Error('This task was closed when the lead moved on.');
+  var done = t.status !== 'done';
+  t.status = done ? 'done' : 'open'; t.doneAt = done ? nowIso() : ''; t.doneBy = done ? me().email : '';
+}
+function editLocal(up) {
+  var l = lead(up.id);
+  if (up.email && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(up.email)) throw new Error('That email address doesn’t look right.');
+  Object.keys(up).forEach(function (k) {
+    if (k === 'id') return;
+    if (k === 'details') Object.keys(up.details).forEach(function (d) { l.details[d] = up.details[d]; });
+    else if (k === 'partners') l.partners = String(up.partners).split(/[,;\s]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean).join(', ');
+    else l[k] = up[k];
+  });
+  if (up.status !== undefined && stage(l.stage) && up.status !== stage(l.stage).statuses[0] && !l.contactedAt) l.contactedAt = nowIso();
+}
+function versionLocal(l, v) {
+  var value = String(v.value || '').replace(/[^\d.]/g, '');
+  if (!value) throw new Error('Add the revised commercial.');
+  l.versions.push({ n: l.versions.length + 1, value: value, canva: v.canva, note: v.note, at: nowIso(), by: me().name });
+  l.details.proposalValue = value; if (v.canva) l.details.canva = v.canva; l.dealValue = value;
+  logLocal(l, 'Added proposal v' + l.versions.length + ' (₹' + value + ').', 'version');
+}
+
 // ------------------------------------------------------------------ events
 function go(view) {
   if (view === 'more') { S.modal = { type: 'more' }; render(); return; }
-  S.view = view; S.opticId = null; S.optic = null; S.leadId = null; S.modal = null; S.edit = null;
+  S.view = view; S.opticId = null; S.optic = null; S.leadId = null; S.modal = null; S.edit = null; S.projectId = null; S.ptaskId = null; S.pPhase = null; S.pFilter = null; S.attEdit = null;
   render(); window.scrollTo(0, 0);
 }
 function openLead(id) {
@@ -1087,7 +1739,7 @@ document.addEventListener('click', function (e) {
     case 'leadsTab': S.leadsTab = a.getAttribute('data-v'); S.fStatus = ''; render(); break;
     case 'today': S.today = !S.today; render(); break;
     case 'taskScope': S.taskScope = a.getAttribute('data-v'); render(); break;
-    case 'tick': act('toggleTask', [a.getAttribute('data-id')]).catch(function () {}); break;
+    case 'tick': var tid = a.getAttribute('data-id'); opt('toggleTask', [tid], function () { toggleLocal(tid); }); break;
     case 'move':
       var to = a.getAttribute('data-to');
       if (to === 'discovery' && l && !isFounder() && stageIdx(l.stage) === stageIdx(to) - 1) { moveTo(l.id, to); break; }
@@ -1095,7 +1747,7 @@ document.addEventListener('click', function (e) {
     case 'park': S.modal = { type: 'park' }; render(); break;
     case 'lost': S.modal = { type: 'lost' }; render(); break;
     case 'revive': S.modal = { type: 'revive', id: a.getAttribute('data-id') }; render(); break;
-    case 'logfu': act('logFollowUp', [l.id, '']).then(function () {}, function () {}); break;
+    case 'logfu': opt('logFollowUp', [l.id, ''], function () { followUpLocal(l); }, 'Follow-up logged.'); break;
     case 'edit': S.edit = a.getAttribute('data-v'); render(); focusFirst('.drawer form'); break;
     case 'cancelEdit': S.edit = null; render(); break;
     case 'newVersion': S.newVersion = true; render(); var vv = $('#vValue'); if (vv) vv.focus(); break;
@@ -1103,7 +1755,7 @@ document.addEventListener('click', function (e) {
     case 'openOptic': openOptic(a.getAttribute('data-id')); break;
     case 'openDrawer': S.leadId = a.getAttribute('data-id'); render(); break;
     case 'closeOptic': S.opticId = null; S.optic = null; S.view = 'pipeline'; render(); break;
-    case 'saveOptic': act('saveOptic', [S.opticId, readOptic(), false], 'Draft saved.').catch(function () {}); break;
+    case 'saveOptic': var oid = S.opticId, od = readOptic(); opt('saveOptic', [oid, od, false], function () { lead(oid).optic = JSON.parse(JSON.stringify(od)); }, 'Draft saved.'); break;
     case 'doneOptic':
       var id = S.opticId, wasDisc = lead(id).stage === 'discovery';
       act('saveOptic', [id, readOptic(), true], wasDisc ? 'Discovery done. Moved to Proposal.' : 'OPTIC saved as complete.').then(function () { S.opticId = null; S.optic = null; S.leadId = id; S.view = 'pipeline'; render(); }, function () {});
@@ -1116,6 +1768,37 @@ document.addEventListener('click', function (e) {
     case 'resetPw': var em = a.getAttribute('data-email'); act('resetUserPassword', [em]).then(function (r) { S.modal = { type: 'temp', email: r.email, pw: r.tempPassword }; render(); }, function () {}); break;
     case 'copyTemp': try { navigator.clipboard.writeText(S.modal.pw).then(function () { toast('Copied.'); }, function () { toast('Select the password and copy it.'); }); } catch (x) { toast('Select the password and copy it.'); } break;
     case 'unchip': a.parentNode.remove(); break;
+    case 'openProject': openProject(a.getAttribute('data-id')); break;
+    case 'makeProject': act('createProjectForLead', [a.getAttribute('data-id')]).then(function (r) { openProject(r.id); toast('Project ' + r.id + ' created.'); }, function () {}); break;
+    case 'backProjects': S.projectId = null; S.pPhase = null; S.pFilter = null; render(); window.scrollTo(0, 0); break;
+    case 'projTab': S.projTab = a.getAttribute('data-v'); render(); break;
+    case 'newProject': S.modal = { type: 'newProject' }; render(); focusFirst(); break;
+    case 'editProject': S.modal = { type: 'editProject' }; render(); break;
+    case 'deleteProject': S.modal = { type: 'confirmDeleteProject' }; render(); break;
+    case 'reallyDeleteProject': var dpid = S.projectId; S.modal = null; S.projectId = null; act('deleteProject', [dpid], 'Project deleted.').catch(function () {}); break;
+    case 'pPhase': S.pPhase = a.getAttribute('data-v'); S.pFilter = null; render(); break;
+    case 'pFilter': S.pFilter = a.getAttribute('data-v'); render(); break;
+    case 'ptick': var ptid = a.getAttribute('data-id'); opt('togglePTask', [ptid], function () { ptoggleLocal(ptid); }); break;
+    case 'openPTask': S.ptaskId = a.getAttribute('data-id'); render(); break;
+    case 'addPTask': S.ptaskId = 'new'; render(); focusFirst('.drawer'); break;
+    case 'closePTask': S.ptaskId = null; render(); break;
+    case 'deletePTask': var xid = S.ptaskId; S.ptaskId = null; act('deletePTask', [xid], 'Task deleted.').catch(function () {}); break;
+    case 'openItem':
+      openProject(a.getAttribute('data-p'), true);
+      if (a.getAttribute('data-kind') === 'att') { S.pPhase = 'sessions'; S.attEdit = a.getAttribute('data-id'); }
+      else { S.ptaskId = a.getAttribute('data-id'); var it = ptask(S.ptaskId); if (it) S.pPhase = it.phase; }
+      render(); break;
+    case 'attEdit': S.attEdit = a.getAttribute('data-id'); render(); var ai = document.getElementById('att-' + S.attEdit); if (ai) ai.focus(); break;
+    case 'importTasks': S.modal = { type: 'importTasks' }; render(); break;
+    case 'importSkip': S.modal = { type: 'importTasks', step: 'upload' }; render(); break;
+    case 'importDownload':
+      var ipr = project(S.projectId);
+      download(fileName(ipr.name) + '_tasks.csv', 'text/csv;charset=utf-8', tasksCsv(ipr));
+      S.modal = { type: 'importTasks', step: 'upload', downloaded: true }; render(); break;
+    case 'importReplace': importTasksFile(); break;
+    case 'importSchedule': S.modal = { type: 'importSchedule' }; render(); break;
+    case 'schedImport': importScheduleFile(); break;
+    case 'schedTemplate': scheduleTemplate(); break;
   }
 });
 
@@ -1123,11 +1806,21 @@ function moveTo(id, to) {
   var c = cfg();
   if (to === c.hold.id) { S.leadId = id; S.modal = { type: 'park' }; render(); return; }
   var l = lead(id);
-  if (to === 'discovery' && l.stage !== 'discovery') {
-    act('moveStage', [id, to, {}], 'Moved to Discovery.').then(function () { openOptic(id); }, function () {});
+  if (to === c.won.id) {
+    // Signing creates the project on the server, then opens it.
+    act('moveStage', [id, to, {}]).then(function () {
+      var pj = projectFor(lead(id));
+      if (pj && canWork()) { openProject(pj.id); toast('Signed! Project ' + pj.id + ' is ready with its checklist.'); }
+      else toast('Signed.');
+    }, function () {});
     return;
   }
-  act('moveStage', [id, to, {}], 'Moved to ' + stageName(to) + '.').catch(function () {});
+  var ok = true;
+  opt('moveStage', [id, to, {}], function () {
+    try { moveLocal(l, to, {}); } catch (e) { ok = false; throw e; }
+    if (to === 'discovery' && canWork()) { S.leadId = null; S.opticId = id; S.optic = null; S.modal = null; }
+  }, 'Moved to ' + stageName(to) + '.');
+  if (ok && S.opticId === id) window.scrollTo(0, 0);
 }
 function focusFirst(sel) { setTimeout(function () { var f = $((sel || '.modal') + ' input:not([type=hidden]),' + (sel || '.modal') + ' select'); if (f) f.focus(); }, 30); }
 function readOptic() {
@@ -1165,12 +1858,12 @@ document.addEventListener('submit', function (e) {
     var a = pwValue('npw1'), b = pwValue('npw2');
     if (a.length < 8) { S.loginError = 'Use at least 8 characters.'; render(); return; }
     if (a !== b) { S.loginError = 'The two passwords don’t match.'; render(); return; }
-    S.busy++; renderBusy();
+    S.busy++; loading(true);
     api('changePassword', S.token, a).then(function (r) {
-      S.busy--; renderBusy(); typed = {};
+      S.busy--; loading(false); typed = {};
       S.token = r.token; store('gw-token', r.token); S.mustChange = false; S.data = r.data; S.loginError = ''; S.view = 'dashboard'; render(); toast('Password saved.');
     }, function (err) {
-      S.busy--; renderBusy();
+      S.busy--; loading(false);
       var m = errText(err); if (/^AUTH:/.test(m)) signOutLocal(m.replace(/^AUTH:\s*/, '')); else { S.loginError = m; render(); }
     });
   } else if (f.id === 'newLeadForm') {
@@ -1179,35 +1872,56 @@ document.addEventListener('submit', function (e) {
     act('saveLead', [input], 'Lead created.').then(function (r) { S.modal = null; openLead(r.id); }, function () {});
   } else if (f.id === 'parkForm') {
     var id = S.leadId;
-    act('moveStage', [id, cfg().hold.id, { revisitOn: $('#revisitOn').value, note: $('#parkNote').value }], 'Moved to Ping later.').then(function () { S.modal = null; render(); }, function () {});
+    var pex = { revisitOn: $('#revisitOn').value, note: $('#parkNote').value };
+    opt('moveStage', [id, cfg().hold.id, pex], function () { moveLocal(lead(id), cfg().hold.id, pex); S.modal = null; }, 'Moved to Ping later.');
   } else if (f.id === 'lostForm') {
     var reason = [$('#lostPick').value, $('#lostNote').value.trim()].filter(Boolean).join(': ');
     if (!reason) { toast('Add a reason.', true); return; }
-    act('moveStage', [S.leadId, cfg().dead.id, { reason: reason }], 'Marked lost.').then(function () { S.modal = null; render(); }, function () {});
+    var lid = S.leadId;
+    opt('moveStage', [lid, cfg().dead.id, { reason: reason }], function () { moveLocal(lead(lid), cfg().dead.id, { reason: reason }); S.modal = null; }, 'Marked lost.');
   } else if (f.id === 'reviveForm') {
     var rid = S.modal.id, rs = $('#reviveStage') ? $('#reviveStage').value : '';
-    act('reviveLead', [rid, rs], 'Lead revived.').then(function () { S.modal = null; S.leadsTab = 'open'; render(); }, function () {});
+    opt('reviveLead', [rid, rs], function () { reviveLocal(lead(rid), rs); S.modal = null; S.leadsTab = 'open'; }, 'Lead revived.');
   } else if (f.id === 'taskForm') {
     var due = $('#tDue').value;
     act('addTask', [{ title: $('#tTitle').value, dueAt: new Date(parseDay(due) + 17 * 3600000).toISOString(), assignee: $('#tWho').value, leadId: $('#tLead').value }], 'Task added.').then(function () { S.modal = null; render(); }, function () {});
   } else if (f.id === 'valueForm') {
-    act('saveLead', [{ id: S.leadId, dealValue: $('#dealValue').value.replace(/[^\d.]/g, '') }], 'Deal value saved.').then(function () { S.edit = null; render(); }, function () {});
+    var dv = { id: S.leadId, dealValue: $('#dealValue').value.replace(/[^\d.]/g, '') };
+    opt('saveLead', [dv], function () { editLocal(dv); S.edit = null; }, 'Deal value saved.');
   } else if (f.id === 'detailsForm') {
     var d = formObj(f), up = { id: S.leadId, details: {} };
     Object.keys(d).forEach(function (k) { if (k.indexOf('d:') === 0) up.details[k.slice(2)] = d[k]; else up[k] = d[k]; });
     if (isFounder()) up.partners = chipsOf('partners').join(',');
-    act('saveLead', [up], 'Details saved.').then(function () { S.edit = null; render(); }, function () {});
+    opt('saveLead', [up], function () { editLocal(up); S.edit = null; }, 'Details saved.');
   } else if (f.id === 'versionForm') {
-    act('addVersion', [S.leadId, { value: $('#vValue').value, canva: $('#vCanva').value, note: $('#vNote').value }], 'Version saved.').then(function () { S.newVersion = false; render(); }, function () {});
+    var vl = lead(S.leadId), vv = { value: $('#vValue').value, canva: $('#vCanva').value, note: $('#vNote').value };
+    opt('addVersion', [vl.id, vv], function () { versionLocal(vl, vv); S.newVersion = false; }, 'Version saved.');
   } else if (f.id === 'noteForm') {
     var txt = $('#noteText').value.trim();
     if (!txt) return;
-    act('addNote', [S.leadId, txt], 'Note posted.').catch(function () {});
+    var nl = lead(S.leadId);
+    opt('addNote', [nl.id, txt], function () { logLocal(nl, txt, 'note'); }, 'Note posted.');
   } else if (f.id === 'userForm') {
     var existing = S.modal.email;
     act('saveUser', [{ email: $('#uEmail').value, name: $('#uName').value, role: $('#uRole').value, active: existing ? $('#uActive').checked : true }]).then(function (r) {
       S.modal = r.tempPassword ? { type: 'temp', email: r.email, pw: r.tempPassword } : null; render(); if (!r.tempPassword) toast('Saved.');
     }, function () {});
+  } else if (f.id === 'projectForm') {
+    var po = formObj(f), editing = S.modal.type === 'editProject';
+    if (editing) {
+      po.id = S.projectId; po.status = f.querySelector('[name=status]').checked ? 'complete' : 'active';
+      act('saveProject', [po], 'Project saved.').then(function () { S.modal = null; render(); }, function () {});
+    } else {
+      act('createProject', [po], 'Project created.').then(function (r) { S.modal = null; openProject(r.id); }, function () {});
+    }
+  } else if (f.id === 'ptaskForm') {
+    var to = formObj(f);
+    to.ongoing = f.querySelector('[name=ongoing]').checked;
+    if (S.ptaskId === 'new') to.projectId = S.projectId; else to.id = S.ptaskId;
+    act('savePTask', [to], S.ptaskId === 'new' ? 'Task added.' : 'Task saved.').then(function (r) { S.ptaskId = null; var t = ptask(r.id); if (t) S.pPhase = t.phase; render(); }, function () {});
+  } else if (f.classList.contains('attform')) {
+    var sid = f.getAttribute('data-id'), val = f.querySelector('input').value.trim();
+    opt('setAttendance', [sid, val], function () { attLocal(sid, val); S.attEdit = null; }, 'Attendance saved.');
   } else if (f.id === 'settingsForm') {
     var so = formObj(f);
     so.newLeadEmails = chipsOf('newLeadEmails'); so.alertEmails = chipsOf('alertEmails'); so.taskEmails = chipsOf('taskEmails');
@@ -1243,13 +1957,13 @@ document.addEventListener('drop', function (e) {
 // ------------------------------------------------------------------ start
 function boot() {
   if (S.token) {
-    S.busy++; renderBusy();
-    api('getData', S.token).then(function (d) { S.busy--; renderBusy(); S.data = d; render(); }, function (e) {
-      S.busy--; renderBusy();
+    S.booting = true; loading(true);
+    api('getData', S.token).then(function (d) { S.booting = false; loading(false); S.data = d; render(); }, function (e) {
+      S.booting = false; loading(false);
       var m = errText(e);
       if (/set a new password/.test(m)) { S.mustChange = true; render(); } else signOutLocal(/^AUTH:/.test(m) ? '' : m);
     });
-  }
+  } else loading(false);
   render();
   if (PREVIEW && window.previewAutoLogin) window.previewAutoLogin(doLogin);
 }
