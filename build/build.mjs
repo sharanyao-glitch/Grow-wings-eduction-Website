@@ -105,7 +105,7 @@ const ORG_JSONLD = {
       description: 'Life skills workshops for corporate teams, college campuses and individuals: building the mind, heart and voice.',
       email: 'hello@growwings.in',
       telephone: '+91-74004-54654',
-      address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
       areaServed: { '@type': 'Country', name: 'India' },
     },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: SITE_NAME, publisher: { '@id': `${SITE_URL}/#org` }, inLanguage: 'en-IN' },

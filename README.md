@@ -32,7 +32,7 @@ The build adds these for `https://growwings.in` (set `SITE_URL` in `build/build.
 
 - A title, description, canonical link, Open Graph and Twitter tags on each page. Descriptions come from each page's first long paragraph unless the page sets `description` in `PAGES`.
 - A link-preview image, `src/og-image.png` (1200×630). It is built from `build/og-image.html` by `build/og-image.mjs`.
-- Structured data on the home page: the organization's name, contact details and Pune address.
+- Structured data on the home page: the organization's name, contact details and Mumbai address.
 - `sitemap.xml` and `robots.txt`. After going live, submit `https://growwings.in/sitemap.xml` in Google Search Console.
 
 ## Still to wire up
