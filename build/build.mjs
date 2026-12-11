@@ -326,7 +326,11 @@ for (const [name, page] of Object.entries(PAGES)) {
     .map((n) => {
       const p = parsed[n];
       const logic = p.logic.replace(/<\/script/gi, '<\\/script');
-      return `<template data-dc="${n}">\n${p.template}\n</template>\n<script type="text/x-dc" data-for="${n}">\n${logic}\n</script>`;
+      // Templates ship as inert script text, not <template> elements: crawlers (Google, Semrush, AI bots)
+      // read <template> markup and follow its {{placeholder}} links and images as broken URLs, and count
+      // its headings as a second H1. Script text is not crawled as page content.
+      const markup = p.template.replace(/<\/script/gi, '<\\/script');
+      return `<script type="text/x-dc-template" data-dc="${n}">\n${markup}\n</script>\n<script type="text/x-dc" data-for="${n}">\n${logic}\n</script>`;
     })
     .join('\n');
 

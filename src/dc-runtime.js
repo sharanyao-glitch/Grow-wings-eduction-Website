@@ -194,13 +194,20 @@
 
   function get(name) { return registry[name]; }
 
-  /** Browser entry point: register every <template data-dc> and hydrate #app. */
+  /** Browser entry point: register every page template and hydrate #app.
+   *  Templates arrive as <script type="text/x-dc-template" data-dc> text (kept out of
+   *  crawlers' sight); older builds used <template data-dc>, still accepted. */
   function boot() {
     var doc = global.document;
-    var templates = doc.querySelectorAll('template[data-dc]');
+    var templates = doc.querySelectorAll('script[type="text/x-dc-template"][data-dc], template[data-dc]');
     for (var i = 0; i < templates.length; i++) {
-      var t = templates[i];
-      var name = t.getAttribute('data-dc');
+      var src = templates[i];
+      var name = src.getAttribute('data-dc');
+      var t = src;
+      if (src.tagName.toLowerCase() === 'script') {
+        t = doc.createElement('template');
+        t.innerHTML = src.textContent.replace(/<\\\/script/gi, '</script');
+      }
       var logicEl = doc.querySelector('script[type="text/x-dc"][data-for="' + name + '"]');
       define(name, t.content, logicEl ? logicEl.textContent : '');
     }
