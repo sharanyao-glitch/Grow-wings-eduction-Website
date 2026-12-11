@@ -84,6 +84,13 @@ const PAGES = {
     priority: 0.6,
     article: { published: '2026-11-26', section: 'Communication', image: '0f972a7e8e3c92106dc970793209b15d' },
   },
+  BlogFtmTrainingPartner: {
+    file: 'blog/first-time-manager-training-partner.html',
+    title: 'How to choose a first-time manager training partner in India',
+    description: 'What to look for in a first-time manager training partner in India: 8 criteria, questions to ask, what drives cost, and how First Chair works.',
+    priority: 0.6,
+    article: { published: '2026-12-11', section: 'Leadership', image: 'c1fe243d2be17866ec90fdce2306f8a2' },
+  },
 };
 
 // Clean URLs (no .html): Vercel serves /corporates from corporates.html (cleanUrls in vercel.json).
