@@ -235,7 +235,7 @@ var PROJECT_CHECKLIST = {
 };
 
 var APP_NAME = 'Grow Wings CRM';
-var FAVICON_URL = 'https://www.growwings.in/assets/img/ebc6bd594dc2b99c923776fd8ef47649.png';
+var FAVICON_URL = 'https://growwings.in/assets/img/ebc6bd594dc2b99c923776fd8ef47649.png';
 var ROLES = ['founder', 'team', 'partner'];
 var HASH_ROUNDS = 400;
 var SESSION_SECONDS = 21600;          // 6 hours (CacheService maximum), refreshed on use

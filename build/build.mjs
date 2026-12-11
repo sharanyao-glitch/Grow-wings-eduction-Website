@@ -107,6 +107,7 @@ const ORG_JSONLD = {
       telephone: '+91-74004-54654',
       address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
       areaServed: { '@type': 'Country', name: 'India' },
+      sameAs: ['https://www.linkedin.com/company/growwingslearning/', 'https://www.instagram.com/skills_irl/'],
     },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: SITE_NAME, publisher: { '@id': `${SITE_URL}/#org` }, inLanguage: 'en-IN' },
   ],
