@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import * as preact from 'preact';
 import { renderToString } from 'preact-render-to-string';
 import { parseHTML } from 'linkedom';
+import { transformSync } from 'esbuild';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DESIGN = path.join(ROOT, 'design', 'pages');
@@ -120,6 +121,10 @@ const ORG_JSONLD = {
   ],
 };
 const LOADER = 'Loader';
+
+// Minified copies of the CSS and JS we ship (smaller pages, faster loads). The source files stay readable.
+const minJs = (code) => transformSync(code, { loader: 'js', minify: true, target: 'es2017' }).code.trim();
+const minCss = (code) => transformSync(code, { loader: 'css', minify: true }).code.trim();
 
 // ---------------------------------------------------------------- helpers
 
@@ -293,8 +298,9 @@ for (const f of Object.values(images)) {
   fs.copyFileSync(path.join(IMAGES, f), path.join(OUT, 'assets', 'img', f));
 }
 fs.copyFileSync(path.join(ROOT, 'node_modules', 'preact', 'dist', 'preact.min.js'), path.join(OUT, 'assets', 'js', 'preact.min.js'));
-fs.copyFileSync(path.join(SRC, 'dc-runtime.js'), path.join(OUT, 'assets', 'js', 'dc-runtime.js'));
-fs.copyFileSync(path.join(SRC, 'eas.js'), path.join(OUT, 'assets', 'js', 'eas.js'));
+for (const js of ['dc-runtime.js', 'eas.js']) {
+  fs.writeFileSync(path.join(OUT, 'assets', 'js', js), minJs(fs.readFileSync(path.join(SRC, js), 'utf8')));
+}
 fs.copyFileSync(path.join(SRC, 'og-image.png'), path.join(OUT, OG_IMAGE.file));
 // Downloadable PDFs (brochures, guides) and their cover images, served at /downloads/
 fs.cpSync(path.join(ROOT, 'downloads'), path.join(OUT, 'downloads'), { recursive: true });
@@ -361,14 +367,9 @@ for (const [name, page] of Object.entries(PAGES)) {
 <script>window.GW_CRM_URL = ${JSON.stringify(CRM_URL)};</script>
 <link rel="icon" type="image/png" href="${favicon}">
 <link rel="apple-touch-icon" href="${favicon}">
-<script>${HEAD_SCRIPT}</script>
+<script>${minJs(HEAD_SCRIPT)}</script>
 ${links.join('\n')}
-<style>
-${styles.join('\n\n')}
-${loaderCss}
-${LOADER_CHROME}
-${MOBILE_CSS}
-</style>
+<style>${minCss([...styles, loaderCss, LOADER_CHROME, MOBILE_CSS].join('\n\n'))}</style>
 <noscript><style>#gw-loader{display:none}</style></noscript>
 </head>
 <body>
@@ -379,7 +380,7 @@ ${loader.template}
 ${templates}
 <script src="/assets/js/preact.min.js"></script>
 <script src="/assets/js/dc-runtime.js"></script>
-<script>${BOOT_SCRIPT}</script>
+<script>${minJs(BOOT_SCRIPT)}</script>
 </body>
 </html>
 `;
