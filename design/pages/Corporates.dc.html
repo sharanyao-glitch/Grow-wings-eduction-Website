@@ -155,8 +155,8 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
     <p class="gw-rise d4" style="margin: 0; font-size: 15px; font-weight: 700; color: #257173">5,500+ learners  ·  4.9/5 feedback  ·  online, on-site or hybrid</p>
   </div>
   <div style="flex: 1 1 420px; min-width: 0; position: relative; height: 480px">
-    <img src="/_blob/d5d897609f7d373bc2db2ff61049478f" alt="Team photo at a Tyson Foods workshop" style="position: absolute; right: 0; top: 0; width: 82%; height: 340px; object-fit: cover; border-radius: 28px; transform: rotate(2deg)">
-    <img src="/_blob/bedb28f7e37afee83146c5476eada54a" alt="Participants solving a card activity" style="position: absolute; left: 0; bottom: 0; width: 58%; height: 240px; object-fit: cover; border-radius: 24px; border: 8px solid #f4f3ee; transform: rotate(-4deg)">
+    <img src="/_blob/d5d897609f7d373bc2db2ff61049478f" alt="Group photo of Tyson Foods employees standing beside Tyson Foods welcome banners at a workshop" style="position: absolute; right: 0; top: 0; width: 82%; height: 340px; object-fit: cover; border-radius: 28px; transform: rotate(2deg)">
+    <img src="/_blob/bedb28f7e37afee83146c5476eada54a" alt="Participants leaning over a round table, arranging cards together during a team activity" style="position: absolute; left: 0; bottom: 0; width: 58%; height: 240px; object-fit: cover; border-radius: 24px; border: 8px solid #f4f3ee; transform: rotate(-4deg)">
     <span class="gw-float" style="--r: -6deg; position: absolute; right: 6%; bottom: 40px; background: #ffe885; padding: 14px 18px; border-radius: 18px; font-weight: 800; font-size: 16px; max-width: 220px; line-height: 1.3">Built for your team, never off the shelf</span>
   </div>
 </section>
@@ -307,19 +307,19 @@ class Component extends DCLogic {
     var defs = [
       { id: 'firstchair', name: 'First Chair', who: 'First-time managers', icon: 'Chair', tags: ['mgr'], aquila: true,
         out: 'New managers lead people with confidence.', skills: ['Emotional intelligence', 'Coaching', 'Leadership clarity'],
-        client: 'Neebal Technologies', story: 'Building a first line of managers', img: '/_blob/c1fe243d2be17866ec90fdce2306f8a2', alt: 'Mood-o-meter wall of sticky notes from a session' },
+        client: 'Neebal Technologies', story: 'Building a first line of managers', img: '/_blob/c1fe243d2be17866ec90fdce2306f8a2', alt: 'A Mood-o-meter poster covered in colourful speech-bubble notes where participants shared how they felt' },
       { id: 'stepup', name: 'StepUp!', who: 'Freshers & interns', icon: 'Stairs', tags: ['new'],
         out: 'New joiners settle in and contribute faster.', skills: ['Communication', 'Workplace etiquette', 'Ownership'],
-        client: 'Tyson Foods', story: 'Campus to corporate in 3.5 days', img: '/_blob/d5d897609f7d373bc2db2ff61049478f', alt: 'Team photo at a Tyson Foods workshop' },
+        client: 'Tyson Foods', story: 'Campus to corporate in 3.5 days', img: '/_blob/d5d897609f7d373bc2db2ff61049478f', alt: 'Group photo of Tyson Foods employees standing beside Tyson Foods welcome banners at a workshop' },
       { id: 'speakup', name: 'SpeakUp!', who: 'Any level, client-facing', icon: 'Speech', tags: ['new', 'mgr'],
         out: 'Fluent, confident spoken English with clients.', skills: ['Spoken English', 'Customer-facing communication'],
-        client: 'EY GDS', story: 'A 21-day fluency cycle', img: '/_blob/0f972a7e8e3c92106dc970793209b15d', alt: 'Workshop group selfie' },
+        client: 'EY GDS', story: 'A 21-day fluency cycle', img: '/_blob/0f972a7e8e3c92106dc970793209b15d', alt: 'A smiling participant takes a selfie with a large group of colleagues in a training room' },
       { id: 'customer', name: 'The Customer Advantage', who: 'Sales & customer-facing teams', icon: 'Hand', tags: ['new', 'mgr'],
         out: 'Tough customer conversations become stronger relationships.', skills: ['Consultative selling', 'Customer centricity', 'De-escalation'],
-        client: 'Godrej Properties', story: 'Five locations, 4.8/5 feedback', img: '/_blob/bedb28f7e37afee83146c5476eada54a', alt: 'Participants working through a customer-conversation activity' },
+        client: 'Godrej Properties', story: 'Five locations, 4.8/5 feedback', img: '/_blob/bedb28f7e37afee83146c5476eada54a', alt: 'Participants leaning over a round table, arranging cards together during a team activity' },
       { id: 'bettertogether', name: 'Better Together', who: 'Whole teams, all levels', icon: 'Team', tags: ['new', 'mgr'],
         out: 'Teams across locations collaborate and decide better.', skills: ['Strategic thinking', 'Collaboration', 'Team building', 'Decision-making'],
-        client: 'EXA Infrastructure', story: 'One culture across three cities', img: '/_blob/c3a5643f775c334e2699380a4bdea118', alt: 'Large group photo after a workshop' }
+        client: 'EXA Infrastructure', story: 'One culture across three cities', img: '/_blob/c3a5643f775c334e2699380a4bdea118', alt: 'A large group of participants posing together in a decorated office after a Grow Wings workshop' }
     ];
     var flt = this.state.flt || 'all';
     var visible = defs.filter(function (d) { return flt === 'all' || d.tags.indexOf(flt) >= 0; });
