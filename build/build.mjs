@@ -36,14 +36,20 @@ const PAGES = {
     file: 'skills-irl/spoken-english.html', title: 'English as a Skill | SkillsIRL', priority: 0.9,
     description: 'English as a Skill: a 12-week live online spoken English course for working professionals. Small batches by level, three Zoom sessions a week, ₹9,500 + GST. Join the waitlist.',
   },
-  CaseStudies: { file: 'case-studies.html', title: 'Case studies', priority: 0.7 },
+  CaseStudies: {
+    file: 'case-studies.html', title: 'Case studies: corporate and campus training results', priority: 0.7,
+    description: 'Real Grow Wings programs: placement training at RIIM Pune, customer conversation workshops for a real estate developer, and first-time manager training for Neebal Technologies.',
+  },
   Blog: {
     file: 'blog.html', title: 'Blog', priority: 0.6,
     // The page has no long intro paragraph, so the automatic description would fall back to the footer text.
     description: 'Notes on growing people: articles on speaking up at work, leadership mindsets, interview readiness and communication skills, from the Grow Wings team.',
   },
   About: { file: 'about.html', title: 'About us', priority: 0.7 },
-  Contact: { file: 'contact.html', title: 'Contact', priority: 0.8 },
+  Contact: {
+    file: 'contact.html', title: 'Contact us: corporate and campus training in Mumbai', priority: 0.8,
+    description: 'Talk to Grow Wings, a Mumbai-based training company, about leadership, soft skills and communication programs for teams and campuses across India. We reply within 24 hours.',
+  },
   Guides: { file: 'guides.html', title: 'Guides & prints', priority: 0.6 },
 
   // ---- Blog articles ----
