@@ -10,6 +10,7 @@
     "dev": "node build/build.mjs && node build/serve.mjs"
   },
   "devDependencies": {
+    "esbuild": "0.25.12",
     "linkedom": "0.18.5",
     "preact": "10.24.3",
     "preact-render-to-string": "6.5.11"
