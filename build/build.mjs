@@ -407,4 +407,19 @@ if (CRM_URL) {
 }
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-console.log(`\nBuilt ${Object.keys(PAGES).length} pages into ${path.relative(ROOT, OUT)}/ (+ sitemap.xml, robots.txt)`);
+// ---------------------------------------------------------------- llms.txt
+// A plain-text summary of the site for AI assistants (llmstxt.org). The wording lives in
+// design/llms.txt; the blog list is filled in from the `article` pages above, newest first,
+// so a new post appears here automatically.
+const blogPosts = Object.values(PAGES)
+  .filter((p) => p.article)
+  .sort((a, b) => b.article.published.localeCompare(a.article.published))
+  .map((p) => `- [${p.title}](${pageUrl(p.file)}): ${p.description}`)
+  .join('\n');
+const llms = fs
+  .readFileSync(path.join(ROOT, 'design', 'llms.txt'), 'utf8')
+  .replaceAll('{{SITE}}', SITE_URL)
+  .replace('{{BLOG_POSTS}}', blogPosts);
+fs.writeFileSync(path.join(OUT, 'llms.txt'), llms);
+
+console.log(`\nBuilt ${Object.keys(PAGES).length} pages into ${path.relative(ROOT, OUT)}/ (+ sitemap.xml, robots.txt, llms.txt)`);
