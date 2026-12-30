@@ -95,6 +95,13 @@ const PAGES = {
     priority: 0.6,
     article: { published: '2026-12-11', section: 'Leadership', image: 'c1fe243d2be17866ec90fdce2306f8a2' },
   },
+  BlogFutureOfJobs: {
+    file: 'blog/wef-future-of-jobs-report-2027.html',
+    title: 'WEF Future of Jobs Report 2027: what it means for India’s workforce',
+    description: 'The WEF Future of Jobs Report 2027 in plain words: headline numbers, the top 10 skills, what it says about India, and what HR teams and students can do.',
+    priority: 0.6,
+    article: { published: '2026-12-30', author: 'Sharanya Ojha', section: 'Mindset', image: '03201a82ecc010837ac14b3a519aeb76' },
+  },
 };
 
 // Clean URLs (no .html): Vercel serves /corporates from corporates.html (cleanUrls in vercel.json).
@@ -239,7 +246,7 @@ function articleJsonLd(page, title, description, url, html) {
       articleSection: a.section,
       inLanguage: 'en-IN',
       mainEntityOfPage: url,
-      author: { '@type': 'Organization', name: `The ${SITE_NAME} team`, url: `${SITE_URL}/` },
+      author: a.author ? { '@type': 'Person', name: a.author, worksFor: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` } } : { '@type': 'Organization', name: `The ${SITE_NAME} team`, url: `${SITE_URL}/` },
       publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/img/ebc6bd594dc2b99c923776fd8ef47649.png` } },
     },
     {
