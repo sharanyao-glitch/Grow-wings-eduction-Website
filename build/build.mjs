@@ -30,7 +30,10 @@ const OG_IMAGE = { file: 'assets/og-image.png', width: 1200, height: 630, alt: '
 // Design artboard -> published file name. Order matches the canvas.
 // `priority` is the sitemap hint (0-1) for how important a page is relative to the others.
 const PAGES = {
-  Main: { file: 'index.html', title: 'Grow Wings | Life skills training for teams, campuses and individuals', priority: 1.0 },
+  Main: {
+    file: 'index.html', title: 'Corporate & Soft Skills Training Company in India | Grow Wings', priority: 1.0,
+    description: 'Corporate training, leadership development, employee engagement and campus placement training. Discover practical, engaging learning programs with Grow Wings.',
+  },
   Corporates: { file: 'corporates.html', title: 'Corporate training programs', priority: 0.9 },
   Campus: { file: 'campus.html', title: 'Campus programs', priority: 0.9 },
   YoungMinds: {
