@@ -81,6 +81,7 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
 .gw-dd-item:hover{background:#f4f3ee;transform:translateX(3px);color:#1f2a2a}
 .gw-dd-btn:hover,.gw-dd-btn.on{color:#257173}
 
+.gw-names{scrollbar-width:none;-webkit-overflow-scrolling:touch}.gw-names::-webkit-scrollbar{display:none}
 </style>
 </helmet>
 <div class="gw-root">
@@ -90,101 +91,64 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
 <section class="gw-wrap" style="padding-top: 48px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 26px">
   <span class="gw-eyebrow gw-rise">Case studies</span>
   <h1 class="gw-display gw-rise d1" style="margin: 0; font-size: clamp(3rem, 7vw, 6.2rem); line-height: .95; font-weight: 800; max-width: 1000px">Our work, <span style="position: relative; display: inline-block; color: #257173">opened up.</span></h1>
-  <p class="gw-rise d2" style="margin: 0; font-size: 20px; line-height: 1.55; max-width: 640px; color: #3c4848">Every program starts with listening and ends with a shift you can see. Walk through each one step by step: what we heard, what we built, what happened in the room, and what we learned.</p>
+  <p class="gw-rise d2" style="margin: 0; font-size: 20px; line-height: 1.55; max-width: 640px; color: #3c4848">Every program starts with listening and ends with a shift you can see. Walk through each one step by step: what we heard, what we built, what happened in the room, and what changed.</p>
 </section>
 
-<!-- PICKER -->
-<section class="gw-wrap" style="padding-bottom: 32px">
-  <div role="group" aria-label="Choose a case study" style="display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr))">
-    <sc-for list="{{cases}}" as="c" hint-placeholder-count="2">
-      <button type="button" class="gw-card" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="text-align: left; cursor: pointer; border: none; font-family: inherit; color: #1f2a2a; background: {{c.cardBg}}; border-radius: 28px; overflow: hidden; display: flex; align-items: stretch; padding: 0; box-shadow: {{c.ring}}">
-        <span style="width: 38%; min-height: 170px; overflow: hidden; flex: none; display: block"><img class="gw-zoom" src="{{c.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></span>
-        <span style="padding: 24px; display: flex; flex-direction: column; gap: 8px; justify-content: center">
-          <span class="gw-eyebrow">{{c.kind}}</span>
-          <span class="gw-display" style="font-size: 24px; font-weight: 800; line-height: 1.1">{{c.short}}</span>
-          <span style="font-size: 14px; font-weight: 700; color: #4f5b5b">{{c.client}}</span>
-        </span>
-      </button>
+<!-- PICKER: one line of client names. It never wraps; with more names than fit, it slides sideways -->
+<section class="gw-wrap" style="padding-bottom: 40px">
+  <div role="group" aria-label="Choose a case study" class="gw-names" style="display: flex; flex-wrap: nowrap; gap: 36px; overflow-x: auto; box-shadow: inset 0 -2px 0 #d8d4c8">
+    <sc-for list="{{cases}}" as="c" hint-placeholder-count="5">
+      <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" class="gw-display" style="flex: none; white-space: nowrap; cursor: pointer; border: none; border-bottom: 4px solid {{c.line}}; background: transparent; color: {{c.ink}}; padding: 8px 0 14px; font-size: 20px; font-weight: 800; outline-offset: -3px">{{c.client}}</button>
     </sc-for>
   </div>
 </section>
 
-<!-- CASE -->
+<!-- CASE: one open page on a shared 3-column grid. Every case is in the HTML (so search engines can read it); the row above chooses which one shows -->
 <sc-for list="{{cases}}" as="c" hint-placeholder-count="1">
-  <sc-if value="{{c.on}}" hint-placeholder-val="{{true}}">
-    <section class="gw-wrap gw-pop" style="padding-top: 40px; padding-bottom: 110px; display: flex; flex-direction: column; gap: 28px">
-      <div class="gw-stack" style="display: grid; gap: 18px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr)">
-        <div style="background: #fff; border-radius: 32px; padding: 44px; display: flex; flex-direction: column; gap: 18px">
-          <span class="gw-eyebrow">{{c.kind}} · {{c.client}}</span>
-          <h2 class="gw-display" style="margin: 0; font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1; font-weight: 800">{{c.title}}</h2>
-          <span style="display: flex; flex-wrap: wrap; gap: 8px">
-            <sc-for list="{{c.facts}}" as="f" hint-placeholder-count="3">
-              <span style="background: #f4f3ee; padding: 9px 15px; border-radius: 999px; font-size: 14px; font-weight: 800">{{f}}</span>
-            </sc-for>
-          </span>
+  <article class="gw-wrap" style="display: {{c.display}}; padding-bottom: 120px">
+    <sc-if value="{{c.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{c.img}}" alt="{{c.imgAlt}}" style="width: 100%; height: {{c.imgH}}; object-fit: cover; object-position: {{c.imgPos}}; border-radius: 28px; display: block; margin-bottom: 40px"></sc-if>
+    <span class="gw-eyebrow" style="display: block">{{c.kind}} · {{c.client}}</span>
+    <h2 class="gw-display" style="margin: 14px 0 0; font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1; font-weight: 800; max-width: 1000px">{{c.title}}</h2>
+    <sc-if value="{{c.hasTagline}}" hint-placeholder-val="{{false}}"><p style="margin: 16px 0 0; font-size: 21px; line-height: 1.4; color: #3c4848">{{c.tagline}}</p></sc-if>
+    <div class="gw-stack" style="margin-top: 40px; display: grid; gap: 14px 24px; grid-template-columns: repeat(3, minmax(0, 1fr))">
+      <sc-for list="{{c.numbers}}" as="n" hint-placeholder-count="3">
+        <div style="background: #d3eaea; border-radius: 28px; padding: 26px 30px; display: flex; flex-direction: column; gap: 6px"><span class="gw-display" style="font-size: 44px; font-weight: 800; line-height: 1">{{n.big}}</span><span style="font-size: 16px; font-weight: 700">{{n.label}}</span></div>
+      </sc-for>
+    </div>
+    <sc-for list="{{c.rows}}" as="r" hint-placeholder-count="3">
+      <div class="gw-stack" style="margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 24px">
+        <h3 class="gw-display" style="margin: 0; font-size: 30px; font-weight: 800; line-height: 1.1; color: #257173">{{r.name}}</h3>
+        <div style="max-width: 760px; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.65">
+          <p style="margin: 0">{{r.text}}</p>
+          <sc-if value="{{r.hasBullets}}" hint-placeholder-val="{{false}}"><ul style="margin: 0; padding-left: {{r.pad}}; list-style: {{r.dot}}; display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{r.bullets}}" as="b" hint-placeholder-count="3"><li>{{b}}</li></sc-for>
+          </ul></sc-if>
         </div>
-        <div style="border-radius: 32px; overflow: hidden; min-height: 300px"><img src="{{c.img}}" alt="{{c.imgAlt}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
       </div>
-
-      <div style="display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr))">
-        <sc-for list="{{c.numbers}}" as="n" hint-placeholder-count="3">
-          <div class="gw-card" style="background: {{n.bg}}; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 6px"><span class="gw-display" style="font-size: 52px; font-weight: 800; line-height: 1">{{n.big}}</span><span style="font-size: 16px; font-weight: 700">{{n.label}}</span></div>
-        </sc-for>
-      </div>
-
-      <div style="background: #1f2a2a; color: #f4f3ee; border-radius: 32px; padding: 40px; display: flex; flex-direction: column; gap: 30px">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-          <span class="gw-display" style="font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 800; line-height: 1">How it unfolded</span>
-          <span style="font-size: 15px; font-weight: 700; color: #9aa6a5">Step {{stepNum}} of 5 · tap a step</span>
+      <sc-if value="{{r.hasMedia}}" hint-placeholder-val="{{false}}">
+        <div class="gw-stack" style="margin-top: 48px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px">
+          <video src="{{c.video}}" poster="{{c.poster}}" controls muted playsinline preload="none" aria-label="Clip from an online Speak Up session" style="width: 100%; aspect-ratio: 8 / 3; border-radius: 28px; display: block; background: #1f2a2a"></video>
+          <div style="display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 10px">
+            <img src="{{c.shotA}}" alt="Trainer and five participants smiling on a video call" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 20px; display: block">
+            <img src="{{c.shotB}}" alt="Trainer explaining a point to five participants on a video call" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 20px; display: block">
+          </div>
         </div>
-        <div role="tablist" aria-label="Process steps" style="display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr))">
-          <sc-for list="{{c.steps}}" as="s" hint-placeholder-count="5">
-            <button type="button" role="tab" class="gw-tab" onClick="{{s.pick}}" aria-selected="{{s.on}}" style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 20px; background: {{s.bg}}; color: {{s.fg}}">
-              <span class="gw-display" style="font-size: 26px; font-weight: 800">{{s.num}}</span>
-              <span style="font-size: 16px; font-weight: 800">{{s.name}}</span>
-              <span aria-hidden="true" style="height: 4px; border-radius: 4px; background: {{s.bar}}"></span>
-            </button>
-          </sc-for>
-        </div>
-        <sc-for list="{{c.steps}}" as="s" hint-placeholder-count="1">
-          <sc-if value="{{s.on}}" hint-placeholder-val="{{true}}">
-            <div class="gw-pop" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-              <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-                <span class="gw-display" style="font-size: 30px; font-weight: 800; color: {{s.accent}}">{{s.head}}</span>
-                <span style="font-size: 18px; line-height: 1.6; color: #dfe5e4">{{s.text}}</span>
-              </div>
-              <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px">
-                <sc-for list="{{s.tags}}" as="t" hint-placeholder-count="4">
-                  <span class="gw-pill" style="background: #2b3838; border: 1.5px solid #3f5050; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; animation-delay: {{t.delay}}">{{t.label}}</span>
-                </sc-for>
-                <sc-if value="{{s.todo}}" hint-placeholder-val="{{false}}">
-                  <span style="width: 100%; border: 2px dashed #ffe885; color: #ffe885; border-radius: 18px; padding: 16px 18px; font-size: 15px; font-weight: 700; line-height: 1.5">To fill in: add your team's real takeaways from this program here.</span>
-                </sc-if>
-              </div>
-            </div>
-          </sc-if>
-        </sc-for>
-      </div>
-
-      <sc-if value="{{c.hasQuote}}" hint-placeholder-val="{{true}}">
-        <figure style="margin: 0; background: {{c.quoteBg}}; border-radius: 32px; padding: 44px; display: flex; flex-direction: column; gap: 16px">
-          <blockquote class="gw-display" style="margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.2; font-weight: 700">“{{c.quote}}”</blockquote>
-          <figcaption style="font-size: 16px; font-weight: 800; color: #257173">{{c.quoteBy}}</figcaption>
-        </figure>
       </sc-if>
-    </section>
-  </sc-if>
+      <sc-if value="{{r.hasPhotos}}" hint-placeholder-val="{{false}}">
+        <div class="gw-stack" style="margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <img src="{{c.photoA}}" alt="{{c.photoAAlt}}" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: {{c.photoAPos}}; border-radius: 28px; display: block">
+          <img src="{{c.photoB}}" alt="{{c.photoBAlt}}" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: {{c.photoBPos}}; border-radius: 28px; display: block">
+        </div>
+      </sc-if>
+    </sc-for>
+    <sc-if value="{{c.hasQuote}}" hint-placeholder-val="{{true}}">
+      <figure style="margin: 64px 0 0; display: flex; flex-direction: column; gap: 16px; max-width: 1000px">
+        <blockquote class="gw-display" style="margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.2; font-weight: 700">“{{c.quote}}”</blockquote>
+        <figcaption style="font-size: 16px; font-weight: 800; color: #257173">{{c.quoteBy}}</figcaption>
+      </figure>
+    </sc-if>
+  </article>
 </sc-for>
-
-<!-- MORE -->
-<section class="gw-wrap" style="padding-bottom: 110px; display: flex; flex-direction: column; gap: 32px">
-  <h2 class="gw-display" style="margin: 0; font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1; font-weight: 800">More stories, being written.</h2>
-  <div style="display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr))">
-    <div class="gw-tilt" style="background: #fff; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px; border: 2px dashed #d8d4c8"><span class="gw-eyebrow">Corporate · EY</span><span class="gw-display" style="font-size: 24px; font-weight: 800; line-height: 1.1">Fluency modules for EY</span><span style="font-size: 15px; color: #6b7676">[Add brief, process and results]</span></div>
-    <div class="gw-tilt" style="background: #fff; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px; border: 2px dashed #d8d4c8"><span class="gw-eyebrow">Corporate · Tyson Foods</span><span class="gw-display" style="font-size: 24px; font-weight: 800; line-height: 1.1">Campus-to-corporate journeys</span><span style="font-size: 15px; color: #6b7676">[Add brief, process and results]</span></div>
-    <div class="gw-tilt" style="background: #fff; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px; border: 2px dashed #d8d4c8"><span class="gw-eyebrow">Education · TRTI Maharashtra</span><span class="gw-display" style="font-size: 24px; font-weight: 800; line-height: 1.1">800+ government school teachers trained</span><span style="font-size: 15px; color: #6b7676">[Add brief, process and results]</span></div>
-  </div>
-</section>
 
 <!-- CTA -->
 <section style="background: #33999b; color: #fff">
@@ -201,62 +165,84 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { which: 'riim', step: 0 };
+    this.state = { which: 'ey' };
   }
   renderVals() {
     var self = this;
+    // EY, Tyson Foods and TRTI: wording from Shar's PROJECTS PDF.
     var defs = [
+      { id: 'ey', kind: 'Corporate', short: 'Speak Up: Fluency Modules', client: 'EY',
+        title: 'Speak Up: Fluency Modules',
+        tagline: 'From “Should I speak?” to “Let me take this one!”',
+        img: '/_blob/3deeed750e890d0b4a2f289f525ade42', imgH: 'auto', imgAlt: 'Twenty people on a video call, many smiling with both hands raised, during a Speak Up session',
+        video: '/_blob/241ff89789e62e5fd057112e68f8da3a', poster: '/_blob/0861e27501a6a4f9118b971b1dd6c269',
+        shotA: '/_blob/b69c64fecd3e327f21c299744763ee21', shotB: '/_blob/20b7afc68d2e3e108b62e46d4be8c115',
+        numbers: [{ big: '120', label: 'hours (one month)' }, { big: '100', label: 'participants (5 batches)' }, { big: '4.9/5', label: 'rating from the organisation' }],
+        quote: '', quoteBy: '',
+        objective: 'Help freshers find their voice at work, move beyond the hesitation of speaking up and become confident contributors to workplace conversations and collaboration.',
+        approach: 'We designed the Speak Up programme around engaging online sessions and self-paced learning. Participants:',
+        bullets: ['Took on interactive activities that turned everyday workplace communication into something they could not just learn about, but experience themselves.', 'Explored how to express ideas, join conversations and collaborate without waiting for the perfect moment to speak.', 'Discovered their own takeaways through thoughtful debriefs. After all, we believe learning declared is learning killed! We let the participants connect the dots themselves.'],
+        result: 'From holding back in the initial sessions to raising their hands first by the final one, freshers became more confident communicators, expressing ideas and collaborating better. The programme earned a 4.9/5 rating from the organisation.' },
+      { id: 'tyson', kind: 'Corporate', short: 'Campus-to-Corporate Journey', client: 'Tyson Foods',
+        title: 'Campus-to-Corporate Journey',
+        tagline: 'From Campus Corners to Corporate Conversations!',
+        img: '/_blob/b98ab95dd7f33fc28774743dec0c5cd5', imgAlt: 'Group photo of Tyson Foods employees standing beside Tyson Foods welcome banners at a workshop',
+        numbers: [{ big: '35', label: 'hours, in person' }, { big: '35', label: 'participants' }, { big: '9.8/10', label: 'average rating' }],
+        quote: '', quoteBy: '',
+        objective: 'Make the leap from campus to corporate a little less daunting and a lot more familiar, equipping interns with the communication and workplace skills to hit the ground running.',
+        approach: 'We created a 35-hour, high-energy, in-person programme where corporate life wasn’t just discussed; it was brought into the room. Participants:',
+        bullets: ['Took on team challenges that put communication, collaboration and quick thinking to the test.', 'Stepped into mock meetings and real-world scenarios, getting a feel for conversations with peers and seniors.', 'Learnt through doing, reflecting and connecting the dots, discovering workplace lessons through experiences rather than instruction manuals.'],
+        result: 'The programme found a permanent place in the intern journey, becoming a recurring part of Tyson Foods’ campus-to-corporate initiative, year after year.' },
+      { id: 'trti', kind: 'Education', short: 'English Capacity Building Workshop', client: 'TRTI Maharashtra',
+        title: 'English Capacity Building Workshop',
+        tagline: 'From Classroom Routines to Creative Possibilities!',
+        img: '/_blob/c860f15a122534444e3567de822355e9', imgPos: 'center 42%', imgAlt: 'Large group of teachers and Grow Wings trainers standing together on the steps of a school building',
+        photoA: '/_blob/1f02b95fc0f86e3fb2b8b9ebed97bf18', photoAPos: 'center 58%', photoAAlt: 'Teachers and trainers seated and standing together in a garden',
+        photoB: '/_blob/2596f82ed54cb9fbc7a45207e8deb7fa', photoBPos: 'center 78%', photoBAlt: 'Six trainers standing together under a stone arch',
+        numbers: [{ big: '40', label: 'hours (one week)' }, { big: '800+', label: 'teachers' }, { big: '4.9/5', label: 'rating from the organisation' }],
+        quote: '', quoteBy: '',
+        objective: 'Help government school teachers strengthen their English communication skills and discover more engaging ways to bring the language alive for students in rural and semi-urban classrooms.',
+        approach: 'Through a government-led initiative with the Tribal Research and Training Institute (TRTI), Maharashtra, we brought 800+ teachers together in Lonavala for an immersive English Capacity Building Workshop. Participants:',
+        bullets: ['Stepped away from conventional teaching routines and explored English through language games and lively team challenges.', 'Experienced activity-led techniques that made learning more interactive, engaging and accessible.', 'Discovered how a little creativity, participation and curiosity could make English less intimidating for students and a lot more enjoyable.'],
+        result: 'Teachers returned with renewed confidence, fresh classroom ideas and new ways to make English an experience students look forward to. The initiative received a 4.9/5 rating from the organisation.' },
       { id: 'riim', kind: 'Campus', short: 'Placement readiness', client: 'RIIM Pune',
-        title: 'Placement readiness at RIIM Pune',
-        img: '/_blob/ba8fe7859551e1f6201bb3f09ee4d371', imgAlt: 'A laptop showing the PowerUP bootcamp title slide in front of a packed college auditorium',
-        facts: ['220-hour program', 'Management students', 'Communication · domain · interviews'],
-        numbers: [ { big: '220', label: 'hours of skill building', bg: '#ffffff' }, { big: '4.8+/5', label: 'feedback across batches', bg: '#ffe885' }, { big: '4', label: 'skill areas covered', bg: '#d3eaea' } ],
+        title: 'Placement readiness at RIIM Pune', tagline: '',
+        img: '/_blob/ba8fe7859551e1f6201bb3f09ee4d371', imgPos: 'center 72%', imgAlt: 'A laptop showing the PowerUP bootcamp title slide in front of a packed college auditorium',
+        numbers: [{ big: '220', label: 'hours of skill building' }, { big: '440', label: 'participants (6 batches)' }, { big: '4.8+/5', label: 'feedback across batches' }],
         quote: 'This course helped me get rid of the fear of speaking and face interviews with ease. I was placed in the first company I sat for!',
-        quoteBy: 'Aditi Sharma · PGDM (Finance)', quoteBg: '#fff6cc',
-        steps: [
-          { name: 'Listen', head: 'The brief', text: 'Design and deliver an intensive, 220-hour skill-building program to make students more employable, across communication, domain knowledge, workplace readiness and interview preparation.', tags: ['Employability', 'Placement season', 'Management students'] },
-          { name: 'Design', head: 'What we built', text: 'Three skill pillars, tied together so each one supported the next: soft skills for the workplace, domain readiness for the roles students wanted, and aptitude and logic for campus hiring tests.', tags: ['Soft skills', 'Domain readiness', 'Aptitude & logic', 'Case studies built for MBA', 'Pre & post assessments'] },
-          { name: 'In the room', head: 'Gamified, every session', text: 'Each workshop ran the same loop: awareness of where students stood, a game-based activity, learning from peers, and a debrief to lock in the lesson.', tags: ['Awareness', 'Activity', 'Peer learning', 'Debrief', 'Role plays & simulations'] },
-          { name: 'Results', head: 'What changed', text: 'A noticeable shift in confidence, articulation and interview performance. Resumes got stronger and students walked into group discussions prepared. Feedback stayed at 4.8+/5 across batches.', tags: ['Confidence', 'Articulation', 'Better resumes', 'GD readiness'] },
-          { name: 'Learnings', head: 'What we took away', text: 'The one thing we’d tell any campus starting this journey.', tags: [], todo: true }
-        ] },
+        quoteBy: 'Aditi Sharma · PGDM (Finance)',
+        objective: 'Design and deliver an intensive, 220-hour skill-building program to make students more employable, across communication, domain knowledge, workplace readiness and interview preparation.',
+        approach: 'Three skill pillars, tied together so each one supported the next: soft skills for the workplace, domain readiness for the roles students wanted, and aptitude and logic for campus hiring tests.',
+        bullets: ['Each workshop ran the same loop: awareness of where students stood, a game-based activity, learning from peers, and a debrief to lock in the lesson.'],
+        result: 'A noticeable shift in confidence, articulation and interview performance. Resumes got stronger and students walked into group discussions prepared. Feedback stayed at 4.8+/5 across batches.' },
       { id: 'ftm', kind: 'Corporate', short: 'Handling tough customer conversations', client: 'A leading real estate developer',
-        title: 'Developing FTM for India’s leading real estate giant',
+        title: 'Developing FTM for India’s leading real estate giant', tagline: '',
         img: '/_blob/bedb28f7e37afee83146c5476eada54a', imgAlt: 'Participants leaning over a round table, arranging cards together during a team activity',
-        facts: ['9-hour workshop', 'In person', '5 locations'],
-        numbers: [ { big: '9 hrs', label: 'in-person workshop', bg: '#ffffff' }, { big: '5', label: 'locations', bg: '#d3eaea' }, { big: '4.8/5', label: 'average rating', bg: '#ffe885' } ],
-        quote: '', quoteBy: '', quoteBg: '#fff6cc',
-        steps: [
-          { name: 'Listen', head: 'The brief', text: 'Help the team de-escalate customer conflicts and resolve issues with empathy and professionalism.', tags: ['Customer conflict', 'De-escalation', 'Frontline teams'] },
-          { name: 'Design', head: 'What we built', text: 'A 9-hour, in-person workshop rolled out across five locations, built around the team\u2019s real customer conversations.', tags: ['9 hours', 'In person', '5 locations', 'Real scenarios'] },
-          { name: 'In the room', head: 'Rewriting real conversations', text: 'Participants took real customer conversations apart and rebuilt them, practising communication, empathy and assertiveness.', tags: ['Communication', 'Empathy', 'Assertiveness', 'Role plays'] },
-          { name: 'Results', head: 'What changed', text: 'The program averaged 4.8/5 across locations.', tags: ['4.8/5 average'] },
-          { name: 'Learnings', head: 'What we took away', text: 'The one thing we’d tell any team facing angry customers.', tags: [], todo: true }
-        ] }
+        numbers: [{ big: '9', label: 'hours, in-person workshop' }, { big: '300', label: 'participants (12 batches)' }, { big: '4.8/5', label: 'average rating' }],
+        quote: '', quoteBy: '',
+        objective: 'Help the team de-escalate customer conflicts and resolve issues with empathy and professionalism.',
+        approach: 'A 9-hour, in-person workshop rolled out across five locations, built around the team’s real customer conversations.',
+        bullets: ['Participants took real customer conversations apart and rebuilt them, practising communication, empathy and assertiveness.'],
+        result: 'The program averaged 4.8/5 across locations.' }
     ];
-    var curStep = this.state.step;
-    var accents = ['#8fd3d4', '#8fd3d4', '#8fd3d4', '#8fd3d4', '#ffe885'];
     var cases = defs.map(function (d) {
       var on = d.id === self.state.which;
       return Object.assign({}, d, {
         on: on,
-        cardBg: on ? '#ffffff' : '#ebe8df',
-        ring: on ? 'inset 0 0 0 3px #33999b' : 'none',
+        display: on ? 'block' : 'none',
+        line: on ? '#33999b' : 'transparent', ink: on ? '#257173' : '#1f2a2a',
+        imgPos: d.imgPos || 'center', imgH: d.imgH || 'clamp(240px, 38vw, 520px)',
         hasQuote: !!d.quote,
-        pick: function () { self.setState({ which: d.id, step: 0 }); },
-        steps: d.steps.map(function (s, i) {
-          var sOn = i === curStep;
-          return Object.assign({}, s, {
-            num: '0' + (i + 1), on: sOn, todo: !!s.todo,
-            bg: sOn ? '#f4f3ee' : '#2b3838', fg: sOn ? '#1f2a2a' : '#f4f3ee',
-            bar: i <= curStep ? accents[i] : '#3f5050', accent: accents[i],
-            tags: s.tags.map(function (t, k) { return { label: t, delay: (k * 0.05) + 's' }; }),
-            pick: function () { self.setState({ step: i }); }
-          });
-        })
+        hasImg: !!d.img, hasTagline: !!d.tagline,
+        pick: function () { self.setState({ which: d.id }); },
+        rows: [
+          { name: 'Objective', hasMedia: false, hasPhotos: false, text: d.objective, bullets: [], hasBullets: false, pad: '0', dot: 'none' },
+          { name: 'Approach', hasMedia: !!d.video, hasPhotos: !!d.photoA, text: d.approach, bullets: d.bullets, hasBullets: d.bullets.length > 0, pad: d.bullets.length > 1 ? '20px' : '0', dot: d.bullets.length > 1 ? 'disc' : 'none' },
+          { name: 'Result', hasMedia: false, hasPhotos: false, text: d.result, bullets: [], hasBullets: false, pad: '0', dot: 'none' }
+        ]
       });
     });
-    return { cases: cases, stepNum: curStep + 1 };
+    return { cases: cases };
   }
 }
 
