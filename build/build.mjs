@@ -109,6 +109,13 @@ const PAGES = {
     priority: 0.6,
     article: { published: '2027-01-02', author: 'Sharanya Ojha', section: 'Leadership', image: '43a8f07543b692e6e70be3d528b26147' },
   },
+  BlogCommsNewManagers: {
+    file: 'blog/communication-skills-for-new-managers.html',
+    title: 'Communication skills every new manager needs',
+    description: 'How new managers can introduce themselves, run one-to-ones and give feedback that helps, plus what communication skills training for managers should include.',
+    priority: 0.6,
+    article: { published: '2027-01-02', author: 'Sharanya Ojha', section: 'Leadership', image: '700921d0c52815d8c5751e63a6a87c63' },
+  },
 };
 
 // Clean URLs (no .html): Vercel serves /corporates from corporates.html (cleanUrls in vercel.json).
