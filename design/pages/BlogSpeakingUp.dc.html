@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#f4f3ee}
 *{box-sizing:border-box}
@@ -117,6 +117,38 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
 .gw-share{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #d8d4c8;background:#fff;color:#1f2a2a;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),border-color .2s ease,background .2s ease}
 .gw-share:hover{transform:translateY(-2px);border-color:#33999b;color:#1f2a2a}
 .gw-prose h2{scroll-margin-top:104px}
+/* ---- Calmer reading layout (Jan 2027): white page, near-black text, reading font, fewer boxes ---- */
+.gw-root{background:#fff}
+.gw-prose{font-family:'Source Sans 3',system-ui,sans-serif;font-size:19px;line-height:1.7;color:#1c2222}
+.gw-prose p,.gw-prose li,.gw-prose td,.gw-prose th,.gw-prose button,.gw-prose label,.gw-prose span:not(.gw-display):not(.gw-eyebrow):not(.gw-box){font-family:'Source Sans 3',system-ui,sans-serif!important}
+.gw-prose > p,.gw-bullets li,.gw-prose > ul > li,.gw-prose > ol > li,.gw-prose .gw-step span,.gw-tip span:not(.gw-eyebrow),.gw-check span:not(.gw-box){color:#1c2222!important}
+header.gw-wrap > p{font-family:'Source Sans 3',system-ui,sans-serif!important;color:#333!important}
+header.gw-wrap h1.gw-display{font-weight:700!important;letter-spacing:-0.015em!important;line-height:1.08!important;font-size:clamp(2.3rem,5vw,3.8rem)!important}
+.gw-prose h2{font-weight:700;letter-spacing:-0.01em;line-height:1.2;font-size:clamp(1.6rem,2.6vw,2.05rem);margin:56px 0 16px}
+.gw-prose h3{font-weight:700;font-size:21px}
+.gw-bullets{gap:10px}
+.gw-bullets li{background:none;border-radius:0;padding:0 0 0 26px}
+.gw-bullets li::before{left:2px;top:12px;width:8px;height:8px;background:#33999b;box-shadow:none}
+.gw-prose .gw-step{background:none!important;border-radius:0!important;padding:6px 0!important;gap:16px!important}
+.gw-prose .gw-step:hover{transform:none}
+.gw-prose .gw-step > span.gw-display{width:36px!important;height:36px!important;border-radius:50%!important;font-size:17px!important;background:#d3eaea!important;color:#1f2a2a!important}
+.gw-prose .gw-step span{font-size:18px!important}
+.gw-answer{background:#f3f9f9!important;border-radius:0!important;border-left:4px solid #33999b;padding:22px 24px!important}
+.gw-answer > span:first-child{position:static!important;display:inline-block;transform:none!important;margin-bottom:10px;background:none!important;color:#257173!important;padding:0!important;font-size:13px!important;letter-spacing:.12em;text-transform:uppercase}
+.gw-tip{border:none!important;border-left:4px solid #33999b!important;border-radius:0!important;background:#f3f9f9!important;padding:20px 24px!important}
+.gw-prose figure,.gw-prose figure > div,.gw-prose figure div[style*="border-radius: 28px"]{border-radius:12px!important}
+.gw-prose .gw-card{border-radius:14px!important}
+.gw-prose .gw-card:hover{transform:none}
+.gw-prose .gw-card[style*="color: #fff;"] span:not(.gw-arrow){color:#fff!important}
+.gw-prose .gw-card a[style*="ffe885"],.gw-prose .gw-card a[style*="ffe885"] span{color:#1f2a2a!important}
+.gw-faq{background:none!important;border-radius:0!important;border-bottom:1.5px solid #e2ded3}
+.gw-faq .gw-acc{padding-left:0!important;padding-right:0!important}
+.gw-faq p[data-faq="a"]{padding-left:0!important;padding-right:0!important;color:#333!important}
+.gw-checklist{background:#f7f7f5!important;border-radius:12px!important}
+.gw-aside > div:first-child{background:none!important;padding:0!important}
+.gw-aside > div.gw-hide-sm{display:none!important}
+.gw-toc a{border-radius:0}
+.gw-toc a:hover,.gw-toc a.on{background:none}
 /* Pull-tab contents drawer (tablet + phone) */
 .gw-pull{position:fixed;top:0;right:0;bottom:0;width:min(80vw,340px);z-index:160;transform:translateX(100%);transition:transform .45s cubic-bezier(.3,1.2,.5,1);display:none}
 .gw-pull.open{transform:translateX(0)}
@@ -215,7 +247,7 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
   <article class="gw-main gw-prose">
 
     <!-- SHORT ANSWER -->
-    <div style="position: relative; background: #d3eaea; border-radius: 28px; padding: 30px 32px 26px; margin-bottom: 36px">
+    <div class="gw-answer" style="position: relative; background: #d3eaea; border-radius: 28px; padding: 30px 32px 26px; margin-bottom: 36px">
       <span style="position: absolute; top: -14px; left: 26px; background: #1f2a2a; color: #f4f3ee; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; transform: rotate(-2deg)">The short answer</span>
       <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #1f2a2a">Most professionals don’t stay quiet because they have nothing to say. They stay quiet because speaking up feels risky. <strong>The fix isn’t a personality change. It’s practice:</strong> small, low-stakes chances to speak that slowly build the habit and the confidence.</p>
     </div>
@@ -307,7 +339,7 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
     </ol>
 
     <!-- TIP CALLOUT -->
-    <aside style="background: #fff; border: 2px dashed #33999b; border-radius: 28px; padding: 26px 28px; display: flex; gap: 18px; align-items: flex-start; margin: 36px 0">
+    <aside class="gw-tip" style="background: #fff; border: 2px dashed #33999b; border-radius: 28px; padding: 26px 28px; display: flex; gap: 18px; align-items: flex-start; margin: 36px 0">
       <img src="/_blob/ebc6bd594dc2b99c923776fd8ef47649" alt="" style="width: 48px; height: 48px; flex: none; border-radius: 14px; object-fit: contain; background: #f4f3ee; padding: 5px">
       <span style="display: flex; flex-direction: column; gap: 6px">
         <span class="gw-eyebrow">Trainer’s tip</span>
@@ -323,7 +355,7 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
     <!-- H2 6 + CHECKLIST -->
     <h2 id="checklist">How ready is your voice?</h2>
     <p>Be honest. Tick everything that is true for you today.</p>
-    <div style="background: #fff; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px">
+    <div class="gw-checklist" style="background: #fff; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px">
       <sc-for list="{{checks}}" as="c" hint-placeholder-count="7">
         <label class="gw-check {{c.cls}}">
           <input type="checkbox" checked="{{c.on}}" onChange="{{c.toggle}}">
@@ -350,7 +382,7 @@ a{color:#257173;text-decoration:none}a:hover{color:#1f2a2a;text-decoration:none}
     <h2 id="faq">Frequently asked questions</h2>
     <div style="display: flex; flex-direction: column; gap: 10px">
       <sc-for list="{{faqs}}" as="q" hint-placeholder-count="5">
-        <div style="background: #fff; border-radius: 22px; overflow: hidden">
+        <div class="gw-faq" style="background: #fff; border-radius: 22px; overflow: hidden">
           <button type="button" class="gw-acc {{q.cls}}" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 22px; font-size: 18px; font-weight: 800; line-height: 1.35">
             <span data-faq="q">{{q.q}}</span>
             <span class="gw-plus" aria-hidden="true" style="width: 34px; height: 34px; flex: none; border-radius: 50%; background: #d3eaea; display: flex; align-items: center; justify-content: center; font-size: 22px">+</span>
