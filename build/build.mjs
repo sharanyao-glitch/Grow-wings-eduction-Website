@@ -102,6 +102,13 @@ const PAGES = {
     priority: 0.6,
     article: { published: '2026-12-30', author: 'Sharanya Ojha', section: 'Mindset', image: '03201a82ecc010837ac14b3a519aeb76' },
   },
+  BlogManagerVsLeader: {
+    file: 'blog/manager-vs-leader.html',
+    title: 'Manager vs leader: what actually changes when you get promoted',
+    description: 'The difference between a manager and a leader in plain words: what changes when you are promoted, which skills to build first, and why you need both.',
+    priority: 0.6,
+    article: { published: '2027-01-02', author: 'Sharanya Ojha', section: 'Leadership', image: '43a8f07543b692e6e70be3d528b26147' },
+  },
 };
 
 // Clean URLs (no .html): Vercel serves /corporates from corporates.html (cleanUrls in vercel.json).
